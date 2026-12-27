@@ -1,5 +1,14 @@
-# Object file
-*.o
+# Environment & secrets lokal
+.env
+.env.*
+!.env.example
 
-# Ada Library Information
-*.ali
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Dependensi (jika nanti ada tooling lokal)
+node_modules/
+vendor/
