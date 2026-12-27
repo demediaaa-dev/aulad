@@ -2,11 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "api/gateway.php": {
-      "runtime": "vercel-php@0.7.1"
+      "runtime": "vercel-php@0.7.3"
     }
   },
   "rewrites": [
-    { "source": "/api/gateway", "destination": "/api/gateway.php" },
     { "source": "/admin", "destination": "/admin.html" }
   ],
   "headers": [
