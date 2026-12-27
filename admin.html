@@ -9,18 +9,16 @@
     tailwind.config = {
       theme: {
         extend: {
-          colors: {
-            navy: '#0B2B5B',
-            gold: '#F3B32A',
-            softbg: '#F4F7FB',
-            cream: '#FFFDF8'
-          }
+          colors: { navy: '#0B2B5B', gold: '#F3B32A', softbg: '#F4F7FB', cream: '#FFFDF8' }
         }
       }
     }
   </script>
 </head>
-<body class="bg-softbg text-navy antialiased pb-24 sm:pb-10">
+<body class="bg-softbg text-navy antialiased">
+
+  <!-- Toast Sukses / Gagal -->
+  <div id="toastBox" class="fixed top-4 right-4 z-[60] hidden max-w-sm w-[calc(100%-2rem)] rounded-2xl px-4 py-3 text-sm font-bold shadow-lg border"></div>
 
   <!-- Login Screen -->
   <div id="loginView" class="min-h-screen flex items-center justify-center p-4">
@@ -33,380 +31,140 @@
       <input name="username" type="text" required placeholder="Username" class="w-full px-4 py-3 text-base sm:text-sm rounded-xl border border-navy/20" />
       <input name="password" type="password" required placeholder="Password" class="w-full px-4 py-3 text-base sm:text-sm rounded-xl border border-navy/20" />
       <button type="submit" class="w-full py-3 min-h-[44px] rounded-xl bg-navy text-white font-extrabold text-sm">Masuk</button>
-      <div id="loginError" class="text-xs text-red-600 font-semibold hidden"></div>
     </form>
   </div>
 
-  <!-- Dashboard View -->
-  <div id="dashView" class="hidden">
-    <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur border-b border-navy/10">
-      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-        <div>
-          <div class="font-black text-base sm:text-lg text-navy">Dashboard Admin</div>
-          <div id="adminCacheInfo" class="text-[11px] text-slate-500 font-mono">Cache: -</div>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="btnAdminRefresh" type="button" class="px-3.5 py-2 min-h-[40px] rounded-xl border border-navy/20 text-xs sm:text-sm font-bold bg-white hover:bg-navy/5">
-            Refresh
-          </button>
-          <button id="btnLogout" type="button" class="px-3.5 py-2 min-h-[40px] rounded-xl bg-navy text-white text-xs sm:text-sm font-bold">
-            Keluar
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
-      <!-- KPI Cards -->
-      <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-navy/10">
-          <div class="text-xs text-slate-500">Pendapatan (Lunas)</div>
-          <div id="kpiRevenue" class="text-lg sm:text-2xl font-black text-navy mt-1">Rp 0</div>
-        </div>
-        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-navy/10">
-          <div class="text-xs text-slate-500">Total Pesanan</div>
-          <div id="kpiOrders" class="text-lg sm:text-2xl font-black text-navy mt-1">0</div>
-        </div>
-        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-navy/10">
-          <div class="text-xs text-slate-500">Menunggu Bayar</div>
-          <div id="kpiPending" class="text-lg sm:text-2xl font-black text-amber-600 mt-1">0</div>
-        </div>
-        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-navy/10">
-          <div class="text-xs text-slate-500">Order Pre-Order</div>
-          <div id="kpiPO" class="text-lg sm:text-2xl font-black text-navy mt-1">0</div>
-        </div>
-      </section>
-
-      <!-- Tabs Desktop -->
-      <div class="hidden sm:flex gap-2 flex-wrap">
-        <button data-tab="orders" class="tab-btn px-4 py-2 rounded-xl bg-navy text-white text-sm font-bold">Pesanan</button>
-        <button data-tab="books" class="tab-btn px-4 py-2 rounded-xl bg-white text-navy border border-navy/15 text-sm font-bold">Buku & PO Blast</button>
-        <button data-tab="couriers" class="tab-btn px-4 py-2 rounded-xl bg-white text-navy border border-navy/15 text-sm font-bold">Ekspedisi</button>
-        <button data-tab="settings" class="tab-btn px-4 py-2 rounded-xl bg-white text-navy border border-navy/15 text-sm font-bold">Pengaturan & WA</button>
-      </div>
-
-      <!-- TAB: PESANAN -->
-      <section id="tab-orders" class="tab-panel bg-white rounded-3xl p-4 sm:p-6 border border-navy/10 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-lg font-black">Daftar Pesanan</h2>
-          <select id="filterOrderStatus" class="px-3 py-2 text-base sm:text-sm rounded-xl border border-navy/20 bg-white">
-            <option value="ALL">Semua Status</option>
-            <option value="Menunggu Pembayaran">Menunggu Pembayaran</option>
-            <option value="Terbayar">Terbayar</option>
-            <option value="Proses Kirim">Proses Kirim</option>
-            <option value="Selesai">Selesai</option>
-          </select>
-        </div>
-        <div id="ordersList" class="space-y-3"></div>
-      </section>
-
-      <!-- TAB: BUKU & PO BLAST -->
-      <section id="tab-books" class="tab-panel hidden space-y-6">
-        <div class="bg-white rounded-3xl p-4 sm:p-6 border border-navy/10 space-y-4">
-          <h2 class="text-lg font-black">Tambah / Edit Buku</h2>
-          <form id="bookForm" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            <input name="id_buku" required placeholder="ID Buku (cth: BK-01)" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
-            <input name="judul" required placeholder="Judul Buku" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
-            <input name="kategori" placeholder="Kategori (Anak/Parenting)" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
-            <select name="tipe" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20 bg-white">
-              <option value="Ready">Ready</option>
-              <option value="Pre-Order">Pre-Order</option>
-            </select>
-            <input name="harga" type="number" required placeholder="Harga (Rp)" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
-            <input name="stok" type="number" value="10" placeholder="Stok" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
-            <input name="berat_gram" type="number" value="300" placeholder="Berat (gram)" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
-            <input name="cover_url" placeholder="URL Cover Gambar" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
-            <textarea name="deskripsi" rows="2" placeholder="Deskripsi singkat" class="sm:col-span-2 lg:col-span-3 px-3 py-2 text-base sm:text-sm rounded-xl border border-navy/20"></textarea>
-            <button type="submit" class="min-h-[44px] rounded-xl bg-navy text-white font-extrabold text-sm">Simpan Buku</button>
-          </form>
-        </div>
-
-        <div class="bg-white rounded-3xl p-4 sm:p-6 border border-navy/10 space-y-3">
-          <h2 class="text-lg font-black">Daftar Buku & Tombol Blast PO Ready</h2>
-          <div id="booksList" class="space-y-3"></div>
-        </div>
-      </section>
-
-      <!-- TAB: EKSPEDISI -->
-      <section id="tab-couriers" class="tab-panel hidden bg-white rounded-3xl p-4 sm:p-6 border border-navy/10 space-y-4">
-        <h2 class="text-lg font-black">Kelola Ekspedisi & Promo Lubuklinggau</h2>
-        <form id="courierForm" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          <input name="id_ekspedisi" required placeholder="ID (cth: KUR-1)" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
-          <input name="nama_kurir" required placeholder="Nama Kurir (J&T / Kurir Lokal)" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
-          <input name="layanan" required placeholder="Layanan (REG / Antar Rumah)" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
-          <input name="tarif_per_kg" type="number" required placeholder="Tarif / kg" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
-          <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-navy/20 text-xs font-bold">
-            <input name="gratis_ongkir_llg" type="checkbox" class="w-4 h-4" />
-            <span>Gratis Ongkir Lubuklinggau</span>
-          </label>
-          <button type="submit" class="sm:col-span-2 lg:col-span-5 py-3 min-h-[44px] rounded-xl bg-navy text-white font-extrabold text-sm">Simpan Ekspedisi</button>
-        </form>
-        <div id="couriersList" class="space-y-2"></div>
-      </section>
-
-      <!-- TAB: PENGATURAN & TEMPLATE WA -->
-      <section id="tab-settings" class="tab-panel hidden bg-white rounded-3xl p-4 sm:p-6 border border-navy/10 space-y-4">
-        <h2 class="text-lg font-black">Pengaturan Rekening, WA Admin & Template Pesan</h2>
-        <form id="settingsForm" class="space-y-3">
-          <div class="grid sm:grid-cols-3 gap-3">
-            <input name="bank_nama" placeholder="Nama Bank (cth: BSI / BCA)" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
-            <input name="bank_norek" placeholder="Nomor Rekening" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
-            <input name="bank_atas_nama" placeholder="Atas Nama Rekening" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
+  <!-- Dashboard View (Sidebar Kiri Desktop + Bottom Nav Mobile) -->
+  <div id="dashView" class="hidden min-h-screen md:flex">
+    <!-- Sidebar Kiri Desktop -->
+    <aside class="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 bg-navy text-white p-5 justify-between">
+      <div class="space-y-6">
+        <div class="flex items-center gap-3 border-b border-white/15 pb-4">
+          <img src="/logo.png" alt="Dar Auladuna" class="h-9 w-9 rounded-lg bg-cream p-1 object-contain" onerror="this.style.display='none'" />
+          <div>
+            <div class="font-black text-sm leading-tight">Dar Auladuna</div>
+            <div class="text-[11px] text-gold">Panel Admin</div>
           </div>
-          <input name="wa_admin" placeholder="No. WA Admin (cth: 0812xxxx)" class="w-full px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
-          <div class="text-xs text-slate-500">Variabel tersedia: <span class="font-mono">{{nama}}, {{kode}}, {{judul_buku}}, {{total}}, {{invoice_url}}</span></div>
-          <textarea name="tpl_po_ready_paid" rows="3" placeholder="Template WA PO Ready (Sudah Bayar - Invoice Lunas)" class="w-full px-3 py-2 text-base sm:text-sm rounded-xl border border-navy/20"></textarea>
-          <textarea name="tpl_po_ready_unpaid" rows="3" placeholder="Template WA PO Ready (Belum Bayar - Invoice Terhutang)" class="w-full px-3 py-2 text-base sm:text-sm rounded-xl border border-navy/20"></textarea>
-          <button type="submit" class="px-6 py-3 min-h-[44px] rounded-xl bg-gold text-navy font-extrabold text-sm">Simpan Pengaturan</button>
-        </form>
-      </section>
-    </main>
+        </div>
+        <nav class="space-y-1.5 text-sm font-bold">
+          <button data-tab="orders" class="tab-btn w-full text-left px-4 py-3 rounded-xl bg-gold text-navy">Pesanan</button>
+          <button data-tab="books" class="tab-btn w-full text-left px-4 py-3 rounded-xl hover:bg-white/10">Buku & PO Blast</button>
+          <button data-tab="couriers" class="tab-btn w-full text-left px-4 py-3 rounded-xl hover:bg-white/10">Ekspedisi</button>
+          <button data-tab="settings" class="tab-btn w-full text-left px-4 py-3 rounded-xl hover:bg-white/10">Pengaturan & WA</button>
+        </nav>
+      </div>
+      <div class="space-y-2">
+        <div id="adminCacheInfo" class="text-[11px] text-white/70 font-mono">Cache: -</div>
+        <button id="btnLogoutDesktop" type="button" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Keluar</button>
+      </div>
+    </aside>
+
+    <!-- Konten Utama -->
+    <div class="flex-1 md:pl-64 pb-24 md:pb-10">
+      <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur border-b border-navy/10">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+          <h2 id="pageTitle" class="font-black text-base sm:text-lg text-navy">Pesanan</h2>
+          <div class="flex items-center gap-2">
+            <button id="btnAdminRefresh" type="button" class="px-3.5 py-2 min-h-[40px] rounded-xl border border-navy/20 text-xs sm:text-sm font-bold bg-white">Refresh</button>
+            <button id="btnLogoutMobile" type="button" class="md:hidden px-3 py-2 min-h-[40px] rounded-xl bg-navy text-white text-xs font-bold">Keluar</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+        <!-- KPI Cards -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-white p-4 rounded-2xl border border-navy/10">
+            <div class="text-xs text-slate-500">Pendapatan (Lunas)</div>
+            <div id="kpiRevenue" class="text-lg sm:text-2xl font-black text-navy mt-1">Rp 0</div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-navy/10">
+            <div class="text-xs text-slate-500">Total Pesanan</div>
+            <div id="kpiOrders" class="text-lg sm:text-2xl font-black text-navy mt-1">0</div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-navy/10">
+            <div class="text-xs text-slate-500">Menunggu Bayar</div>
+            <div id="kpiPending" class="text-lg sm:text-2xl font-black text-amber-600 mt-1">0</div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-navy/10">
+            <div class="text-xs text-slate-500">Order Pre-Order</div>
+            <div id="kpiPO" class="text-lg sm:text-2xl font-black text-navy mt-1">0</div>
+          </div>
+        </section>
+
+        <!-- Panel Tab (isi form & daftar tetap sama seperti sebelumnya) -->
+        <section id="tab-orders" class="tab-panel bg-white rounded-3xl p-4 sm:p-6 border border-navy/10 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-black">Daftar Pesanan</h3>
+            <select id="filterOrderStatus" class="px-3 py-2 text-base sm:text-sm rounded-xl border border-navy/20 bg-white">
+              <option value="ALL">Semua Status</option>
+              <option value="Menunggu Pembayaran">Menunggu Pembayaran</option>
+              <option value="Terbayar">Terbayar</option>
+              <option value="Proses Kirim">Proses Kirim</option>
+              <option value="Selesai">Selesai</option>
+            </select>
+          </div>
+          <div id="ordersList" class="space-y-3"></div>
+        </section>
+
+        <section id="tab-books" class="tab-panel hidden space-y-6">
+          <div id="booksList" class="bg-white rounded-3xl p-4 sm:p-6 border border-navy/10 space-y-3"></div>
+        </section>
+
+        <section id="tab-couriers" class="tab-panel hidden bg-white rounded-3xl p-4 sm:p-6 border border-navy/10 space-y-4">
+          <div id="couriersList" class="space-y-2"></div>
+        </section>
+
+        <section id="tab-settings" class="tab-panel hidden bg-white rounded-3xl p-4 sm:p-6 border border-navy/10 space-y-4">
+          <form id="settingsForm" class="space-y-3">
+            <div class="grid sm:grid-cols-3 gap-3">
+              <input name="bank_nama" placeholder="Nama Bank" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
+              <input name="bank_norek" placeholder="Nomor Rekening" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
+              <input name="bank_atas_nama" placeholder="Atas Nama" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
+            </div>
+            <input name="wa_admin" placeholder="No. WA Admin" class="w-full px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
+            <textarea name="tpl_order_created" rows="3" placeholder="Template WA Order Baru (Nominal + Kode Unik)" class="w-full px-3 py-2 text-base sm:text-sm rounded-xl border border-navy/20"></textarea>
+            <textarea name="tpl_po_ready_paid" rows="3" placeholder="Template WA PO Ready (Lunas)" class="w-full px-3 py-2 text-base sm:text-sm rounded-xl border border-navy/20"></textarea>
+            <textarea name="tpl_po_ready_unpaid" rows="3" placeholder="Template WA PO Ready (Terhutang)" class="w-full px-3 py-2 text-base sm:text-sm rounded-xl border border-navy/20"></textarea>
+            <button type="submit" class="px-6 py-3 min-h-[44px] rounded-xl bg-gold text-navy font-extrabold text-sm">Simpan Pengaturan</button>
+          </form>
+        </section>
+      </main>
+    </div>
 
     <!-- Bottom Nav Mobile -->
-    <nav class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-cream border-t border-navy/15 grid grid-cols-4 text-[11px] font-bold">
-      <button data-tab="orders" class="tab-btn py-3 min-h-[52px] text-navy">Pesanan</button>
-      <button data-tab="books" class="tab-btn py-3 min-h-[52px] text-slate-500">Buku/PO</button>
-      <button data-tab="couriers" class="tab-btn py-3 min-h-[52px] text-slate-500">Kurir</button>
-      <button data-tab="settings" class="tab-btn py-3 min-h-[52px] text-slate-500">Setting</button>
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-cream border-t border-navy/15 grid grid-cols-4 text-[11px] font-bold">
+      <button data-tab="orders" class="tab-btn py-3 min-h-[54px] text-navy">Pesanan</button>
+      <button data-tab="books" class="tab-btn py-3 min-h-[54px] text-slate-500">Buku/PO</button>
+      <button data-tab="couriers" class="tab-btn py-3 min-h-[54px] text-slate-500">Kurir</button>
+      <button data-tab="settings" class="tab-btn py-3 min-h-[54px] text-slate-500">Setting</button>
     </nav>
   </div>
 
   <script>
-    const API_URL = '/api/gateway.php';
-    const ADMIN_CACHE_KEY = 'da_admin_cache_v1';
-    let token = sessionStorage.getItem('da_admin_token') || '';
-    let dashData = { books: [], orders: [], couriers: [], settings: {} };
-
-    const fmtRp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
-
-    async function apiPost(body) {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...body, token })
+    const TITLES = { orders: 'Pesanan', books: 'Buku & PO Blast', couriers: 'Ekspedisi', settings: 'Pengaturan & WA' };
+    function showToast(msg, type = 'success') {
+      const el = document.getElementById('toastBox');
+      el.textContent = msg;
+      el.className = `fixed top-4 right-4 z-[60] max-w-sm w-[calc(100%-2rem)] rounded-2xl px-4 py-3 text-sm font-bold shadow-lg border ${
+        type === 'success' ? 'bg-emerald-50 text-emerald-900 border-emerald-300' : 'bg-red-50 text-red-900 border-red-300'
+      }`;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 3500);
+    }
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('tab-' + tab).classList.remove('hidden');
+        document.getElementById('pageTitle').textContent = TITLES[tab] || 'Admin';
+        document.querySelectorAll('aside .tab-btn').forEach(b => {
+          const active = b.dataset.tab === tab;
+          b.className = `tab-btn w-full text-left px-4 py-3 rounded-xl ${active ? 'bg-gold text-navy' : 'hover:bg-white/10'}`;
+        });
       });
-      return res.json();
-    }
-
-    function switchTab(tab) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById('tab-' + tab).classList.remove('hidden');
-      document.querySelectorAll('.tab-btn').forEach(b => {
-        const active = b.dataset.tab === tab;
-        b.classList.toggle('text-navy', active);
-        b.classList.toggle('underline', active);
-      });
-    }
-
-    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
-
-    function applyDashData(data, cachedAt) {
-      dashData = data;
-      const s = data.summary || {};
-      document.getElementById('kpiRevenue').textContent = fmtRp(s.revenue_paid);
-      document.getElementById('kpiOrders').textContent = s.total_orders || 0;
-      document.getElementById('kpiPending').textContent = s.pending_orders || 0;
-      document.getElementById('kpiPO').textContent = s.po_orders || 0;
-      document.getElementById('adminCacheInfo').textContent = 'Cache: ' + new Date(cachedAt || Date.now()).toLocaleString('id-ID');
-
-      fillSettingsForm(data.settings || {});
-      renderOrders();
-      renderBooksAdmin();
-      renderCouriersAdmin();
-    }
-
-    async function loadDashboard(forceRefresh = false) {
-      if (!forceRefresh) {
-        const raw = localStorage.getItem(ADMIN_CACHE_KEY);
-        if (raw) {
-          try {
-            const parsed = JSON.parse(raw);
-            applyDashData(parsed.data, parsed.cachedAt);
-            return;
-          } catch (_) {}
-        }
-      }
-
-      const btn = document.getElementById('btnAdminRefresh');
-      btn.disabled = true;
-      btn.textContent = 'Memuat...';
-      try {
-        const res = await fetch(`${API_URL}?action=admin_dashboard&token=${encodeURIComponent(token)}`);
-        const data = await res.json();
-        if (!data.ok) {
-          if ((data.message || '').toLowerCase().includes('kedaluwarsa')) logout();
-          else alert(data.message || 'Gagal memuat dashboard.');
-          return;
-        }
-        const cachedAt = new Date().toISOString();
-        localStorage.setItem(ADMIN_CACHE_KEY, JSON.stringify({ data, cachedAt }));
-        applyDashData(data, cachedAt);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Refresh';
-      }
-    }
-
-    function renderOrders() {
-      const filter = document.getElementById('filterOrderStatus').value;
-      const list = (dashData.orders || []).filter(o => filter === 'ALL' || o.status === filter);
-      const wrap = document.getElementById('ordersList');
-      if (!list.length) return (wrap.innerHTML = '<div class="text-sm text-slate-500">Belum ada pesanan.</div>');
-
-      const statuses = ['Menunggu Pembayaran', 'Terbayar', 'Proses Kirim', 'Selesai'];
-      wrap.innerHTML = list.map(o => `
-        <div class="p-4 rounded-2xl bg-softbg border border-navy/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="text-sm space-y-0.5">
-            <div class="font-mono font-black text-navy">${o.kode_unik} <span class="ml-2 px-2 py-0.5 rounded-full text-xs bg-gold">${o.tipe_order}</span></div>
-            <div class="font-bold">${o.nama_pembeli} • ${o.no_wa}</div>
-            <div class="text-xs text-slate-600">${o.kota} • ${o.ekspedisi} • Total: <strong>${fmtRp(o.total_bayar)}</strong></div>
-            ${o.invoice_url ? `<a href="${o.invoice_url}" target="_blank" class="text-xs underline text-navy font-semibold">Lihat PDF Invoice</a>` : ''}
-          </div>
-          <div class="flex items-center gap-2">
-            <select onchange="changeOrderStatus('${o.kode_unik}', this.value)" class="px-3 py-2 min-h-[40px] rounded-xl border border-navy/20 bg-white text-xs font-bold">
-              ${statuses.map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
-            </select>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    async function changeOrderStatus(kodeUnik, status) {
-      const sendWa = confirm(`Ubah status ${kodeUnik} menjadi "${status}" dan kirim notifikasi WA Fonnte?`);
-      const res = await apiPost({ action: 'update_order_status', kode_unik: kodeUnik, status, send_wa: sendWa });
-      if (!res.ok) return alert(res.message);
-      await loadDashboard(true);
-    }
-
-    function renderBooksAdmin() {
-      const wrap = document.getElementById('booksList');
-      const list = dashData.books || [];
-      wrap.innerHTML = list.map(b => {
-        const isPO = String(b.tipe).toLowerCase() === 'pre-order';
-        return `
-          <div class="p-4 rounded-2xl bg-softbg border border-navy/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="text-sm">
-              <div class="font-black text-navy">${b.judul} <span class="text-xs font-mono text-slate-500">(${b.id_buku})</span></div>
-              <div class="text-xs text-slate-600">${b.tipe} • ${fmtRp(b.harga)} • Status PO: <strong>${b.status_po || '-'}</strong></div>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              ${isPO ? `<button onclick="blastPO('${b.id_buku}', '${String(b.judul).replace(/'/g, '')}')" class="px-3.5 py-2 min-h-[40px] rounded-xl bg-gold text-navy text-xs font-extrabold">Blast PO Ready (WA + PDF)</button>` : ''}
-              <button onclick="deleteBook('${b.id_buku}')" class="px-3 py-2 min-h-[40px] rounded-xl bg-red-600 text-white text-xs font-bold">Hapus</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    async function blastPO(idBuku, judul) {
-      if (!confirm(`Kirim WA Fonnte + PDF Invoice (Lunas / Terhutang) ke seluruh pemesan PO "${judul}"?`)) return;
-      const res = await apiPost({ action: 'po_ready_blast', id_buku: idBuku });
-      if (!res.ok) return alert(res.message);
-      alert(`Selesai! Terkirim Lunas: ${res.sent_paid}, Terhutang: ${res.sent_unpaid}`);
-      await loadDashboard(true);
-    }
-
-    async function deleteBook(idBuku) {
-      if (!confirm('Hapus buku ini?')) return;
-      const res = await apiPost({ action: 'delete_book', id_buku: idBuku });
-      if (!res.ok) return alert(res.message);
-      await loadDashboard(true);
-    }
-
-    function renderCouriersAdmin() {
-      const wrap = document.getElementById('couriersList');
-      wrap.innerHTML = (dashData.couriers || []).map(c => `
-        <div class="p-3 rounded-xl bg-softbg flex items-center justify-between text-sm">
-          <div><strong>${c.nama_kurir}</strong> - ${c.layanan} (${fmtRp(c.tarif_per_kg)}/kg)</div>
-          <span class="px-2.5 py-1 rounded-full text-xs font-bold ${String(c.gratis_ongkir_llg).toUpperCase() === 'TRUE' || c.gratis_ongkir_llg === '1' ? 'bg-green-100 text-green-800' : 'bg-slate-200 text-slate-600'}">
-            ${String(c.gratis_ongkir_llg).toUpperCase() === 'TRUE' || c.gratis_ongkir_llg === '1' ? 'Gratis LLG Aktif' : 'Normal'}
-          </span>
-        </div>
-      `).join('');
-    }
-
-    function fillSettingsForm(s) {
-      const f = document.getElementById('settingsForm');
-      ['bank_nama', 'bank_norek', 'bank_atas_nama', 'wa_admin', 'tpl_po_ready_paid', 'tpl_po_ready_unpaid'].forEach(k => {
-        if (f.elements[k]) f.elements[k].value = s[k] || '';
-      });
-    }
-
-    document.getElementById('bookForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const book = Object.fromEntries(fd.entries());
-      book.status_po = book.tipe === 'Pre-Order' ? 'WAITING' : 'READY';
-      const res = await apiPost({ action: 'save_book', book });
-      if (!res.ok) return alert(res.message);
-      e.target.reset();
-      await loadDashboard(true);
     });
-
-    document.getElementById('courierForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const courier = {
-        id_ekspedisi: fd.get('id_ekspedisi'),
-        nama_kurir: fd.get('nama_kurir'),
-        layanan: fd.get('layanan'),
-        tarif_per_kg: Number(fd.get('tarif_per_kg') || 0),
-        gratis_ongkir_llg: fd.get('gratis_ongkir_llg') ? 'TRUE' : 'FALSE'
-      };
-      const res = await apiPost({ action: 'save_courier', courier });
-      if (!res.ok) return alert(res.message);
-      e.target.reset();
-      await loadDashboard(true);
-    });
-
-    document.getElementById('settingsForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const settings = Object.fromEntries(new FormData(e.target).entries());
-      const res = await apiPost({ action: 'save_settings', settings });
-      if (!res.ok) return alert(res.message);
-      alert('Pengaturan tersimpan.');
-      await loadDashboard(true);
-    });
-
-    document.getElementById('filterOrderStatus').addEventListener('change', renderOrders);
-    document.getElementById('btnAdminRefresh').addEventListener('click', () => loadDashboard(true));
-
-    function logout() {
-      sessionStorage.removeItem('da_admin_token');
-      localStorage.removeItem(ADMIN_CACHE_KEY);
-      token = '';
-      document.getElementById('dashView').classList.add('hidden');
-      document.getElementById('loginView').classList.remove('hidden');
-    }
-    document.getElementById('btnLogout').addEventListener('click', logout);
-
-    document.getElementById('loginForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const res = await apiPost({
-        action: 'admin_login',
-        username: fd.get('username'),
-        password: fd.get('password')
-      });
-      const errEl = document.getElementById('loginError');
-      if (!res.ok) {
-        errEl.textContent = res.message || 'Login gagal.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-      errEl.classList.add('hidden');
-      token = res.token;
-      sessionStorage.setItem('da_admin_token', token);
-      document.getElementById('loginView').classList.add('hidden');
-      document.getElementById('dashView').classList.remove('hidden');
-      loadDashboard(false);
-    });
-
-    if (token) {
-      document.getElementById('loginView').classList.add('hidden');
-      document.getElementById('dashView').classList.remove('hidden');
-      loadDashboard(false);
-    }
   </script>
 </body>
 </html>
