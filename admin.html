@@ -31,7 +31,7 @@
       <div class="text-center">
         <img src="/logo.png" alt="Dar Auladuna" class="h-12 mx-auto mb-2 object-contain" onerror="this.style.display='none'" />
         <h1 class="text-xl font-black text-navy">Admin Dar Auladuna</h1>
-        <p class="text-xs text-slate-500">Masuk untuk kelola pesanan, PO & pengaturan</p>
+        <p class="text-xs text-slate-500">Masuk untuk kelola pesanan, PO &amp; pengaturan</p>
       </div>
       <input name="username" type="text" required placeholder="Username" class="w-full px-4 py-3 text-base sm:text-sm rounded-xl border border-navy/20" />
       <input name="password" type="password" required placeholder="Password" class="w-full px-4 py-3 text-base sm:text-sm rounded-xl border border-navy/20" />
@@ -39,8 +39,8 @@
     </form>
   </div>
 
-  <!-- Dashboard View -->
-  <div id="dashView" class="hidden min-h-screen md:flex">
+  <!-- Dashboard View (hidden penuh sampai login sukses) -->
+  <div id="dashView" class="hidden min-h-screen">
     <!-- Sidebar Kiri Desktop -->
     <aside class="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 bg-navy text-white p-5 justify-between">
       <div class="space-y-6">
@@ -211,6 +211,20 @@
       showToast._t = setTimeout(() => el.classList.add('hidden'), 3800);
     }
 
+    function setLoggedIn(isLoggedIn) {
+      const loginView = document.getElementById('loginView');
+      const dashView = document.getElementById('dashView');
+      if (isLoggedIn) {
+        loginView.classList.add('hidden');
+        dashView.classList.remove('hidden');
+        dashView.classList.add('md:flex');
+      } else {
+        dashView.classList.add('hidden');
+        dashView.classList.remove('md:flex');
+        loginView.classList.remove('hidden');
+      }
+    }
+
     async function apiPost(body) {
       const res = await fetch(API_URL, {
         method: 'POST',
@@ -271,8 +285,12 @@
         const res = await fetch(`${API_URL}?action=admin_dashboard&token=${encodeURIComponent(token)}`);
         const data = await res.json();
         if (!data.ok) {
-          if ((data.message || '').toLowerCase().includes('kedaluwarsa')) logout();
-          else showToast(data.message || 'Gagal memuat dashboard.', 'error');
+          if ((data.message || '').toLowerCase().includes('kedaluwarsa') || (data.message || '').toLowerCase().includes('sesi')) {
+            logout();
+            showToast('Sesi berakhir, silakan login ulang.', 'error');
+          } else {
+            showToast(data.message || 'Gagal memuat dashboard.', 'error');
+          }
           return;
         }
         const cachedAt = new Date().toISOString();
@@ -464,8 +482,7 @@
       sessionStorage.removeItem('da_admin_token');
       localStorage.removeItem(ADMIN_CACHE_KEY);
       token = '';
-      document.getElementById('dashView').classList.add('hidden');
-      document.getElementById('loginView').classList.remove('hidden');
+      setLoggedIn(false);
     }
     document.getElementById('btnLogoutDesktop').addEventListener('click', logout);
     document.getElementById('btnLogoutMobile').addEventListener('click', logout);
@@ -481,16 +498,16 @@
       if (!res.ok) return showToast(res.message || 'Login gagal.', 'error');
       token = res.token;
       sessionStorage.setItem('da_admin_token', token);
-      document.getElementById('loginView').classList.add('hidden');
-      document.getElementById('dashView').classList.remove('hidden');
+      setLoggedIn(true);
       showToast('Berhasil masuk ke dashboard.', 'success');
       loadDashboard(false);
     });
 
     if (token) {
-      document.getElementById('loginView').classList.add('hidden');
-      document.getElementById('dashView').classList.remove('hidden');
+      setLoggedIn(true);
       loadDashboard(false);
+    } else {
+      setLoggedIn(false);
     }
   </script>
 </body>
