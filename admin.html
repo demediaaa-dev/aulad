@@ -4,15 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin — Dar Auladuna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
           colors: {
             navy: '#0B2B5B',
             gold: '#F3B32A',
-            softbg: '#F4F7FB',
+            sand: '#F6EEE7',
             cream: '#FFFDF8'
           }
         }
@@ -20,47 +27,75 @@
     }
   </script>
 </head>
-<body class="bg-softbg text-navy antialiased">
+<body class="bg-sand text-navy antialiased selection:bg-gold/40">
 
   <!-- Toast Sukses / Gagal -->
-  <div id="toastBox" class="fixed top-4 right-4 z-[60] hidden max-w-sm w-[calc(100%-2rem)] rounded-2xl px-4 py-3 text-sm font-bold shadow-lg border"></div>
+  <div id="toastBox" class="fixed top-4 right-4 z-[60] hidden max-w-sm w-[calc(100%-2rem)] rounded-2xl px-4 py-3 text-sm font-bold shadow-lg border flex items-center gap-2.5"></div>
 
   <!-- Login Screen -->
   <div id="loginView" class="min-h-screen flex items-center justify-center p-4">
-    <form id="loginForm" class="bg-white w-full max-w-sm rounded-3xl p-7 border border-navy/10 shadow-lg space-y-4">
-      <div class="text-center">
+    <form id="loginForm" class="bg-cream w-full max-w-sm rounded-3xl p-7 border border-navy/15 shadow-sm space-y-4">
+      <div class="text-center space-y-1">
         <img src="/logo.png" alt="Dar Auladuna" class="h-12 mx-auto mb-2 object-contain" onerror="this.style.display='none'" />
-        <h1 class="text-xl font-black text-navy">Admin Dar Auladuna</h1>
-        <p class="text-xs text-slate-500">Masuk untuk kelola pesanan, PO &amp; pengaturan</p>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sand text-navy text-[11px] font-bold border border-navy/10">
+          <i class="bx bx-shield-quarter text-gold text-sm"></i>
+          Portal Admin
+        </span>
+        <h1 class="text-xl font-extrabold text-navy pt-1">Dar Auladuna</h1>
+        <p class="text-xs text-slate-600">Masuk untuk kelola pesanan, PO, nasehat &amp; pengaturan</p>
       </div>
-      <input name="username" type="text" required placeholder="Username" class="w-full px-4 py-3 text-base sm:text-sm rounded-xl border border-navy/20" />
-      <input name="password" type="password" required placeholder="Password" class="w-full px-4 py-3 text-base sm:text-sm rounded-xl border border-navy/20" />
-      <button type="submit" class="w-full py-3 min-h-[44px] rounded-xl bg-navy text-white font-extrabold text-sm hover:bg-navy/90">Masuk</button>
+      <div class="space-y-3">
+        <div class="relative">
+          <i class="bx bx-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+          <input name="username" type="text" required placeholder="Username" class="w-full pl-10 pr-4 py-3 text-base sm:text-sm rounded-2xl border border-navy/15 bg-white focus:outline-none focus:border-navy" />
+        </div>
+        <div class="relative">
+          <i class="bx bx-lock-alt absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+          <input name="password" type="password" required placeholder="Password" class="w-full pl-10 pr-4 py-3 text-base sm:text-sm rounded-2xl border border-navy/15 bg-white focus:outline-none focus:border-navy" />
+        </div>
+      </div>
+      <button type="submit" class="w-full py-3 min-h-[44px] rounded-2xl bg-navy text-cream font-extrabold text-sm hover:bg-navy/95 transition inline-flex items-center justify-center gap-2">
+        <span>Masuk</span>
+        <i class="bx bx-right-arrow-alt text-lg text-gold"></i>
+      </button>
     </form>
   </div>
 
   <!-- Dashboard View (hidden penuh sampai login sukses) -->
   <div id="dashView" class="hidden min-h-screen">
     <!-- Sidebar Kiri Desktop -->
-    <aside class="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 bg-navy text-white p-5 justify-between">
+    <aside class="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 bg-navy text-cream p-5 justify-between border-r border-navy/20">
       <div class="space-y-6">
         <div class="flex items-center gap-3 border-b border-white/15 pb-4">
-          <img src="/logo.png" alt="Dar Auladuna" class="h-9 w-9 rounded-lg bg-cream p-1 object-contain" onerror="this.style.display='none'" />
+          <img src="/logo.png" alt="Dar Auladuna" class="h-10 w-10 rounded-xl bg-cream p-1.5 object-contain" onerror="this.style.display='none'" />
           <div>
-            <div class="font-black text-sm leading-tight">Dar Auladuna</div>
-            <div class="text-[11px] text-gold">Panel Admin</div>
+            <div class="font-extrabold text-sm leading-tight">Dar Auladuna</div>
+            <div class="text-[11px] text-gold font-semibold">Panel Admin</div>
           </div>
         </div>
         <nav class="space-y-1.5 text-sm font-bold">
-          <button type="button" data-tab="orders" class="tab-btn w-full text-left px-4 py-3 rounded-xl bg-gold text-navy">Pesanan</button>
-          <button type="button" data-tab="books" class="tab-btn w-full text-left px-4 py-3 rounded-xl hover:bg-white/10">Buku &amp; PO Blast</button>
-          <button type="button" data-tab="couriers" class="tab-btn w-full text-left px-4 py-3 rounded-xl hover:bg-white/10">Ekspedisi</button>
-          <button type="button" data-tab="settings" class="tab-btn w-full text-left px-4 py-3 rounded-xl hover:bg-white/10">Pengaturan &amp; WA</button>
+          <button type="button" data-tab="orders" class="tab-btn w-full flex items-center gap-3 text-left px-4 py-3 rounded-2xl bg-gold text-navy">
+            <i class="bx bx-receipt text-lg"></i><span>Pesanan</span>
+          </button>
+          <button type="button" data-tab="books" class="tab-btn w-full flex items-center gap-3 text-left px-4 py-3 rounded-2xl hover:bg-white/10">
+            <i class="bx bx-book-open text-lg"></i><span>Buku &amp; PO Blast</span>
+          </button>
+          <button type="button" data-tab="notes" class="tab-btn w-full flex items-center gap-3 text-left px-4 py-3 rounded-2xl hover:bg-white/10">
+            <i class="bx bx-edit text-lg"></i><span>Nasehat</span>
+          </button>
+          <button type="button" data-tab="couriers" class="tab-btn w-full flex items-center gap-3 text-left px-4 py-3 rounded-2xl hover:bg-white/10">
+            <i class="bx bx-package text-lg"></i><span>Ekspedisi</span>
+          </button>
+          <button type="button" data-tab="settings" class="tab-btn w-full flex items-center gap-3 text-left px-4 py-3 rounded-2xl hover:bg-white/10">
+            <i class="bx bx-cog text-lg"></i><span>Pengaturan &amp; WA</span>
+          </button>
         </nav>
       </div>
-      <div class="space-y-2">
-        <div id="adminCacheInfo" class="text-[11px] text-white/70 font-mono">Cache: -</div>
-        <button id="btnLogoutDesktop" type="button" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Keluar</button>
+      <div class="space-y-2.5 pt-4 border-t border-white/10">
+        <div id="adminCacheInfo" class="text-[11px] text-cream/70 font-mono truncate">Cache: -</div>
+        <button id="btnLogoutDesktop" type="button" class="w-full py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-xs font-bold inline-flex items-center justify-center gap-2">
+          <i class="bx bx-log-out text-base"></i><span>Keluar</span>
+        </button>
       </div>
     </aside>
 
@@ -68,10 +103,17 @@
     <div class="flex-1 md:pl-64 pb-24 md:pb-10">
       <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur border-b border-navy/10">
         <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-          <h2 id="pageTitle" class="font-black text-base sm:text-lg text-navy">Pesanan</h2>
+          <div class="flex items-center gap-2.5">
+            <span class="w-2 h-6 rounded-full bg-gold"></span>
+            <h2 id="pageTitle" class="font-extrabold text-base sm:text-lg text-navy">Pesanan</h2>
+          </div>
           <div class="flex items-center gap-2">
-            <button id="btnAdminRefresh" type="button" class="px-3.5 py-2 min-h-[40px] rounded-xl border border-navy/20 text-xs sm:text-sm font-bold bg-white hover:bg-navy/5">Refresh</button>
-            <button id="btnLogoutMobile" type="button" class="md:hidden px-3 py-2 min-h-[40px] rounded-xl bg-navy text-white text-xs font-bold">Keluar</button>
+            <button id="btnAdminRefresh" type="button" class="px-3.5 py-2 min-h-[40px] rounded-xl border border-navy/15 text-xs sm:text-sm font-bold bg-white hover:bg-sand inline-flex items-center gap-1.5">
+              <i class="bx bx-refresh text-base"></i><span>Refresh</span>
+            </button>
+            <button id="btnLogoutMobile" type="button" class="md:hidden px-3 py-2 min-h-[40px] rounded-xl bg-navy text-cream text-xs font-bold inline-flex items-center gap-1">
+              <i class="bx bx-log-out text-sm"></i><span>Keluar</span>
+            </button>
           </div>
         </div>
       </header>
@@ -79,29 +121,41 @@
       <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
         <!-- KPI Cards -->
         <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <div class="bg-white p-4 rounded-2xl border border-navy/10">
-            <div class="text-xs text-slate-500">Pendapatan (Lunas)</div>
-            <div id="kpiRevenue" class="text-lg sm:text-2xl font-black text-navy mt-1">Rp 0</div>
+          <div class="bg-cream p-4 rounded-3xl border border-navy/10">
+            <div class="flex items-center justify-between text-xs text-slate-600 font-semibold">
+              <span>Pendapatan</span>
+              <i class="bx bx-wallet text-lg text-navy/70"></i>
+            </div>
+            <div id="kpiRevenue" class="text-lg sm:text-2xl font-extrabold text-navy mt-1.5">Rp 0</div>
           </div>
-          <div class="bg-white p-4 rounded-2xl border border-navy/10">
-            <div class="text-xs text-slate-500">Total Pesanan</div>
-            <div id="kpiOrders" class="text-lg sm:text-2xl font-black text-navy mt-1">0</div>
+          <div class="bg-cream p-4 rounded-3xl border border-navy/10">
+            <div class="flex items-center justify-between text-xs text-slate-600 font-semibold">
+              <span>Total Pesanan</span>
+              <i class="bx bx-shopping-bag text-lg text-navy/70"></i>
+            </div>
+            <div id="kpiOrders" class="text-lg sm:text-2xl font-extrabold text-navy mt-1.5">0</div>
           </div>
-          <div class="bg-white p-4 rounded-2xl border border-navy/10">
-            <div class="text-xs text-slate-500">Menunggu Bayar</div>
-            <div id="kpiPending" class="text-lg sm:text-2xl font-black text-amber-600 mt-1">0</div>
+          <div class="bg-cream p-4 rounded-3xl border border-navy/10">
+            <div class="flex items-center justify-between text-xs text-slate-600 font-semibold">
+              <span>Menunggu Bayar</span>
+              <i class="bx bx-time-five text-lg text-amber-600"></i>
+            </div>
+            <div id="kpiPending" class="text-lg sm:text-2xl font-extrabold text-amber-700 mt-1.5">0</div>
           </div>
-          <div class="bg-white p-4 rounded-2xl border border-navy/10">
-            <div class="text-xs text-slate-500">Order Pre-Order</div>
-            <div id="kpiPO" class="text-lg sm:text-2xl font-black text-navy mt-1">0</div>
+          <div class="bg-cream p-4 rounded-3xl border border-navy/10">
+            <div class="flex items-center justify-between text-xs text-slate-600 font-semibold">
+              <span>Order Pre-Order</span>
+              <i class="bx bx-layer text-lg text-navy/70"></i>
+            </div>
+            <div id="kpiPO" class="text-lg sm:text-2xl font-extrabold text-navy mt-1.5">0</div>
           </div>
         </section>
 
         <!-- TAB: PESANAN -->
-        <section id="tab-orders" class="tab-panel bg-white rounded-3xl p-4 sm:p-6 border border-navy/10 space-y-4">
+        <section id="tab-orders" class="tab-panel bg-cream rounded-3xl p-4 sm:p-6 border border-navy/10 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-base font-black">Daftar Pesanan</h3>
-            <select id="filterOrderStatus" class="px-3 py-2 text-base sm:text-sm rounded-xl border border-navy/20 bg-white">
+            <h3 class="text-base font-extrabold text-navy">Daftar Pesanan</h3>
+            <select id="filterOrderStatus" class="px-3.5 py-2 text-base sm:text-sm rounded-2xl border border-navy/15 bg-white font-semibold">
               <option value="ALL">Semua Status</option>
               <option value="Menunggu Pembayaran">Menunggu Pembayaran</option>
               <option value="Terbayar">Terbayar</option>
@@ -114,96 +168,143 @@
 
         <!-- TAB: BUKU & PO BLAST -->
         <section id="tab-books" class="tab-panel hidden space-y-6">
-          <div class="bg-white rounded-3xl p-4 sm:p-6 border border-navy/10 space-y-4">
+          <div class="bg-cream rounded-3xl p-4 sm:p-6 border border-navy/10 space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="text-base font-black">Tambah / Edit Buku</h3>
-              <button id="btnResetBookForm" type="button" class="text-xs font-bold text-slate-600 underline">Reset Form</button>
+              <h3 class="text-base font-extrabold text-navy">Tambah / Edit Buku</h3>
+              <button id="btnResetBookForm" type="button" class="text-xs font-bold text-slate-600 hover:text-navy underline">Reset Form</button>
             </div>
             <form id="bookForm" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              <input name="id_buku" required placeholder="ID Buku (cth: BK-01)" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
-              <input name="judul" required placeholder="Judul Buku" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
-              <input name="kategori" placeholder="Kategori (Anak/Parenting)" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
-              <select name="tipe" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20 bg-white">
+              <input name="id_buku" required placeholder="ID Buku (cth: BK-01)" class="px-3.5 py-2.5 text-base sm:text-sm rounded-2xl border border-navy/15 bg-white" />
+              <input name="judul" required placeholder="Judul Buku" class="px-3.5 py-2.5 text-base sm:text-sm rounded-2xl border border-navy/15 bg-white" />
+              <input name="kategori" placeholder="Kategori (Anak/Parenting)" class="px-3.5 py-2.5 text-base sm:text-sm rounded-2xl border border-navy/15 bg-white" />
+              <select name="tipe" class="px-3.5 py-2.5 text-base sm:text-sm rounded-2xl border border-navy/15 bg-white font-semibold">
                 <option value="Ready">Ready</option>
                 <option value="Pre-Order">Pre-Order</option>
               </select>
-              <input name="harga" type="number" required placeholder="Harga (Rp)" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
-              <input name="stok" type="number" value="10" placeholder="Stok" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
-              <input name="berat_gram" type="number" value="300" placeholder="Berat (gram)" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
-              <input name="cover_url" placeholder="URL Cover Gambar" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
-              <textarea name="deskripsi" rows="2" placeholder="Deskripsi singkat" class="sm:col-span-2 lg:col-span-3 px-3 py-2 text-base sm:text-sm rounded-xl border border-navy/20"></textarea>
-              <button type="submit" class="min-h-[44px] rounded-xl bg-navy text-white font-extrabold text-sm">Simpan Buku</button>
+              <input name="harga" type="number" required placeholder="Harga (Rp)" class="px-3.5 py-2.5 text-base sm:text-sm rounded-2xl border border-navy/15 bg-white" />
+              <input name="stok" type="number" value="10" placeholder="Stok" class="px-3.5 py-2.5 text-base sm:text-sm rounded-2xl border border-navy/15 bg-white" />
+              <input name="berat_gram" type="number" value="300" placeholder="Berat (gram)" class="px-3.5 py-2.5 text-base sm:text-sm rounded-2xl border border-navy/15 bg-white" />
+              <input name="cover_url" placeholder="URL Cover Gambar" class="px-3.5 py-2.5 text-base sm:text-sm rounded-2xl border border-navy/15 bg-white" />
+              <textarea name="deskripsi" rows="2" placeholder="Deskripsi singkat" class="sm:col-span-2 lg:col-span-3 px-3.5 py-2.5 text-base sm:text-sm rounded-2xl border border-navy/15 bg-white"></textarea>
+              <button type="submit" class="min-h-[44px] rounded-2xl bg-navy text-cream font-extrabold text-sm hover:bg-navy/95">Simpan Buku</button>
             </form>
           </div>
 
-          <div class="bg-white rounded-3xl p-4 sm:p-6 border border-navy/10 space-y-3">
-            <h3 class="text-base font-black">Daftar Buku &amp; Tombol Blast PO Ready</h3>
+          <div class="bg-cream rounded-3xl p-4 sm:p-6 border border-navy/10 space-y-3">
+            <h3 class="text-base font-extrabold text-navy">Daftar Buku &amp; Tombol Blast PO Ready</h3>
             <div id="booksList" class="space-y-3"></div>
           </div>
         </section>
 
+        <!-- TAB: NASEHAT -->
+        <section id="tab-notes" class="tab-panel hidden space-y-6">
+          <div class="bg-cream rounded-3xl p-4 sm:p-6 border border-navy/10 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-extrabold text-navy">Tulis / Edit Artikel Nasehat</h3>
+              <button id="btnResetNoteForm" type="button" class="text-xs font-bold text-slate-600 hover:text-navy underline">Reset Form</button>
+            </div>
+            <form id="noteForm" class="space-y-3">
+              <div class="grid sm:grid-cols-3 gap-3">
+                <input name="id_nasehat" placeholder="ID (otomatis jika kosong)" class="px-3.5 py-2.5 text-base sm:text-sm rounded-2xl border border-navy/15 bg-white" />
+                <input name="judul" required placeholder="Judul Nasehat" class="sm:col-span-2 px-3.5 py-2.5 text-base sm:text-sm rounded-2xl border border-navy/15 bg-white" />
+              </div>
+              <div class="grid sm:grid-cols-2 gap-3">
+                <input name="penulis" placeholder="Penulis (cth: Tim Dar Auladuna)" class="px-3.5 py-2.5 text-base sm:text-sm rounded-2xl border border-navy/15 bg-white" />
+                <input name="tanggal" type="date" class="px-3.5 py-2.5 text-base sm:text-sm rounded-2xl border border-navy/15 bg-white" />
+              </div>
+              <textarea name="isi" rows="4" required placeholder="Isi artikel nasehat untuk orang tua & anak..." class="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-2xl border border-navy/15 bg-white"></textarea>
+              <button type="submit" class="px-6 py-3 min-h-[44px] rounded-2xl bg-navy text-cream font-extrabold text-sm hover:bg-navy/95">Simpan Nasehat</button>
+            </form>
+          </div>
+
+          <div class="bg-cream rounded-3xl p-4 sm:p-6 border border-navy/10 space-y-3">
+            <h3 class="text-base font-extrabold text-navy">Daftar Nasehat Terbit</h3>
+            <div id="notesList" class="space-y-3"></div>
+          </div>
+        </section>
+
         <!-- TAB: EKSPEDISI -->
-        <section id="tab-couriers" class="tab-panel hidden bg-white rounded-3xl p-4 sm:p-6 border border-navy/10 space-y-4">
+        <section id="tab-couriers" class="tab-panel hidden bg-cream rounded-3xl p-4 sm:p-6 border border-navy/10 space-y-4">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="text-base font-black">Kelola Ekspedisi &amp; Promo Lubuklinggau</h3>
-            <button id="btnResetCourierForm" type="button" class="text-xs font-bold text-slate-600 underline">Reset Form</button>
+            <h3 class="text-base font-extrabold text-navy">Kelola Ekspedisi &amp; Promo Lubuklinggau</h3>
+            <button id="btnResetCourierForm" type="button" class="text-xs font-bold text-slate-600 hover:text-navy underline">Reset Form</button>
           </div>
           <form id="courierForm" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            <input name="id_ekspedisi" required placeholder="ID (cth: KUR-1)" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
-            <input name="nama_kurir" required placeholder="Nama Kurir (J&amp;T / Kurir Lokal)" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
-            <input name="layanan" required placeholder="Layanan (REG / Antar Rumah)" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
-            <input name="tarif_per_kg" type="number" required placeholder="Tarif / kg" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
-            <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-navy/20 text-xs font-bold">
-              <input name="gratis_ongkir_llg" type="checkbox" class="w-4 h-4" />
-              <span>Gratis Ongkir Lubuklinggau</span>
+            <input name="id_ekspedisi" required placeholder="ID (cth: KUR-1)" class="px-3.5 py-2.5 text-base sm:text-sm rounded-2xl border border-navy/15 bg-white" />
+            <input name="nama_kurir" required placeholder="Nama Kurir (J&amp;T / Lokal)" class="px-3.5 py-2.5 text-base sm:text-sm rounded-2xl border border-navy/15 bg-white" />
+            <input name="layanan" required placeholder="Layanan (REG / Antar Rumah)" class="px-3.5 py-2.5 text-base sm:text-sm rounded-2xl border border-navy/15 bg-white" />
+            <input name="tarif_per_kg" type="number" required placeholder="Tarif / kg" class="px-3.5 py-2.5 text-base sm:text-sm rounded-2xl border border-navy/15 bg-white" />
+            <label class="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl border border-navy/15 bg-white text-xs font-bold cursor-pointer">
+              <input name="gratis_ongkir_llg" type="checkbox" class="w-4 h-4 accent-navy" />
+              <span>Gratis LLG</span>
             </label>
-            <button type="submit" class="sm:col-span-2 lg:col-span-5 py-3 min-h-[44px] rounded-xl bg-navy text-white font-extrabold text-sm">Simpan Ekspedisi</button>
+            <button type="submit" class="sm:col-span-2 lg:col-span-5 py-3 min-h-[44px] rounded-2xl bg-navy text-cream font-extrabold text-sm hover:bg-navy/95">Simpan Ekspedisi</button>
           </form>
-          <div id="couriersList" class="space-y-2"></div>
+          <div id="couriersList" class="space-y-2.5"></div>
         </section>
 
         <!-- TAB: PENGATURAN & WA -->
-        <section id="tab-settings" class="tab-panel hidden bg-white rounded-3xl p-4 sm:p-6 border border-navy/10 space-y-4">
-          <h3 class="text-base font-black">Pengaturan Rekening, WA Admin &amp; Template Pesan</h3>
+        <section id="tab-settings" class="tab-panel hidden bg-cream rounded-3xl p-4 sm:p-6 border border-navy/10 space-y-4">
+          <h3 class="text-base font-extrabold text-navy">Pengaturan Rekening, WA Admin &amp; Template Pesan</h3>
           <form id="settingsForm" class="space-y-3">
             <div class="grid sm:grid-cols-3 gap-3">
-              <input name="bank_nama" placeholder="Nama Bank (cth: Bank Jago Syariah)" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
-              <input name="bank_norek" placeholder="Nomor Rekening" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
-              <input name="bank_atas_nama" placeholder="Atas Nama Rekening" class="px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
+              <input name="bank_nama" placeholder="Nama Bank (cth: Bank Jago Syariah)" class="px-3.5 py-2.5 text-base sm:text-sm rounded-2xl border border-navy/15 bg-white" />
+              <input name="bank_norek" placeholder="Nomor Rekening" class="px-3.5 py-2.5 text-base sm:text-sm rounded-2xl border border-navy/15 bg-white" />
+              <input name="bank_atas_nama" placeholder="Atas Nama Rekening" class="px-3.5 py-2.5 text-base sm:text-sm rounded-2xl border border-navy/15 bg-white" />
             </div>
-            <input name="wa_admin" placeholder="No. WA Admin (cth: 0878xxxx)" class="w-full px-3 py-2.5 text-base sm:text-sm rounded-xl border border-navy/20" />
-            <div class="text-xs text-slate-500">Variabel tersedia: <span class="font-mono">{{nama}}, {{kode}}, {{judul_buku}}, {{total}}, {{invoice_url}}, {{bank_nama}}, {{bank_norek}}, {{bank_atas_nama}}</span></div>
-            <textarea name="tpl_order_created" rows="3" placeholder="Template WA Order Baru (Nominal + Kode Unik)" class="w-full px-3 py-2 text-base sm:text-sm rounded-xl border border-navy/20"></textarea>
-            <textarea name="tpl_po_ready_paid" rows="3" placeholder="Template WA PO Ready (Sudah Bayar - Invoice Lunas)" class="w-full px-3 py-2 text-base sm:text-sm rounded-xl border border-navy/20"></textarea>
-            <textarea name="tpl_po_ready_unpaid" rows="3" placeholder="Template WA PO Ready (Belum Bayar - Invoice Terhutang)" class="w-full px-3 py-2 text-base sm:text-sm rounded-xl border border-navy/20"></textarea>
-            <button type="submit" class="px-6 py-3 min-h-[44px] rounded-xl bg-gold text-navy font-extrabold text-sm">Simpan Pengaturan</button>
+            <input name="wa_admin" placeholder="No. WA Admin (cth: 0878xxxx)" class="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-2xl border border-navy/15 bg-white" />
+            <div class="text-xs text-slate-600 bg-sand px-3.5 py-2.5 rounded-2xl border border-navy/10">
+              Variabel: <span class="font-mono font-semibold">{{nama}}, {{kode}}, {{judul_buku}}, {{total}}, {{invoice_url}}, {{bank_nama}}, {{bank_norek}}, {{bank_atas_nama}}</span>
+            </div>
+            <textarea name="tpl_order_created" rows="3" placeholder="Template WA Order Baru (Nominal + Kode Unik)" class="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-2xl border border-navy/15 bg-white"></textarea>
+            <textarea name="tpl_po_ready_paid" rows="3" placeholder="Template WA PO Ready (Sudah Bayar - Invoice Lunas)" class="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-2xl border border-navy/15 bg-white"></textarea>
+            <textarea name="tpl_po_ready_unpaid" rows="3" placeholder="Template WA PO Ready (Belum Bayar - Invoice Terhutang)" class="w-full px-3.5 py-2.5 text-base sm:text-sm rounded-2xl border border-navy/15 bg-white"></textarea>
+            <button type="submit" class="px-6 py-3 min-h-[44px] rounded-2xl bg-gold text-navy font-extrabold text-sm hover:brightness-95">Simpan Pengaturan</button>
           </form>
         </section>
       </main>
     </div>
 
-    <!-- Bottom Nav Mobile -->
-    <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-cream border-t border-navy/15 grid grid-cols-4 text-[11px] font-bold">
-      <button type="button" data-tab="orders" class="tab-btn py-3 min-h-[54px] text-navy">Pesanan</button>
-      <button type="button" data-tab="books" class="tab-btn py-3 min-h-[54px] text-slate-500">Buku/PO</button>
-      <button type="button" data-tab="couriers" class="tab-btn py-3 min-h-[54px] text-slate-500">Kurir</button>
-      <button type="button" data-tab="settings" class="tab-btn py-3 min-h-[54px] text-slate-500">Setting</button>
+    <!-- Bottom Nav Mobile (5 tab ringkas, Boxicons only) -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-cream/95 backdrop-blur border-t border-navy/15 grid grid-cols-5 text-[10px] font-bold">
+      <button type="button" data-tab="orders" class="tab-btn py-2 min-h-[56px] flex flex-col items-center justify-center gap-0.5 text-navy">
+        <i class="bx bx-receipt text-xl"></i><span>Pesanan</span>
+      </button>
+      <button type="button" data-tab="books" class="tab-btn py-2 min-h-[56px] flex flex-col items-center justify-center gap-0.5 text-slate-500">
+        <i class="bx bx-book-open text-xl"></i><span>Buku/PO</span>
+      </button>
+      <button type="button" data-tab="notes" class="tab-btn py-2 min-h-[56px] flex flex-col items-center justify-center gap-0.5 text-slate-500">
+        <i class="bx bx-edit text-xl"></i><span>Nasehat</span>
+      </button>
+      <button type="button" data-tab="couriers" class="tab-btn py-2 min-h-[56px] flex flex-col items-center justify-center gap-0.5 text-slate-500">
+        <i class="bx bx-package text-xl"></i><span>Kurir</span>
+      </button>
+      <button type="button" data-tab="settings" class="tab-btn py-2 min-h-[56px] flex flex-col items-center justify-center gap-0.5 text-slate-500">
+        <i class="bx bx-cog text-xl"></i><span>Setting</span>
+      </button>
     </nav>
   </div>
 
   <script>
     const API_URL = '/api/gateway.php';
-    const ADMIN_CACHE_KEY = 'da_admin_cache_v1';
-    const TITLES = { orders: 'Pesanan', books: 'Buku & PO Blast', couriers: 'Ekspedisi', settings: 'Pengaturan & WA' };
+    const ADMIN_CACHE_KEY = 'da_admin_cache_v2';
+    const TITLES = {
+      orders: 'Pesanan',
+      books: 'Buku & PO Blast',
+      notes: 'Nasehat',
+      couriers: 'Ekspedisi',
+      settings: 'Pengaturan & WA'
+    };
     let token = sessionStorage.getItem('da_admin_token') || '';
-    let dashData = { books: [], orders: [], couriers: [], settings: {} };
+    let dashData = { books: [], orders: [], notes: [], couriers: [], settings: {} };
 
     const fmtRp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
 
     function showToast(msg, type = 'success') {
       const el = document.getElementById('toastBox');
-      el.textContent = msg;
-      el.className = `fixed top-4 right-4 z-[60] max-w-sm w-[calc(100%-2rem)] rounded-2xl px-4 py-3 text-sm font-bold shadow-lg border ${
+      const icon = type === 'success' ? 'bx-check-circle' : 'bx-error-circle';
+      el.innerHTML = `<i class="bx ${icon} text-xl shrink-0"></i><span>${msg}</span>`;
+      el.className = `fixed top-4 right-4 z-[60] max-w-sm w-[calc(100%-2rem)] rounded-2xl px-4 py-3 text-sm font-bold shadow-lg border flex items-center gap-2.5 ${
         type === 'success' ? 'bg-emerald-50 text-emerald-900 border-emerald-300' : 'bg-red-50 text-red-900 border-red-300'
       }`;
       el.classList.remove('hidden');
@@ -241,11 +342,11 @@
 
       document.querySelectorAll('aside .tab-btn').forEach(b => {
         const active = b.dataset.tab === tab;
-        b.className = `tab-btn w-full text-left px-4 py-3 rounded-xl ${active ? 'bg-gold text-navy' : 'hover:bg-white/10'}`;
+        b.className = `tab-btn w-full flex items-center gap-3 text-left px-4 py-3 rounded-2xl ${active ? 'bg-gold text-navy' : 'hover:bg-white/10'}`;
       });
       document.querySelectorAll('nav.md\\:hidden .tab-btn').forEach(b => {
         const active = b.dataset.tab === tab;
-        b.className = `tab-btn py-3 min-h-[54px] ${active ? 'text-navy underline' : 'text-slate-500'}`;
+        b.className = `tab-btn py-2 min-h-[56px] flex flex-col items-center justify-center gap-0.5 ${active ? 'text-navy bg-sand/80' : 'text-slate-500'}`;
       });
     }
 
@@ -263,6 +364,7 @@
       fillSettingsForm(data.settings || {});
       renderOrders();
       renderBooksAdmin();
+      renderNotesAdmin();
       renderCouriersAdmin();
     }
 
@@ -280,7 +382,7 @@
 
       const btn = document.getElementById('btnAdminRefresh');
       btn.disabled = true;
-      btn.textContent = 'Memuat...';
+      btn.innerHTML = '<i class="bx bx-loader-alt bx-spin text-base"></i><span>Memuat...</span>';
       try {
         const res = await fetch(`${API_URL}?action=admin_dashboard&token=${encodeURIComponent(token)}`);
         const data = await res.json();
@@ -301,7 +403,7 @@
         showToast('Koneksi bermasalah saat memuat dashboard.', 'error');
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Refresh';
+        btn.innerHTML = '<i class="bx bx-refresh text-base"></i><span>Refresh</span>';
       }
     }
 
@@ -310,21 +412,24 @@
       const list = (dashData.orders || []).filter(o => filter === 'ALL' || o.status === filter);
       const wrap = document.getElementById('ordersList');
       if (!list.length) {
-        wrap.innerHTML = '<div class="text-sm text-slate-500">Belum ada pesanan.</div>';
+        wrap.innerHTML = '<div class="text-sm text-slate-500 py-4 text-center">Belum ada pesanan.</div>';
         return;
       }
 
       const statuses = ['Menunggu Pembayaran', 'Terbayar', 'Proses Kirim', 'Selesai'];
       wrap.innerHTML = list.map(o => `
-        <div class="p-4 rounded-2xl bg-softbg border border-navy/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="p-4 rounded-2xl bg-white border border-navy/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="text-sm space-y-0.5">
-            <div class="font-mono font-black text-navy">${o.kode_unik} <span class="ml-2 px-2 py-0.5 rounded-full text-xs bg-gold">${o.tipe_order}</span></div>
-            <div class="font-bold">${o.nama_pembeli} • ${o.no_wa}</div>
-            <div class="text-xs text-slate-600">${o.kota} • ${o.ekspedisi} • Total: <strong>${fmtRp(o.total_bayar)}</strong></div>
-            ${o.invoice_url ? `<a href="${o.invoice_url}" target="_blank" class="text-xs underline text-navy font-semibold">Lihat PDF Invoice</a>` : ''}
+            <div class="font-mono font-extrabold text-navy flex flex-wrap items-center gap-2">
+              <span>${o.kode_unik}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-sans bg-gold/30 text-navy">${o.tipe_order}</span>
+            </div>
+            <div class="font-bold text-navy">${o.nama_pembeli} • ${o.no_wa}</div>
+            <div class="text-xs text-slate-600">${o.kota} • ${o.ekspedisi} • Total: <strong class="text-navy">${fmtRp(o.total_bayar)}</strong></div>
+            ${o.invoice_url ? `<a href="${o.invoice_url}" target="_blank" class="inline-flex items-center gap-1 text-xs underline text-navy font-semibold pt-0.5"><i class="bx bx-file-blank"></i>Lihat PDF Invoice</a>` : ''}
           </div>
           <div class="flex items-center gap-2">
-            <select onchange="changeOrderStatus('${o.kode_unik}', this.value)" class="px-3 py-2 min-h-[40px] rounded-xl border border-navy/20 bg-white text-xs font-bold">
+            <select onchange="changeOrderStatus('${o.kode_unik}', this.value)" class="px-3 py-2 min-h-[40px] rounded-xl border border-navy/15 bg-sand/60 text-xs font-bold text-navy">
               ${statuses.map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
             </select>
           </div>
@@ -355,25 +460,66 @@
       const wrap = document.getElementById('booksList');
       const list = dashData.books || [];
       if (!list.length) {
-        wrap.innerHTML = '<div class="text-sm text-slate-500">Belum ada buku.</div>';
+        wrap.innerHTML = '<div class="text-sm text-slate-500 py-4 text-center">Belum ada buku.</div>';
         return;
       }
       wrap.innerHTML = list.map(b => {
         const isPO = String(b.tipe).toLowerCase() === 'pre-order';
         return `
-          <div class="p-4 rounded-2xl bg-softbg border border-navy/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="p-4 rounded-2xl bg-white border border-navy/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="text-sm">
-              <div class="font-black text-navy">${b.judul} <span class="text-xs font-mono text-slate-500">(${b.id_buku})</span></div>
-              <div class="text-xs text-slate-600">${b.tipe} • ${fmtRp(b.harga)} • Status PO: <strong>${b.status_po || '-'}</strong></div>
+              <div class="font-extrabold text-navy">${b.judul} <span class="text-xs font-mono text-slate-500">(${b.id_buku})</span></div>
+              <div class="text-xs text-slate-600">${b.tipe} • ${fmtRp(b.harga)} • Status PO: <strong class="text-navy">${b.status_po || '-'}</strong></div>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="editBook('${b.id_buku}')" class="px-3 py-2 min-h-[40px] rounded-xl bg-white border border-navy/20 text-navy text-xs font-bold">Edit</button>
-              ${isPO ? `<button type="button" onclick="blastPO('${b.id_buku}', '${String(b.judul).replace(/'/g, '')}')" class="px-3.5 py-2 min-h-[40px] rounded-xl bg-gold text-navy text-xs font-extrabold">Blast PO Ready (WA + PDF)</button>` : ''}
+              <button type="button" onclick="editBook('${b.id_buku}')" class="px-3 py-2 min-h-[40px] rounded-xl bg-sand border border-navy/15 text-navy text-xs font-bold">Edit</button>
+              ${isPO ? `<button type="button" onclick="blastPO('${b.id_buku}', '${String(b.judul).replace(/'/g, '')}')" class="px-3.5 py-2 min-h-[40px] rounded-xl bg-gold text-navy text-xs font-extrabold">Blast PO Ready</button>` : ''}
               <button type="button" onclick="deleteBook('${b.id_buku}')" class="px-3 py-2 min-h-[40px] rounded-xl bg-red-600 text-white text-xs font-bold">Hapus</button>
             </div>
           </div>
         `;
       }).join('');
+    }
+
+    function editNote(idNasehat) {
+      const n = (dashData.notes || []).find(item => String(item.id_nasehat) === String(idNasehat));
+      if (!n) return;
+      const f = document.getElementById('noteForm');
+      ['id_nasehat', 'judul', 'penulis', 'tanggal', 'isi'].forEach(k => {
+        if (f.elements[k]) f.elements[k].value = n[k] || '';
+      });
+      f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast(`Mode edit nasehat: ${n.id_nasehat}`, 'success');
+    }
+
+    function renderNotesAdmin() {
+      const wrap = document.getElementById('notesList');
+      const list = dashData.notes || [];
+      if (!list.length) {
+        wrap.innerHTML = '<div class="text-sm text-slate-500 py-4 text-center">Belum ada artikel nasehat.</div>';
+        return;
+      }
+      wrap.innerHTML = list.map(n => `
+        <div class="p-4 rounded-2xl bg-white border border-navy/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-sm space-y-0.5">
+            <div class="font-extrabold text-navy">${n.judul}</div>
+            <div class="text-xs text-slate-600">${n.penulis || 'Admin'} • ${n.tanggal || '-'}</div>
+            <div class="text-xs text-slate-600 line-clamp-2">${n.isi || ''}</div>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button type="button" onclick="editNote('${n.id_nasehat}')" class="px-3 py-2 min-h-[40px] rounded-xl bg-sand border border-navy/15 text-navy text-xs font-bold">Edit</button>
+            <button type="button" onclick="deleteNote('${n.id_nasehat}')" class="px-3 py-2 min-h-[40px] rounded-xl bg-red-600 text-white text-xs font-bold">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function deleteNote(idNasehat) {
+      if (!confirm('Hapus artikel nasehat ini?')) return;
+      const res = await apiPost({ action: 'delete_note', id_nasehat: idNasehat });
+      if (!res.ok) return showToast(res.message || 'Gagal menghapus nasehat.', 'error');
+      showToast('Artikel nasehat dihapus.', 'success');
+      await loadDashboard(true);
     }
 
     async function blastPO(idBuku, judul) {
@@ -409,19 +555,19 @@
       const wrap = document.getElementById('couriersList');
       const list = dashData.couriers || [];
       if (!list.length) {
-        wrap.innerHTML = '<div class="text-sm text-slate-500">Belum ada ekspedisi.</div>';
+        wrap.innerHTML = '<div class="text-sm text-slate-500 py-4 text-center">Belum ada ekspedisi.</div>';
         return;
       }
       wrap.innerHTML = list.map(c => {
         const freeLlg = String(c.gratis_ongkir_llg).toUpperCase() === 'TRUE' || c.gratis_ongkir_llg === '1';
         return `
-          <div class="p-3 rounded-xl bg-softbg flex items-center justify-between gap-2 text-sm">
-            <div><strong>${c.nama_kurir}</strong> - ${c.layanan} (${fmtRp(c.tarif_per_kg)}/kg)</div>
+          <div class="p-3.5 rounded-2xl bg-white border border-navy/10 flex items-center justify-between gap-2 text-sm">
+            <div><strong class="text-navy">${c.nama_kurir}</strong> - ${c.layanan} (${fmtRp(c.tarif_per_kg)}/kg)</div>
             <div class="flex items-center gap-2">
-              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${freeLlg ? 'bg-green-100 text-green-800' : 'bg-slate-200 text-slate-600'}">
-                ${freeLlg ? 'Gratis LLG Aktif' : 'Normal'}
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${freeLlg ? 'bg-emerald-100 text-emerald-800' : 'bg-sand text-slate-600'}">
+                ${freeLlg ? 'Gratis LLG' : 'Normal'}
               </span>
-              <button type="button" onclick="editCourier('${c.id_ekspedisi}')" class="px-3 py-1.5 rounded-lg bg-white border border-navy/20 text-xs font-bold">Edit</button>
+              <button type="button" onclick="editCourier('${c.id_ekspedisi}')" class="px-3 py-1.5 rounded-xl bg-sand border border-navy/15 text-xs font-bold text-navy">Edit</button>
             </div>
           </div>
         `;
@@ -436,6 +582,7 @@
     }
 
     document.getElementById('btnResetBookForm').addEventListener('click', () => document.getElementById('bookForm').reset());
+    document.getElementById('btnResetNoteForm').addEventListener('click', () => document.getElementById('noteForm').reset());
     document.getElementById('btnResetCourierForm').addEventListener('click', () => document.getElementById('courierForm').reset());
 
     document.getElementById('bookForm').addEventListener('submit', async (e) => {
@@ -446,6 +593,16 @@
       if (!res.ok) return showToast(res.message || 'Gagal menyimpan buku.', 'error');
       e.target.reset();
       showToast('Buku tersimpan.', 'success');
+      await loadDashboard(true);
+    });
+
+    document.getElementById('noteForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const note = Object.fromEntries(new FormData(e.target).entries());
+      const res = await apiPost({ action: 'save_note', note });
+      if (!res.ok) return showToast(res.message || 'Gagal menyimpan nasehat.', 'error');
+      e.target.reset();
+      showToast('Artikel nasehat tersimpan.', 'success');
       await loadDashboard(true);
     });
 
