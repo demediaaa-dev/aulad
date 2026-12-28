@@ -268,16 +268,30 @@
         <input name="no_wa" type="tel" required placeholder="No. WhatsApp (contoh: 0812xxxx)" class="w-full px-3.5 py-3 text-base sm:text-sm rounded-xl border border-navy/20 bg-white" />
 
         <div class="grid sm:grid-cols-2 gap-3">
-          <input id="cityInput" name="kota" type="text" required placeholder="Kota/Kabupaten (cth: Lubuklinggau)" class="w-full px-3.5 py-3 text-base sm:text-sm rounded-xl border border-navy/20 bg-white" />
-          <input id="postalInput" name="kode_pos" type="text" inputmode="numeric" maxlength="5" pattern="\d{5}" required placeholder="Kode Pos (5 digit, cth: 31611)" class="w-full px-3.5 py-3 text-base sm:text-sm rounded-xl border border-navy/20 bg-white" />
+          <select id="provSelect" name="provinsi" required class="w-full px-3.5 py-3 text-base sm:text-sm rounded-xl border border-navy/20 bg-white">
+            <option value="">Pilih Provinsi...</option>
+          </select>
+          <select id="citySelect" name="kota" required disabled class="w-full px-3.5 py-3 text-base sm:text-sm rounded-xl border border-navy/20 bg-white disabled:bg-slate-100 disabled:text-slate-400">
+            <option value="">Pilih Kota/Kabupaten...</option>
+          </select>
         </div>
 
-        <select id="courierSelect" name="id_ekspedisi" required class="w-full px-3.5 py-3 text-base sm:text-sm rounded-xl border border-navy/20 bg-white"></select>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <select id="districtSelect" name="kecamatan" required disabled class="w-full px-3.5 py-3 text-base sm:text-sm rounded-xl border border-navy/20 bg-white disabled:bg-slate-100 disabled:text-slate-400">
+            <option value="">Pilih Kecamatan...</option>
+          </select>
+          <input id="postalInput" name="kode_pos" type="text" inputmode="numeric" maxlength="5" pattern="\d{5}" required placeholder="Kode Pos (5 digit)" class="w-full px-3.5 py-3 text-base sm:text-sm rounded-xl border border-navy/20 bg-white" />
+        </div>
+
+        <select id="courierSelect" name="id_ekspedisi" required disabled class="w-full px-3.5 py-3 text-base sm:text-sm rounded-xl border border-navy/20 bg-white disabled:bg-slate-100 disabled:text-slate-500">
+          <option value="">Pilih Provinsi, Kota &amp; Kecamatan dulu untuk cek ongkir</option>
+        </select>
+
         <textarea name="alamat" rows="2" required placeholder="Alamat lengkap pengiriman" class="w-full px-3.5 py-3 text-base sm:text-sm rounded-xl border border-navy/20 bg-white"></textarea>
 
         <div class="bg-softbg rounded-2xl p-4 text-sm space-y-1 border border-navy/10">
           <div class="flex justify-between"><span>Subtotal Buku</span><strong id="sumSubtotal">Rp 0</strong></div>
-          <div class="flex justify-between"><span>Ongkir (<span id="rateSource">sheet</span>)</span><strong id="sumOngkir">Rp 0</strong></div>
+          <div class="flex justify-between"><span>Ongkir (<span id="rateSource">-</span>)</span><strong id="sumOngkir">Rp 0</strong></div>
           <div class="text-xs text-slate-500 pt-1">Total akhir akan ditambah <strong>3 digit kode unik</strong> otomatis saat checkout.</div>
         </div>
 
@@ -307,6 +321,7 @@
   <script>
     const CACHE_KEY = 'da_store_cache_v3';
     const API_URL = '/api/gateway.php';
+    const WILAYAH_API = 'https://www.emsifa.com/api-wilayah-indonesia/api';
 
     const FALLBACK_NOTES = [
       {
@@ -337,12 +352,14 @@
       couriers: [],
       notes: [],
       rates: [],
-      rateSource: 'sheet',
+      rateSource: '-',
       settings: {},
       filter: 'ALL',
       cart: JSON.parse(localStorage.getItem('da_cart_v1') || '[]'),
       cached_at: null
     };
+
+    let rateTimer = null;
 
     const fmtRp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
 
@@ -379,7 +396,6 @@
         if (el) el.textContent = 'Cache: ' + new Date(state.cached_at).toLocaleString('id-ID');
         renderBooks();
         renderNotes();
-        renderCouriersFromSheet();
       } catch (err) {
         console.error('applyCache error:', err);
       }
@@ -471,10 +487,102 @@
       return String(city || '').toLowerCase().includes('lubuklinggau') || String(postal || '').startsWith('316');
     }
 
+    function resetCourierDropdown(msg = 'Pilih Provinsi, Kota & Kecamatan dulu untuk cek ongkir') {
+      const sel = document.getElementById('courierSelect');
+      sel.disabled = true;
+      sel.innerHTML = `<option value="">${msg}</option>`;
+      state.rates = [];
+      state.rateSource = '-';
+      document.getElementById('rateSource').textContent = '-';
+      document.getElementById('sumOngkir').textContent = 'Rp 0';
+      recalcCartSummary();
+    }
+
+    async function loadProvinces() {
+      const provSel = document.getElementById('provSelect');
+      if (provSel.options.length > 1) return;
+      try {
+        const res = await fetch(`${WILAYAH_API}/provinces.json`);
+        const list = await res.json();
+        provSel.innerHTML = '<option value="">Pilih Provinsi...</option>' +
+          list.map(p => `<option value="${p.name}" data-id="${p.id}">${p.name}</option>`).join('');
+      } catch (_) {
+        showToast('Gagal memuat daftar provinsi.', 'error');
+      }
+    }
+
+    document.getElementById('provSelect').addEventListener('change', async (e) => {
+      const id = e.target.selectedOptions[0]?.dataset.id || '';
+      const citySel = document.getElementById('citySelect');
+      const distSel = document.getElementById('districtSelect');
+
+      citySel.innerHTML = '<option value="">Memuat kota...</option>';
+      citySel.disabled = true;
+      distSel.innerHTML = '<option value="">Pilih Kecamatan...</option>';
+      distSel.disabled = true;
+      resetCourierDropdown();
+
+      if (!id) {
+        citySel.innerHTML = '<option value="">Pilih Kota/Kabupaten...</option>';
+        return;
+      }
+
+      try {
+        const res = await fetch(`${WILAYAH_API}/regencies/${id}.json`);
+        const list = await res.json();
+        citySel.innerHTML = '<option value="">Pilih Kota/Kabupaten...</option>' +
+          list.map(c => `<option value="${c.name}" data-id="${c.id}">${c.name}</option>`).join('');
+        citySel.disabled = false;
+      } catch (_) {
+        citySel.innerHTML = '<option value="">Gagal memuat kota</option>';
+      }
+    });
+
+    document.getElementById('citySelect').addEventListener('change', async (e) => {
+      const id = e.target.selectedOptions[0]?.dataset.id || '';
+      const distSel = document.getElementById('districtSelect');
+
+      distSel.innerHTML = '<option value="">Memuat kecamatan...</option>';
+      distSel.disabled = true;
+      resetCourierDropdown();
+
+      if (!id) {
+        distSel.innerHTML = '<option value="">Pilih Kecamatan...</option>';
+        return;
+      }
+
+      try {
+        const res = await fetch(`${WILAYAH_API}/districts/${id}.json`);
+        const list = await res.json();
+        distSel.innerHTML = '<option value="">Pilih Kecamatan...</option>' +
+          list.map(d => `<option value="${d.name}" data-id="${d.id}">${d.name}</option>`).join('');
+        distSel.disabled = false;
+      } catch (_) {
+        distSel.innerHTML = '<option value="">Gagal memuat kecamatan</option>';
+      }
+    });
+
+    document.getElementById('districtSelect').addEventListener('change', () => {
+      const dist = document.getElementById('districtSelect').value;
+      if (!dist) {
+        resetCourierDropdown();
+        return;
+      }
+      fetchShippingRates();
+    });
+
+    document.getElementById('postalInput').addEventListener('input', (e) => {
+      e.target.value = e.target.value.replace(/\D/g, '').slice(0, 5);
+      clearTimeout(rateTimer);
+      if (e.target.value.length === 5 || document.getElementById('districtSelect').value) {
+        rateTimer = setTimeout(fetchShippingRates, 300);
+      }
+    });
+
     function renderCouriersFromSheet() {
       const totalGram = state.cart.reduce((s, i) => s + (i.berat_gram || 250) * i.qty, 0);
       const kg = Math.max(1, Math.ceil(totalGram / 1000));
-      const city = document.getElementById('cityInput').value || '';
+      const city = document.getElementById('citySelect').value || '';
       const postal = document.getElementById('postalInput').value || '';
       const isLlg = isLubuklinggauDest(city, postal);
 
@@ -496,10 +604,16 @@
 
     function renderCourierSelect() {
       const sel = document.getElementById('courierSelect');
-      const city = document.getElementById('cityInput').value || '';
+      const city = document.getElementById('citySelect').value || '';
       const postal = document.getElementById('postalInput').value || '';
       const isLlg = isLubuklinggauDest(city, postal);
 
+      if (!state.rates.length) {
+        resetCourierDropdown('Tarif kurir tidak tersedia untuk wilayah ini');
+        return;
+      }
+
+      sel.disabled = false;
       sel.innerHTML = state.rates.map(r => {
         const freeLlg = String(r.gratis_ongkir_llg).toUpperCase() === 'TRUE' || r.gratis_ongkir_llg === '1';
         const isFreeLlg = isLlg && freeLlg;
@@ -511,21 +625,28 @@
       recalcCartSummary();
     }
 
-    let rateTimer = null;
     async function fetchShippingRates() {
-      const city = document.getElementById('cityInput').value.trim();
+      const prov = document.getElementById('provSelect').value.trim();
+      const city = document.getElementById('citySelect').value.trim();
+      const dist = document.getElementById('districtSelect').value.trim();
       const postal = (document.getElementById('postalInput').value || '').replace(/\D/g, '').slice(0, 5);
       const totalGram = Math.max(250, state.cart.reduce((s, i) => s + (i.berat_gram || 250) * i.qty, 0));
 
-      if (city.length < 3 && postal.length < 5) {
-        renderCouriersFromSheet();
+      if (!city || !dist) {
+        resetCourierDropdown();
         return;
       }
+
+      const sel = document.getElementById('courierSelect');
+      sel.disabled = true;
+      sel.innerHTML = '<option value="">Menghitung ongkir...</option>';
 
       try {
         const qs = new URLSearchParams({
           action: 'shipping_rates',
+          provinsi: prov,
           kota: city,
+          kecamatan: dist,
           kode_pos: postal,
           berat_gram: String(totalGram)
         });
@@ -546,7 +667,7 @@
     function recalcCartSummary() {
       const subtotal = state.cart.reduce((s, i) => s + i.harga * i.qty, 0);
       const opt = document.getElementById('courierSelect').selectedOptions[0];
-      const ongkir = opt ? Number(opt.dataset.ongkir || 0) : 0;
+      const ongkir = opt && opt.value ? Number(opt.dataset.ongkir || 0) : 0;
       const isFreeLlg = opt ? opt.dataset.freeLlg === '1' : false;
       document.getElementById('sumSubtotal').textContent = fmtRp(subtotal);
       document.getElementById('sumOngkir').textContent = isFreeLlg && ongkir === 0 ? 'GRATIS (Lubuklinggau)' : fmtRp(ongkir);
@@ -581,7 +702,12 @@
           </div>
         `).join('');
       }
-      renderCouriersFromSheet();
+      loadProvinces();
+      if (document.getElementById('districtSelect').value) {
+        fetchShippingRates();
+      } else {
+        resetCourierDropdown();
+      }
       document.getElementById('cartModal').classList.remove('hidden');
     }
 
@@ -606,17 +732,6 @@
     document.getElementById('btnRefreshTop').addEventListener('click', () => loadBootstrap(true));
     document.getElementById('courierSelect').addEventListener('change', recalcCartSummary);
 
-    document.getElementById('cityInput').addEventListener('input', () => {
-      clearTimeout(rateTimer);
-      rateTimer = setTimeout(fetchShippingRates, 400);
-    });
-
-    document.getElementById('postalInput').addEventListener('input', (e) => {
-      e.target.value = e.target.value.replace(/\D/g, '').slice(0, 5);
-      clearTimeout(rateTimer);
-      rateTimer = setTimeout(fetchShippingRates, 350);
-    });
-
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.filter = btn.dataset.filter;
@@ -638,7 +753,11 @@
 
       const fd = new FormData(e.target);
       const opt = document.getElementById('courierSelect').selectedOptions[0];
+      const prov = String(fd.get('provinsi') || '').trim();
+      const city = String(fd.get('kota') || '').trim();
+      const dist = String(fd.get('kecamatan') || '').trim();
       const postal = String(fd.get('kode_pos') || '').replace(/\D/g, '').slice(0, 5);
+      const kotaLengkap = [dist, city, prov].filter(Boolean).join(', ');
       const rawAlamat = String(fd.get('alamat') || '').trim();
       const alamatFull = postal && !rawAlamat.includes(postal) ? `${rawAlamat} (${postal})` : rawAlamat;
 
@@ -646,11 +765,11 @@
         action: 'create_order',
         nama_pembeli: fd.get('nama_pembeli'),
         no_wa: fd.get('no_wa'),
-        kota: fd.get('kota'),
+        kota: kotaLengkap,
         kode_pos: postal,
         id_ekspedisi: fd.get('id_ekspedisi'),
         ekspedisi_label: opt ? opt.textContent.trim() : '',
-        ongkir_override: opt ? Number(opt.dataset.ongkir || 0) : undefined,
+        ongkir_override: opt && opt.value ? Number(opt.dataset.ongkir || 0) : undefined,
         alamat: alamatFull,
         items: state.cart.map(i => ({ id_buku: i.id_buku, qty: i.qty }))
       };
@@ -670,6 +789,9 @@
         state.cart = [];
         saveCart();
         e.target.reset();
+        document.getElementById('citySelect').disabled = true;
+        document.getElementById('districtSelect').disabled = true;
+        resetCourierDropdown();
         document.getElementById('cartModal').classList.add('hidden');
 
         const o = data.order || {};
