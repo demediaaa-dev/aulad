@@ -220,22 +220,33 @@
     </div>
   </footer>
 
-  <!-- Bottom Nav Mobile -->
-  <nav class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-cream border-t border-navy/15 grid grid-cols-4 text-[11px] font-bold">
-    <a href="#katalog" class="py-2.5 min-h-[54px] flex flex-col items-center justify-center text-navy">
-      <i class="bx bx-book-open text-lg"></i><span>Katalog</span>
-    </a>
-    <a href="#nasehat" class="py-2.5 min-h-[54px] flex flex-col items-center justify-center text-navy">
-      <i class="bx bx-feather text-lg"></i><span>Nasehat</span>
-    </a>
-    <a href="#cek-status" class="py-2.5 min-h-[54px] flex flex-col items-center justify-center text-navy">
-      <i class="bx bx-search-alt text-lg"></i><span>Status</span>
-    </a>
-    <button id="btnCartMobile" type="button" class="py-2.5 min-h-[54px] bg-navy text-white flex flex-col items-center justify-center relative">
-      <i class="bx bx-shopping-bag text-lg text-gold"></i>
-      <span>Keranjang</span>
-      <span class="cart-badge absolute top-1 right-3 bg-gold text-navy text-[10px] font-extrabold px-1.5 rounded-full">0</span>
-    </button>
+<!-- Bottom Nav Mobile (Active Indicator + Boxicons) -->
+  <nav id="mobileBottomNav" class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-cream/95 backdrop-blur border-t border-navy/15 px-2 pb-[env(safe-area-inset-bottom)]">
+    <div class="grid grid-cols-4 items-stretch gap-1">
+      <a href="#katalog" data-nav="katalog" class="mnav-item relative py-2.5 min-h-[58px] flex flex-col items-center justify-center gap-0.5 rounded-2xl text-[11px] font-bold text-slate-500 transition-colors">
+        <span class="mnav-bar absolute top-0 inset-x-3 h-0.5 rounded-full bg-transparent transition-colors"></span>
+        <i class="bx bx-book-open text-xl"></i>
+        <span>Katalog</span>
+      </a>
+
+      <a href="#nasehat" data-nav="nasehat" class="mnav-item relative py-2.5 min-h-[58px] flex flex-col items-center justify-center gap-0.5 rounded-2xl text-[11px] font-bold text-slate-500 transition-colors">
+        <span class="mnav-bar absolute top-0 inset-x-3 h-0.5 rounded-full bg-transparent transition-colors"></span>
+        <i class="bx bx-book-content text-xl"></i>
+        <span>Nasehat</span>
+      </a>
+
+      <a href="#cek-status" data-nav="cek-status" class="mnav-item relative py-2.5 min-h-[58px] flex flex-col items-center justify-center gap-0.5 rounded-2xl text-[11px] font-bold text-slate-500 transition-colors">
+        <span class="mnav-bar absolute top-0 inset-x-3 h-0.5 rounded-full bg-transparent transition-colors"></span>
+        <i class="bx bx-search-alt text-xl"></i>
+        <span>Status</span>
+      </a>
+
+      <button id="btnCartMobile" type="button" class="relative my-1 min-h-[50px] rounded-2xl bg-navy text-white flex flex-col items-center justify-center gap-0.5 text-[11px] font-extrabold shadow-sm">
+        <i class="bx bxs-shopping-bag text-lg text-gold"></i>
+        <span>Keranjang</span>
+        <span class="cart-badge absolute -top-1 right-1.5 bg-gold text-navy text-[10px] font-black px-1.5 py-0.2 rounded-full">0</span>
+      </button>
+    </div>
   </nav>
 
   <!-- Modal / Bottom-Sheet Keranjang & Checkout -->
@@ -715,6 +726,46 @@
     document.getElementById('footerYear').textContent = new Date().getFullYear();
     updateCartBadge();
     renderNotes();
+
+    const navItems = Array.from(document.querySelectorAll('#mobileBottomNav .mnav-item'));
+    function setActiveNav(sectionId) {
+      navItems.forEach((item) => {
+        const isActive = item.dataset.nav === sectionId;
+        const bar = item.querySelector('.mnav-bar');
+        item.classList.toggle('text-navy', isActive);
+        item.classList.toggle('bg-gold/15', isActive);
+        item.classList.toggle('text-slate-500', !isActive);
+        if (bar) {
+          bar.classList.toggle('bg-navy', isActive);
+          bar.classList.toggle('bg-transparent', !isActive);
+        }
+      });
+    }
+
+    navItems.forEach((item) => {
+      item.addEventListener('click', () => setActiveNav(item.dataset.nav));
+    });
+
+    const observedSections = ['katalog', 'nasehat', 'cek-status']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    if ('IntersectionObserver' in window && observedSections.length) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+          if (visible[0]) {
+            setActiveNav(visible[0].target.id);
+          }
+        },
+        { rootMargin: '-20% 0px -45% 0px', threshold: [0.15, 0.35, 0.6] }
+      );
+      observedSections.forEach((sec) => observer.observe(sec));
+    }
+
+    setActiveNav('katalog');
     loadBootstrap(false);
   </script>
 </body>
