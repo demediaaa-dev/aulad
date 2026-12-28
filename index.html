@@ -42,7 +42,7 @@
           <i class="bx bx-book-open text-base"></i><span>Katalog</span>
         </a>
         <a href="#nasehat" class="px-3 py-1.5 rounded-full hover:bg-navy/5 inline-flex items-center gap-1.5">
-          <i class="bx bx-feather text-base"></i><span>Nasehat</span>
+          <i class="bx bx-book-content text-base"></i><span>Nasehat</span>
         </a>
         <a href="#cek-status" class="px-3 py-1.5 rounded-full hover:bg-navy/5 inline-flex items-center gap-1.5">
           <i class="bx bx-search-alt text-base"></i><span>Cek Status</span>
@@ -51,7 +51,7 @@
           <i class="bx bx-refresh text-base"></i><span>Refresh</span>
         </button>
         <button id="btnCartTop" type="button" class="px-4 py-1.5 rounded-full bg-navy text-white hover:bg-navy/90 inline-flex items-center gap-2">
-          <i class="bx bx-shopping-bag text-base text-gold"></i>
+          <i class="bx bxs-shopping-bag text-base text-gold"></i>
           <span>Keranjang</span>
           <span class="cart-badge bg-gold text-navy text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
         </button>
@@ -68,7 +68,7 @@
         <i class="bx bx-book-open text-lg"></i><span>Katalog Buku</span>
       </a>
       <a href="#nasehat" class="mobile-link flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-navy/5">
-        <i class="bx bx-feather text-lg"></i><span>Nasehat Pilihan</span>
+        <i class="bx bx-book-content text-lg"></i><span>Nasehat Pilihan</span>
       </a>
       <a href="#cek-status" class="mobile-link flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-navy/5">
         <i class="bx bx-search-alt text-lg"></i><span>Cek Status Pesanan</span>
@@ -116,7 +116,7 @@
             <i class="bx bx-shopping-bag"></i><span>Lihat Buku</span>
           </a>
           <a href="#nasehat" class="px-5 py-2.5 rounded-xl border-2 border-navy text-navy text-sm font-bold hover:bg-navy/5 inline-flex items-center gap-1.5">
-            <i class="bx bx-feather"></i><span>Baca Nasehat</span>
+            <i class="bx bx-book-content"></i><span>Baca Nasehat</span>
           </a>
         </div>
       </div>
@@ -145,7 +145,7 @@
     <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
       <div>
         <div class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-navy/70">
-          <i class="bx bx-feather text-gold text-base"></i><span>Jurnal &amp; Refleksi</span>
+          <i class="bx bx-book-content text-gold text-base"></i><span>Jurnal &amp; Refleksi</span>
         </div>
         <h2 class="text-2xl sm:text-3xl font-black text-navy mt-1">Nasehat Pilihan</h2>
         <p class="text-sm text-slate-600">Catatan singkat untuk menemani langkah orang tua mendidik generasi.</p>
@@ -220,7 +220,7 @@
     </div>
   </footer>
 
-<!-- Bottom Nav Mobile (Active Indicator + Boxicons) -->
+  <!-- Bottom Nav Mobile (Active Indicator + Boxicons) -->
   <nav id="mobileBottomNav" class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-cream/95 backdrop-blur border-t border-navy/15 px-2 pb-[env(safe-area-inset-bottom)]">
     <div class="grid grid-cols-4 items-stretch gap-1">
       <a href="#katalog" data-nav="katalog" class="mnav-item relative py-2.5 min-h-[58px] flex flex-col items-center justify-center gap-0.5 rounded-2xl text-[11px] font-bold text-slate-500 transition-colors">
@@ -244,7 +244,7 @@
       <button id="btnCartMobile" type="button" class="relative my-1 min-h-[50px] rounded-2xl bg-navy text-white flex flex-col items-center justify-center gap-0.5 text-[11px] font-extrabold shadow-sm">
         <i class="bx bxs-shopping-bag text-lg text-gold"></i>
         <span>Keranjang</span>
-        <span class="cart-badge absolute -top-1 right-1.5 bg-gold text-navy text-[10px] font-black px-1.5 py-0.2 rounded-full">0</span>
+        <span class="cart-badge absolute -top-1 right-1.5 bg-gold text-navy text-[10px] font-black px-1.5 py-0.5 rounded-full">0</span>
       </button>
     </div>
   </nav>
@@ -302,7 +302,7 @@
   </div>
 
   <script>
-    const CACHE_KEY = 'da_store_cache_v2';
+    const CACHE_KEY = 'da_store_cache_v3';
     const API_URL = '/api/gateway.php';
 
     const FALLBACK_NOTES = [
@@ -509,7 +509,7 @@
         const data = await res.json();
         if (data.ok && Array.isArray(data.rates) && data.rates.length) {
           state.rates = data.rates;
-          state.rateSource = data.source || 'api';
+          state.rateSource = data.source || 'apipedia';
           renderCourierSelect();
         } else {
           renderCouriersFromSheet();
@@ -614,6 +614,7 @@
         no_wa: fd.get('no_wa'),
         kota: fd.get('kota'),
         id_ekspedisi: fd.get('id_ekspedisi'),
+        ekspedisi_label: opt ? opt.textContent.trim() : '',
         ongkir_override: opt ? Number(opt.dataset.ongkir || 0) : undefined,
         alamat: fd.get('alamat'),
         items: state.cart
@@ -723,10 +724,6 @@
       }
     });
 
-    document.getElementById('footerYear').textContent = new Date().getFullYear();
-    updateCartBadge();
-    renderNotes();
-
     const navItems = Array.from(document.querySelectorAll('#mobileBottomNav .mnav-item'));
     function setActiveNav(sectionId) {
       navItems.forEach((item) => {
@@ -741,31 +738,28 @@
         }
       });
     }
-
-    navItems.forEach((item) => {
-      item.addEventListener('click', () => setActiveNav(item.dataset.nav));
-    });
+    navItems.forEach((item) => item.addEventListener('click', () => setActiveNav(item.dataset.nav)));
 
     const observedSections = ['katalog', 'nasehat', 'cek-status']
       .map((id) => document.getElementById(id))
       .filter(Boolean);
-
     if ('IntersectionObserver' in window && observedSections.length) {
       const observer = new IntersectionObserver(
         (entries) => {
           const visible = entries
             .filter((entry) => entry.isIntersecting)
             .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-          if (visible[0]) {
-            setActiveNav(visible[0].target.id);
-          }
+          if (visible[0]) setActiveNav(visible[0].target.id);
         },
         { rootMargin: '-20% 0px -45% 0px', threshold: [0.15, 0.35, 0.6] }
       );
       observedSections.forEach((sec) => observer.observe(sec));
     }
 
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
     setActiveNav('katalog');
+    updateCartBadge();
+    renderNotes();
     loadBootstrap(false);
   </script>
 </body>
