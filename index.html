@@ -4,457 +4,372 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dar Auladuna — Toko Buku Anak &amp; Orang Tua</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
           colors: {
-            navy: '#0B2B5B',
-            gold: '#F3B32A',
-            softbg: '#F6EEE7',
-            cream: '#FFFDF9'
+            forest: '#134E4A',
+            forestDark: '#0D3835',
+            sage: '#E6F0EE',
+            cream: '#FAF9F6',
+            gold: '#EAB308'
           }
         }
       }
     }
   </script>
 </head>
-<body class="bg-softbg text-navy antialiased pb-24 sm:pb-0">
+<body class="bg-sage/60 text-forestDark antialiased pb-24 sm:pb-0">
 
-  <!-- Toast Sukses / Gagal -->
+  <!-- Toast -->
   <div id="toastBox" class="fixed top-4 right-4 z-[70] hidden max-w-sm w-[calc(100%-2rem)] rounded-2xl px-4 py-3 text-sm font-bold shadow-lg border flex items-center gap-2.5"></div>
 
-  <!-- Topbar / Header -->
-  <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur border-b border-navy/10">
+  <!-- Topbar -->
+  <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur border-b border-forest/10">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <a href="#top" class="flex items-center gap-3">
-        <img src="/logo.png" alt="Dar Auladuna" class="h-10 w-auto object-contain" onerror="this.style.display='none'" />
-        <div class="leading-tight">
-          <div class="font-extrabold text-base sm:text-lg tracking-tight text-navy">Dar Auladuna</div>
-          <div class="text-[11px] text-slate-600 hidden sm:block">Temani Anak Tumbuh Dengan Ilmu</div>
+      <a href="#top" class="flex items-center gap-3 min-w-0">
+        <img src="/logo.png" alt="Dar Auladuna" class="h-10 w-10 rounded-2xl bg-forest p-1.5 object-contain shrink-0" onerror="this.style.display='none'" />
+        <div class="leading-tight truncate">
+          <div class="text-[11px] font-semibold text-forest/70 flex items-center gap-1">
+            <i class="bx bx-map-pin text-forest"></i><span>Lubuklinggau • Kirim Se-Indonesia</span>
+          </div>
+          <div class="font-extrabold text-base text-forest truncate">Dar Auladuna</div>
         </div>
       </a>
 
-      <nav class="hidden sm:flex items-center gap-2 text-sm font-semibold">
-        <a href="#katalog" class="px-3 py-1.5 rounded-full hover:bg-navy/5 inline-flex items-center gap-1.5">
-          <i class="bx bx-book-open text-base"></i><span>Katalog</span>
-        </a>
-        <a href="#nasehat" class="px-3 py-1.5 rounded-full hover:bg-navy/5 inline-flex items-center gap-1.5">
-          <i class="bx bx-book-content text-base"></i><span>Nasehat</span>
-        </a>
-        <a href="#cek-status" class="px-3 py-1.5 rounded-full hover:bg-navy/5 inline-flex items-center gap-1.5">
-          <i class="bx bx-search-alt text-base"></i><span>Cek Status</span>
-        </a>
-        <button id="btnRefreshTop" type="button" class="px-3 py-1.5 rounded-full border border-navy/20 hover:bg-navy/5 inline-flex items-center gap-1.5">
-          <i class="bx bx-refresh text-base"></i><span>Refresh</span>
+      <nav class="hidden md:flex items-center gap-1.5 text-sm font-bold">
+        <a href="#katalog" class="px-3.5 py-2 rounded-full hover:bg-forest/10 text-forest">Katalog</a>
+        <a href="#po-timeline" class="px-3.5 py-2 rounded-full hover:bg-forest/10 text-forest">Timeline PO</a>
+        <a href="#nasehat" class="px-3.5 py-2 rounded-full hover:bg-forest/10 text-forest">Nasehat</a>
+        <a href="#cek-status" class="px-3.5 py-2 rounded-full hover:bg-forest/10 text-forest">Cek Status</a>
+        <a href="/admin" class="px-3.5 py-2 rounded-full border border-forest/20 text-forest hover:bg-forest/5">Admin</a>
+        <button id="btnRefreshTop" type="button" class="p-2.5 rounded-full border border-forest/15 bg-white text-forest hover:bg-sage" title="Refresh">
+          <i class="bx bx-refresh text-lg"></i>
         </button>
-        <button id="btnCartTop" type="button" class="px-4 py-1.5 rounded-full bg-navy text-white hover:bg-navy/90 inline-flex items-center gap-2">
-          <i class="bx bxs-shopping-bag text-base text-gold"></i>
+        <button id="btnCartTop" type="button" class="px-4 py-2 rounded-full bg-forest text-cream hover:bg-forestDark inline-flex items-center gap-2">
+          <i class="bx bxs-shopping-bag text-gold"></i>
           <span>Keranjang</span>
-          <span class="cart-badge bg-gold text-navy text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+          <span class="cart-badge bg-gold text-forestDark text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
         </button>
       </nav>
 
-      <button id="btnMenuMobile" type="button" class="sm:hidden w-10 h-10 rounded-xl border border-navy/15 bg-white flex items-center justify-center text-navy" aria-label="Buka menu">
-        <i class="bx bx-menu text-2xl"></i>
-      </button>
-    </div>
-
-    <!-- Drawer Menu Mobile -->
-    <div id="mobileDrawer" class="hidden sm:hidden border-t border-navy/10 bg-cream px-4 py-3 space-y-1 text-sm font-bold">
-      <a href="#katalog" class="mobile-link flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-navy/5">
-        <i class="bx bx-book-open text-lg"></i><span>Katalog Buku</span>
-      </a>
-      <a href="#nasehat" class="mobile-link flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-navy/5">
-        <i class="bx bx-book-content text-lg"></i><span>Nasehat Pilihan</span>
-      </a>
-      <a href="#cek-status" class="mobile-link flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-navy/5">
-        <i class="bx bx-search-alt text-lg"></i><span>Cek Status Pesanan</span>
-      </a>
-      <a href="/admin" class="mobile-link flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-navy/5">
-        <i class="bx bx-shield-quarter text-lg"></i><span>Panel Admin</span>
-      </a>
+      <div class="flex md:hidden items-center gap-2">
+        <button id="btnRefreshMobile" type="button" class="w-10 h-10 rounded-2xl bg-white border border-forest/15 text-forest flex items-center justify-center" aria-label="Refresh">
+          <i class="bx bx-refresh text-xl"></i>
+        </button>
+        <a href="/admin" class="w-10 h-10 rounded-2xl bg-white border border-forest/15 text-forest flex items-center justify-center" aria-label="Admin">
+          <i class="bx bx-shield-quarter text-xl"></i>
+        </a>
+      </div>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section id="top" class="max-w-6xl mx-auto px-4 pt-6 pb-8">
-    <div class="rounded-3xl overflow-hidden bg-gradient-to-br from-navy via-[#123B78] to-[#1D4E94] text-white shadow-xl grid md:grid-cols-12">
-      <div class="md:col-span-7 p-7 sm:p-11 flex flex-col justify-between">
-        <div>
-          <div class="inline-flex items-center gap-2 bg-gold text-navy text-xs font-extrabold px-3 py-1 rounded-full mb-5">
-            <i class="bx bx-book-bookmark text-sm"></i>
-            <span>STORY • PRE-ORDER • READY STOCK</span>
-          </div>
-          <h1 class="text-4xl sm:text-5xl font-black leading-[1.03] tracking-tight">
-            Bacaan<br/>Penuh Makna
-          </h1>
-          <p class="mt-4 text-white/85 text-sm sm:text-base max-w-xl leading-relaxed">
-            Kurasi buku anak dan panduan orang tua untuk menumbuhkan adab, rasa ingin tahu, dan kedekatan keluarga. Pesan langsung atau ikut Pre-Order tanpa perlu buat akun.
-          </p>
-        </div>
+  <!-- Hero & Search (Referensi 1) -->
+  <section id="top" class="max-w-6xl mx-auto px-4 pt-5 pb-4 space-y-4">
+    <div class="relative">
+      <i class="bx bx-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xl"></i>
+      <input id="searchBookInput" type="search" placeholder="Cari judul buku, kategori, atau seri Pre-Order..."
+        class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-cream border border-forest/15 text-sm font-medium focus:outline-none focus:border-forest shadow-sm" />
+    </div>
 
-        <div class="mt-8 pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-4 text-xs text-white/80">
-          <div class="inline-flex items-center gap-1.5">
-            <i class="bx bx-check-shield text-gold text-base"></i>
-            <span>Ongkir Kode Pos Biteship &amp; Gratis Ongkir Lubuklinggau</span>
-          </div>
-          <div id="cacheStatus" class="font-mono">Cache: belum dimuat</div>
+    <div class="rounded-3xl bg-forest text-cream p-6 sm:p-9 grid md:grid-cols-12 gap-6 items-center shadow-sm">
+      <div class="md:col-span-7 space-y-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-cream text-xs font-bold">
+          <i class="bx bx-book-bookmark text-gold"></i><span>STORY • PRE-ORDER • READY STOCK</span>
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold leading-[1.08] tracking-tight">
+          Bacaan Penuh Makna untuk Anak &amp; Keluarga
+        </h1>
+        <p class="text-cream/85 text-sm sm:text-base max-w-xl">
+          Pesan langsung tanpa buat akun. Ongkir otomatis via kode pos/kecamatan dan promo gratis ongkir Lubuklinggau.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-2.5">
+          <a href="#katalog" class="px-5 py-2.5 rounded-2xl bg-cream text-forest font-extrabold text-sm hover:bg-white inline-flex items-center gap-1.5">
+            <span>Belanja Sekarang</span><i class="bx bx-right-arrow-alt text-lg"></i>
+          </a>
+          <a href="#po-timeline" class="px-5 py-2.5 rounded-2xl border border-cream/30 text-cream font-bold text-sm hover:bg-white/10">
+            Lihat Timeline PO
+          </a>
         </div>
       </div>
 
-      <div class="md:col-span-5 bg-cream text-navy p-7 sm:p-9 flex flex-col justify-center">
-        <i class="bx bxs-quote-alt-left text-4xl text-gold mb-2"></i>
-        <blockquote id="heroQuoteText" class="text-lg sm:text-xl font-bold leading-snug">
+      <div class="md:col-span-5 bg-cream text-forestDark rounded-2xl p-5 space-y-3">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-forest flex items-center gap-1.5">
+          <i class="bx bxs-quote-alt-left text-gold text-lg"></i><span>Catatan Redaksi</span>
+        </div>
+        <p class="text-sm sm:text-base font-bold leading-snug">
           Satu halaman yang dibacakan bersama hari ini bisa menjadi kompas akhlak anak di masa depan.
-        </blockquote>
-        <div id="heroQuoteAuthor" class="mt-4 text-xs font-semibold text-slate-600">— Dar Auladuna Editorial</div>
-        <div class="mt-6 flex flex-wrap gap-2">
-          <a href="#katalog" class="px-5 py-2.5 rounded-xl bg-navy text-white text-sm font-bold hover:bg-navy/90 inline-flex items-center gap-1.5">
-            <i class="bx bx-shopping-bag"></i><span>Lihat Buku</span>
-          </a>
-          <a href="#nasehat" class="px-5 py-2.5 rounded-xl border-2 border-navy text-navy text-sm font-bold hover:bg-navy/5 inline-flex items-center gap-1.5">
-            <i class="bx bx-book-content"></i><span>Baca Nasehat</span>
-          </a>
+        </p>
+        <div class="flex items-center justify-between pt-2 border-t border-forest/10 text-[11px] text-slate-600 font-mono">
+          <span>— Dar Auladuna</span>
+          <span id="cacheStatus">Cache: -</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Katalog E-Commerce -->
-  <section id="katalog" class="max-w-6xl mx-auto px-4 py-8">
-    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+  <!-- Katalog Buku -->
+  <section id="katalog" class="max-w-6xl mx-auto px-4 py-6 space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h2 class="text-2xl sm:text-3xl font-black text-navy">Katalog Buku &amp; Pre-Order</h2>
-        <p class="text-sm text-slate-600">Pilih buku ready stock maupun batch pre-order.</p>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-forest">Katalog Buku</h2>
+        <p class="text-xs sm:text-sm text-slate-600">Pilih tipe transaksi Ready Stock atau Pre-Order.</p>
       </div>
       <div class="flex items-center gap-2 flex-wrap">
-        <button type="button" data-filter="ALL" class="filter-btn px-4 py-2 min-h-[40px] rounded-full text-sm font-bold bg-navy text-white">Semua</button>
-        <button type="button" data-filter="Ready" class="filter-btn px-4 py-2 min-h-[40px] rounded-full text-sm font-bold bg-cream text-navy border border-navy/15">Ready</button>
-        <button type="button" data-filter="Pre-Order" class="filter-btn px-4 py-2 min-h-[40px] rounded-full text-sm font-bold bg-cream text-navy border border-navy/15">Pre-Order</button>
+        <button type="button" data-filter="ALL" class="filter-btn px-4 py-2 min-h-[40px] rounded-2xl text-xs sm:text-sm font-bold bg-forest text-cream">Semua</button>
+        <button type="button" data-filter="Ready" class="filter-btn px-4 py-2 min-h-[40px] rounded-2xl text-xs sm:text-sm font-bold bg-cream text-forest border border-forest/15">Ready</button>
+        <button type="button" data-filter="Pre-Order" class="filter-btn px-4 py-2 min-h-[40px] rounded-2xl text-xs sm:text-sm font-bold bg-cream text-forest border border-forest/15">Pre-Order</button>
       </div>
     </div>
 
-    <div id="booksGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    <div id="booksGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
   </section>
 
-  <!-- Nasehat Tulisan (Diposting Admin) -->
-  <section id="nasehat" class="max-w-6xl mx-auto px-4 py-8">
-    <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
-      <div>
-        <div class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-navy/70">
-          <i class="bx bx-book-content text-gold text-base"></i><span>Jurnal &amp; Refleksi</span>
+  <!-- Timeline Pre-Order Publik -->
+  <section id="po-timeline" class="max-w-6xl mx-auto px-4 py-6">
+    <div class="bg-cream rounded-3xl p-5 sm:p-7 border border-forest/10 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xl font-extrabold text-forest flex items-center gap-2">
+            <i class="bx bx-time-five text-gold"></i><span>Timeline Pre-Order</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600">Pantau tahap produksi buku PO sebelum notifikasi WA &amp; PDF invoice dikirim.</p>
         </div>
-        <h2 class="text-2xl sm:text-3xl font-black text-navy mt-1">Nasehat Pilihan</h2>
-        <p class="text-sm text-slate-600">Catatan singkat untuk menemani langkah orang tua mendidik generasi.</p>
       </div>
+      <div id="publicPoTimeline" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
     </div>
+  </section>
 
-    <div id="notesGrid" class="grid md:grid-cols-3 gap-5"></div>
+  <!-- Nasehat -->
+  <section id="nasehat" class="max-w-6xl mx-auto px-4 py-6 space-y-4">
+    <div>
+      <h2 class="text-xl sm:text-2xl font-extrabold text-forest">Nasehat Pilihan</h2>
+      <p class="text-xs sm:text-sm text-slate-600">Refleksi singkat untuk orang tua &amp; pendamping belajar anak.</p>
+    </div>
+    <div id="notesGrid" class="grid md:grid-cols-3 gap-4"></div>
   </section>
 
   <!-- Cek Status Pesanan -->
-  <section id="cek-status" class="max-w-6xl mx-auto px-4 py-10">
-    <div class="bg-cream rounded-3xl p-6 sm:p-8 border border-navy/10 shadow-sm">
-      <h2 class="text-xl sm:text-2xl font-black text-navy flex items-center gap-2">
+  <section id="cek-status" class="max-w-6xl mx-auto px-4 py-6">
+    <div class="bg-cream rounded-3xl p-5 sm:p-7 border border-forest/10">
+      <h2 class="text-xl font-extrabold text-forest flex items-center gap-2">
         <i class="bx bx-search-alt text-gold"></i><span>Cek Status Pemesanan</span>
       </h2>
-      <p class="text-sm text-slate-600 mt-1">Masukkan nomor pemesanan / kode unik (contoh: <span class="font-mono">DA-261227-418</span>).</p>
-
       <form id="checkForm" class="mt-4 flex flex-col sm:flex-row gap-3">
-        <input id="checkCodeInput" type="text" required placeholder="Masukkan kode pemesanan"
-          class="flex-1 px-4 py-3 text-base sm:text-sm rounded-xl border border-navy/20 bg-white focus:outline-none focus:border-navy" />
-        <button type="submit" class="px-6 py-3 min-h-[44px] rounded-xl bg-gold text-navy font-extrabold text-sm hover:brightness-95 inline-flex items-center justify-center gap-1.5">
-          <i class="bx bx-search text-lg"></i><span>Cek Status</span>
+        <input id="checkCodeInput" type="text" required placeholder="Kode unik (cth: DA-261227-418)"
+          class="flex-1 px-4 py-3 text-sm rounded-2xl border border-forest/15 bg-white focus:outline-none focus:border-forest" />
+        <button type="submit" class="px-6 py-3 min-h-[44px] rounded-2xl bg-forest text-cream font-extrabold text-sm hover:bg-forestDark">
+          Cek Status
         </button>
       </form>
-
-      <div id="statusResult" class="mt-5 hidden"></div>
+      <div id="statusResult" class="mt-4 hidden"></div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="bg-navy text-white mt-10">
-    <div class="max-w-6xl mx-auto px-4 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
-      <div class="space-y-3">
-        <div class="flex items-center gap-2.5">
-          <img src="/logo.png" alt="Dar Auladuna" class="h-9 w-9 rounded-lg bg-cream p-1 object-contain" onerror="this.style.display='none'" />
-          <div class="font-black text-base">Dar Auladuna</div>
-        </div>
-        <p class="text-white/75 text-xs leading-relaxed">
-          Toko buku anak dan keluarga dengan alur pemesanan ringan, invoice PDF otomatis, serta catatan nasehat berkala.
-        </p>
+  <footer class="bg-forest text-cream mt-10">
+    <div class="max-w-6xl mx-auto px-4 py-8 flex flex-wrap items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-2.5">
+        <img src="/logo.png" alt="Dar Auladuna" class="h-8 w-8 rounded-xl bg-cream p-1 object-contain" onerror="this.style.display='none'" />
+        <span class="font-extrabold text-sm">Dar Auladuna</span>
       </div>
-
-      <div class="space-y-2">
-        <div class="text-xs font-extrabold uppercase tracking-wider text-gold">Navigasi</div>
-        <ul class="space-y-1.5 text-white/80 text-xs">
-          <li><a href="#katalog" class="hover:text-gold">Katalog Buku</a></li>
-          <li><a href="#nasehat" class="hover:text-gold">Nasehat Pilihan</a></li>
-          <li><a href="#cek-status" class="hover:text-gold">Cek Status Pesanan</a></li>
-          <li><a href="/admin" class="hover:text-gold">Panel Admin</a></li>
-        </ul>
-      </div>
-
-      <div class="space-y-2">
-        <div class="text-xs font-extrabold uppercase tracking-wider text-gold">Layanan &amp; Pengiriman</div>
-        <p class="text-white/80 text-xs leading-relaxed">
-          Rekening &amp; konfirmasi otomatis via WhatsApp setelah checkout. Promo gratis ongkir berlaku untuk area Lubuklinggau sesuai kurir aktif.
-        </p>
-      </div>
-
-      <div class="space-y-2">
-        <div class="text-xs font-extrabold uppercase tracking-wider text-gold">Doa &amp; Komitmen</div>
-        <p class="text-white/80 text-xs leading-relaxed">
-          <em>Jazakumullah khairan</em>. Semoga Allah Ta'ala memberkahi setiap bacaan yang hadir di rumah keluarga Muslim.
-        </p>
-      </div>
-    </div>
-    <div class="border-t border-white/10">
-      <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-white/65">
-        <span>&copy; <span id="footerYear"></span> Dar Auladuna. Seluruh hak cipta dilindungi.</span>
-        <span class="inline-flex items-center gap-1"><i class="bx bx-book-heart text-gold"></i> Temani Anak Tumbuh Dengan Ilmu</span>
-      </div>
+      <div class="text-cream/75">&copy; <span id="footerYear"></span> Dar Auladuna • Temani Anak Tumbuh Dengan Ilmu</div>
     </div>
   </footer>
 
-  <!-- Bottom Nav Mobile (Active Indicator + Boxicons) -->
-  <nav id="mobileBottomNav" class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-cream/95 backdrop-blur border-t border-navy/15 px-2 pb-[env(safe-area-inset-bottom)]">
-    <div class="grid grid-cols-4 items-stretch gap-1">
-      <a href="#katalog" data-nav="katalog" class="mnav-item relative py-2.5 min-h-[58px] flex flex-col items-center justify-center gap-0.5 rounded-2xl text-[11px] font-bold text-slate-500 transition-colors">
-        <span class="mnav-bar absolute top-0 inset-x-3 h-0.5 rounded-full bg-transparent transition-colors"></span>
-        <i class="bx bx-book-open text-xl"></i>
-        <span>Katalog</span>
+  <!-- Bottom Nav Mobile (Non-monoton: Active Pill + Elevated Cart) -->
+  <nav class="sm:hidden fixed bottom-3 inset-x-3 z-30 bg-cream/95 backdrop-blur border border-forest/15 rounded-3xl shadow-lg px-2 py-1.5">
+    <div class="grid grid-cols-4 items-center gap-1 text-[11px] font-bold">
+      <a href="#katalog" data-nav="katalog" class="mnav-item py-2 rounded-2xl flex flex-col items-center gap-0.5 bg-forest text-cream">
+        <i class="bx bx-book-open text-lg"></i><span>Katalog</span>
       </a>
-
-      <a href="#nasehat" data-nav="nasehat" class="mnav-item relative py-2.5 min-h-[58px] flex flex-col items-center justify-center gap-0.5 rounded-2xl text-[11px] font-bold text-slate-500 transition-colors">
-        <span class="mnav-bar absolute top-0 inset-x-3 h-0.5 rounded-full bg-transparent transition-colors"></span>
-        <i class="bx bx-book-content text-xl"></i>
-        <span>Nasehat</span>
+      <a href="#po-timeline" data-nav="po-timeline" class="mnav-item py-2 rounded-2xl flex flex-col items-center gap-0.5 text-slate-600">
+        <i class="bx bx-time-five text-lg"></i><span>PO</span>
       </a>
-
-      <a href="#cek-status" data-nav="cek-status" class="mnav-item relative py-2.5 min-h-[58px] flex flex-col items-center justify-center gap-0.5 rounded-2xl text-[11px] font-bold text-slate-500 transition-colors">
-        <span class="mnav-bar absolute top-0 inset-x-3 h-0.5 rounded-full bg-transparent transition-colors"></span>
-        <i class="bx bx-search-alt text-xl"></i>
-        <span>Status</span>
+      <a href="#cek-status" data-nav="cek-status" class="mnav-item py-2 rounded-2xl flex flex-col items-center gap-0.5 text-slate-600">
+        <i class="bx bx-search-alt text-lg"></i><span>Status</span>
       </a>
-
-      <button id="btnCartMobile" type="button" class="relative my-1 min-h-[50px] rounded-2xl bg-navy text-white flex flex-col items-center justify-center gap-0.5 text-[11px] font-extrabold shadow-sm">
-        <i class="bx bxs-shopping-bag text-lg text-gold"></i>
-        <span>Keranjang</span>
-        <span class="cart-badge absolute -top-1 right-1.5 bg-gold text-navy text-[10px] font-black px-1.5 py-0.5 rounded-full">0</span>
+      <button id="btnCartMobile" type="button" class="relative py-2 rounded-2xl bg-forestDark text-cream flex flex-col items-center gap-0.5">
+        <i class="bx bxs-shopping-bag text-lg text-gold"></i><span>Keranjang</span>
+        <span class="cart-badge absolute -top-1 right-1.5 bg-gold text-forestDark text-[10px] font-black px-1.5 py-0.5 rounded-full">0</span>
       </button>
     </div>
   </nav>
 
   <!-- Modal / Bottom-Sheet Keranjang & Checkout -->
   <div id="cartModal" class="fixed inset-0 z-50 hidden bg-black/50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-cream w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto p-6">
-      <div class="flex items-center justify-between border-b border-navy/10 pb-3">
-        <h3 class="text-lg font-black text-navy flex items-center gap-2">
+    <div class="bg-cream w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto p-6 border border-forest/15">
+      <div class="flex items-center justify-between border-b border-forest/10 pb-3">
+        <h3 class="text-lg font-extrabold text-forest flex items-center gap-2">
           <i class="bx bx-shopping-bag text-gold"></i><span>Keranjang &amp; Checkout</span>
         </h3>
-        <button id="closeCart" type="button" class="px-3 py-1.5 min-h-[36px] text-sm font-bold text-slate-600 hover:text-navy inline-flex items-center gap-1">
-          <i class="bx bx-x text-lg"></i><span>Tutup</span>
-        </button>
+        <button id="closeCart" type="button" class="px-3 py-1.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-sage">Tutup</button>
       </div>
 
-      <div id="cartItems" class="mt-4 space-y-3"></div>
+      <div id="cartItems" class="mt-4 space-y-2.5"></div>
 
-      <form id="checkoutForm" class="mt-5 space-y-3 border-t border-navy/10 pt-4">
-        <input name="nama_pembeli" type="text" required placeholder="Nama Lengkap" class="w-full px-3.5 py-3 text-base sm:text-sm rounded-xl border border-navy/20 bg-white" />
-        <input name="no_wa" type="tel" required placeholder="No. WhatsApp (contoh: 0812xxxx)" class="w-full px-3.5 py-3 text-base sm:text-sm rounded-xl border border-navy/20 bg-white" />
+      <form id="checkoutForm" class="mt-5 space-y-3 border-t border-forest/10 pt-4">
+        <input name="nama_pembeli" type="text" required placeholder="Nama Lengkap" class="w-full px-3.5 py-3 text-sm rounded-2xl border border-forest/15 bg-white" />
+        <input name="no_wa" type="tel" required placeholder="No. WhatsApp (cth: 0812xxxx)" class="w-full px-3.5 py-3 text-sm rounded-2xl border border-forest/15 bg-white" />
 
         <div class="grid sm:grid-cols-2 gap-3">
-          <select id="provSelect" name="provinsi" required class="w-full px-3.5 py-3 text-base sm:text-sm rounded-xl border border-navy/20 bg-white">
+          <select id="provSelect" name="provinsi" required class="w-full px-3.5 py-3 text-sm rounded-2xl border border-forest/15 bg-white">
             <option value="">Pilih Provinsi...</option>
           </select>
-          <select id="citySelect" name="kota" required disabled class="w-full px-3.5 py-3 text-base sm:text-sm rounded-xl border border-navy/20 bg-white disabled:bg-slate-100 disabled:text-slate-400">
+          <select id="citySelect" name="kota" required disabled class="w-full px-3.5 py-3 text-sm rounded-2xl border border-forest/15 bg-white disabled:bg-slate-100">
             <option value="">Pilih Kota/Kabupaten...</option>
           </select>
         </div>
 
         <div class="grid sm:grid-cols-2 gap-3">
-          <select id="districtSelect" name="kecamatan" required disabled class="w-full px-3.5 py-3 text-base sm:text-sm rounded-xl border border-navy/20 bg-white disabled:bg-slate-100 disabled:text-slate-400">
+          <select id="districtSelect" name="kecamatan" required disabled class="w-full px-3.5 py-3 text-sm rounded-2xl border border-forest/15 bg-white disabled:bg-slate-100">
             <option value="">Pilih Kecamatan...</option>
           </select>
-          <input id="postalInput" name="kode_pos" type="text" inputmode="numeric" maxlength="5" pattern="\d{5}" required placeholder="Kode Pos (5 digit)" class="w-full px-3.5 py-3 text-base sm:text-sm rounded-xl border border-navy/20 bg-white" />
+          <input id="postalInput" name="kode_pos" type="text" inputmode="numeric" maxlength="5" pattern="\d{5}" required placeholder="Kode Pos (5 digit)" class="w-full px-3.5 py-3 text-sm rounded-2xl border border-forest/15 bg-white" />
         </div>
 
-        <select id="courierSelect" name="id_ekspedisi" required disabled class="w-full px-3.5 py-3 text-base sm:text-sm rounded-xl border border-navy/20 bg-white disabled:bg-slate-100 disabled:text-slate-500">
+        <select id="courierSelect" name="id_ekspedisi" required disabled class="w-full px-3.5 py-3 text-sm rounded-2xl border border-forest/15 bg-white disabled:bg-slate-100">
           <option value="">Pilih Provinsi, Kota &amp; Kecamatan dulu untuk cek ongkir</option>
         </select>
 
-        <textarea name="alamat" rows="2" required placeholder="Alamat lengkap pengiriman" class="w-full px-3.5 py-3 text-base sm:text-sm rounded-xl border border-navy/20 bg-white"></textarea>
+        <textarea name="alamat" rows="2" required placeholder="Alamat lengkap pengiriman" class="w-full px-3.5 py-3 text-sm rounded-2xl border border-forest/15 bg-white"></textarea>
 
-        <div class="bg-softbg rounded-2xl p-4 text-sm space-y-1 border border-navy/10">
+        <div class="bg-sage rounded-2xl p-4 text-sm space-y-1 border border-forest/10">
           <div class="flex justify-between"><span>Subtotal Buku</span><strong id="sumSubtotal">Rp 0</strong></div>
           <div class="flex justify-between"><span>Ongkir (<span id="rateSource">-</span>)</span><strong id="sumOngkir">Rp 0</strong></div>
-          <div class="text-xs text-slate-500 pt-1">Total akhir akan ditambah <strong>3 digit kode unik</strong> otomatis saat checkout.</div>
+          <div class="text-xs text-slate-600 pt-1">Total akhir ditambah <strong>3 digit kode unik</strong> otomatis.</div>
         </div>
 
-        <button id="btnSubmitOrder" type="submit" class="w-full py-3.5 min-h-[48px] rounded-xl bg-navy text-white font-extrabold text-sm hover:bg-navy/90 inline-flex items-center justify-center gap-2">
-          <i class="bx bx-check-circle text-lg text-gold"></i><span>Buat Pesanan &amp; Dapatkan Kode Unik</span>
+        <button id="btnSubmitOrder" type="submit" class="w-full py-3.5 min-h-[48px] rounded-2xl bg-forest text-cream font-extrabold text-sm hover:bg-forestDark">
+          Buat Pesanan &amp; Dapatkan Kode Unik
         </button>
       </form>
     </div>
   </div>
 
-  <!-- Popup Sukses Pemesanan -->
+  <!-- Popup Sukses -->
   <div id="orderSuccessModal" class="fixed inset-0 z-[60] hidden bg-black/60 flex items-center justify-center p-4">
-    <div class="bg-cream w-full max-w-md rounded-3xl p-6 border border-gold shadow-2xl space-y-4">
+    <div class="bg-cream w-full max-w-md rounded-3xl p-6 border border-forest/15 shadow-2xl space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-gold text-navy text-xs font-extrabold">
-            <i class="bx bx-badge-check"></i><span>Pesanan Tercatat</span>
+          <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-forest text-cream text-xs font-extrabold">
+            <i class="bx bx-badge-check text-gold"></i><span>Pesanan Tercatat</span>
           </span>
-          <h3 class="text-xl font-black text-navy mt-2">Alhamdulillah, Berhasil!</h3>
+          <h3 class="text-xl font-extrabold text-forest mt-2">Alhamdulillah, Berhasil!</h3>
         </div>
-        <button id="closeSuccessModal" type="button" class="px-3 py-1.5 rounded-xl border border-navy/15 text-xs font-bold text-slate-600">Tutup</button>
+        <button id="closeSuccessModal" type="button" class="px-3 py-1.5 rounded-xl border border-forest/15 text-xs font-bold">Tutup</button>
       </div>
-      <div id="orderSuccessBody" class="bg-white border border-navy/10 rounded-2xl p-4 text-sm space-y-2.5"></div>
+      <div id="orderSuccessBody" class="bg-white border border-forest/10 rounded-2xl p-4 text-sm space-y-2"></div>
     </div>
   </div>
 
   <script>
-    const CACHE_KEY = 'da_store_cache_v3';
+    const CACHE_KEY = 'da_store_cache_v4';
     const API_URL = '/api/gateway.php';
     const WILAYAH_API = 'https://www.emsifa.com/api-wilayah-indonesia/api';
 
     const FALLBACK_NOTES = [
-      {
-        id_nasehat: 'NS-1',
-        judul: 'Membaca Sebelum Tidur',
-        ringkasan: 'Sepuluh menit bercerita tanpa gawai menenangkan saraf anak dan menguatkan ikatan emosi sebelum terlelap.',
-        penulis: 'Dar Auladuna',
-        tanggal: 'Editorial'
-      },
-      {
-        id_nasehat: 'NS-2',
-        judul: 'Adab Bertanya Lebih Utama',
-        ringkasan: 'Saat anak mengajukan pertanyaan berulang, sambut dengan sabar agar rasa ingin tahunya tetap lurus pada ilmu.',
-        penulis: 'Dar Auladuna',
-        tanggal: 'Editorial'
-      },
-      {
-        id_nasehat: 'NS-3',
-        judul: 'Buku Sebagai Tamu di Rumah',
-        ringkasan: 'Sediakan sudut baca sederhana yang mudah dijangkau anak agar membaca terasa seperti kebiasaan alami.',
-        penulis: 'Dar Auladuna',
-        tanggal: 'Editorial'
-      }
+      { id_nasehat: 'NS-1', judul: 'Membaca Sebelum Tidur', isi: 'Sepuluh menit bercerita tanpa gawai menenangkan anak dan menguatkan ikatan keluarga.', penulis: 'Dar Auladuna', tanggal: 'Editorial' },
+      { id_nasehat: 'NS-2', judul: 'Adab Bertanya Lebih Utama', isi: 'Sambut pertanyaan berulang anak dengan sabar agar rasa ingin tahunya terarah.', penulis: 'Dar Auladuna', tanggal: 'Editorial' },
+      { id_nasehat: 'NS-3', judul: 'Sudut Baca di Rumah', isi: 'Sediakan rak rendah yang mudah dijangkau anak agar membaca menjadi kebiasaan alami.', penulis: 'Dar Auladuna', tanggal: 'Editorial' }
     ];
 
     let state = {
-      books: [],
-      couriers: [],
-      notes: [],
-      rates: [],
-      rateSource: '-',
-      settings: {},
-      filter: 'ALL',
+      books: [], couriers: [], notes: [], rates: [], rateSource: '-',
+      filter: 'ALL', query: '',
       cart: JSON.parse(localStorage.getItem('da_cart_v1') || '[]'),
       cached_at: null
     };
-
     let rateTimer = null;
 
     const fmtRp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
 
     function showToast(msg, type = 'success') {
       const el = document.getElementById('toastBox');
-      const icon = type === 'success' ? 'bx-check-circle' : 'bx-error-circle';
-      el.innerHTML = `<i class="bx ${icon} text-xl shrink-0"></i><span>${msg}</span>`;
+      el.innerHTML = `<i class="bx ${type === 'success' ? 'bx-check-circle' : 'bx-error-circle'} text-xl shrink-0"></i><span>${msg}</span>`;
       el.className = `fixed top-4 right-4 z-[70] max-w-sm w-[calc(100%-2rem)] rounded-2xl px-4 py-3 text-sm font-bold shadow-lg border flex items-center gap-2.5 ${
-        type === 'success' ? 'bg-emerald-50 text-emerald-900 border-emerald-300' : 'bg-red-50 text-red-900 border-red-300'
+        type === 'success' ? 'bg-emerald-50 text-emerald-950 border-emerald-300' : 'bg-red-50 text-red-950 border-red-300'
       }`;
       el.classList.remove('hidden');
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.add('hidden'), 3800);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 3600);
     }
 
     function saveCart() {
       localStorage.setItem('da_cart_v1', JSON.stringify(state.cart));
-      updateCartBadge();
-    }
-
-    function updateCartBadge() {
       const total = state.cart.reduce((s, i) => s + i.qty, 0);
       document.querySelectorAll('.cart-badge').forEach(el => { el.textContent = total; });
     }
 
     function applyCache(payload) {
-      try {
-        state.books = Array.isArray(payload.books) ? payload.books : [];
-        state.couriers = Array.isArray(payload.couriers) ? payload.couriers : [];
-        state.notes = Array.isArray(payload.notes) && payload.notes.length ? payload.notes : FALLBACK_NOTES;
-        state.settings = payload.settings || {};
-        state.cached_at = payload.cached_at || new Date().toISOString();
-        const el = document.getElementById('cacheStatus');
-        if (el) el.textContent = 'Cache: ' + new Date(state.cached_at).toLocaleString('id-ID');
-        renderBooks();
-        renderNotes();
-      } catch (err) {
-        console.error('applyCache error:', err);
-      }
+      state.books = Array.isArray(payload.books) ? payload.books : [];
+      state.couriers = Array.isArray(payload.couriers) ? payload.couriers : [];
+      state.notes = Array.isArray(payload.notes) && payload.notes.length ? payload.notes : FALLBACK_NOTES;
+      state.cached_at = payload.cached_at || new Date().toISOString();
+      document.getElementById('cacheStatus').textContent = 'Cache: ' + new Date(state.cached_at).toLocaleTimeString('id-ID');
+      renderBooks();
+      renderPublicPoTimeline();
+      renderNotes();
     }
 
     async function loadBootstrap(forceRefresh = false) {
       if (!forceRefresh) {
         const raw = localStorage.getItem(CACHE_KEY);
         if (raw) {
-          try {
-            applyCache(JSON.parse(raw));
-            return;
-          } catch (_) {}
+          try { applyCache(JSON.parse(raw)); return; } catch (_) {}
         }
       }
-
       try {
         const res = await fetch(`${API_URL}?action=bootstrap`);
         const data = await res.json();
         if (data.ok) {
           localStorage.setItem(CACHE_KEY, JSON.stringify(data));
           applyCache(data);
-          if (forceRefresh) showToast('Katalog & nasehat diperbarui.', 'success');
-        } else {
-          showToast(data.message || 'Gagal memuat data.', 'error');
+          if (forceRefresh) showToast('Katalog diperbarui.');
         }
-      } catch (e) {
+      } catch (_) {
+        renderPublicPoTimeline();
         renderNotes();
-        showToast('Koneksi bermasalah saat memuat katalog.', 'error');
       }
     }
 
     function renderBooks() {
       const grid = document.getElementById('booksGrid');
-      const list = state.books.filter(b => state.filter === 'ALL' || String(b.tipe) === state.filter);
-
+      const q = state.query.toLowerCase();
+      const list = state.books.filter(b => {
+        const matchType = state.filter === 'ALL' || String(b.tipe) === state.filter;
+        const matchQuery = !q || `${b.judul} ${b.kategori || ''} ${b.deskripsi || ''}`.toLowerCase().includes(q);
+        return matchType && matchQuery;
+      });
       if (!list.length) {
-        grid.innerHTML = '<div class="col-span-full bg-cream rounded-2xl p-8 text-center text-slate-500 border border-navy/10">Belum ada buku pada kategori ini.</div>';
+        grid.innerHTML = '<div class="col-span-full bg-cream rounded-2xl p-8 text-center text-slate-500 border border-forest/10">Buku tidak ditemukan.</div>';
         return;
       }
-
       grid.innerHTML = list.map(b => {
         const isPO = String(b.tipe).toLowerCase() === 'pre-order';
         return `
-          <article class="bg-cream rounded-2xl border border-navy/10 overflow-hidden flex flex-col shadow-sm">
-            <div class="h-52 bg-white overflow-hidden relative">
+          <article class="bg-cream rounded-3xl border border-forest/10 overflow-hidden flex flex-col shadow-sm">
+            <div class="h-48 bg-sage relative overflow-hidden">
               <img src="${b.cover_url || '/logo.png'}" alt="${b.judul}" class="w-full h-full object-cover" onerror="this.src='/logo.png'" />
-              <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-extrabold ${isPO ? 'bg-gold text-navy' : 'bg-navy text-white'}">${b.tipe}</span>
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-extrabold ${isPO ? 'bg-gold text-forestDark' : 'bg-forest text-cream'}">${b.tipe}</span>
             </div>
-            <div class="p-5 flex-1 flex flex-col justify-between">
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
               <div>
-                <div class="text-xs text-slate-500 font-semibold">${b.kategori || 'Umum'}</div>
-                <h3 class="font-extrabold text-lg text-navy mt-0.5">${b.judul}</h3>
-                <p class="text-xs text-slate-600 mt-1.5">${b.deskripsi || ''}</p>
+                <div class="text-[11px] font-bold text-forest/70 uppercase">${b.kategori || 'Buku'}</div>
+                <h3 class="font-extrabold text-base text-forest mt-0.5">${b.judul}</h3>
+                <p class="text-xs text-slate-600 mt-1 line-clamp-2">${b.deskripsi || ''}</p>
               </div>
-              <div class="mt-4 pt-3 border-t border-navy/10 flex items-center justify-between">
-                <div class="font-black text-navy">${fmtRp(b.harga)}</div>
-                <button type="button" onclick="addToCart('${b.id_buku}')" class="px-4 py-2 min-h-[40px] rounded-xl bg-navy text-white text-xs font-bold hover:bg-navy/90 inline-flex items-center gap-1.5">
-                  <i class="bx bx-cart-add text-base text-gold"></i><span>Keranjang</span>
+              <div class="flex items-center justify-between pt-3 border-t border-forest/10">
+                <div class="font-extrabold text-forest">${fmtRp(b.harga)}</div>
+                <button type="button" onclick="addToCart('${b.id_buku}')" class="px-4 py-2 min-h-[40px] rounded-2xl bg-forest text-cream text-xs font-bold hover:bg-forestDark inline-flex items-center gap-1.5">
+                  <i class="bx bx-cart-add text-base text-gold"></i><span>Pesan</span>
                 </button>
               </div>
             </div>
@@ -463,22 +378,41 @@
       }).join('');
     }
 
-    function renderNotes() {
-      const notes = state.notes.length ? state.notes : FALLBACK_NOTES;
-      const grid = document.getElementById('notesGrid');
-      grid.innerHTML = notes.map(n => `
-        <article class="bg-cream rounded-2xl border border-navy/10 p-6 flex flex-col justify-between shadow-sm">
-          <div>
-            <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 mb-2">
-              <span class="inline-flex items-center gap-1 text-navy"><i class="bx bx-bookmark text-gold"></i>${n.tanggal || 'Catatan'}</span>
-              <span>${n.penulis || 'Dar Auladuna'}</span>
+    function renderPublicPoTimeline() {
+      const wrap = document.getElementById('publicPoTimeline');
+      const poBooks = state.books.filter(b => String(b.tipe).toLowerCase() === 'pre-order');
+      const steps = ['Buka PO', 'Tutup & Cetak', 'Tiba di Gudang', 'Kirim / Blast'];
+      const items = poBooks.length ? poBooks : [{ id_buku: 'PO-INFO', judul: 'Batch Pre-Order Berikutnya', status_po: 'WAITING' }];
+
+      wrap.innerHTML = items.slice(0, 4).map(b => {
+        const st = String(b.status_po || '').toUpperCase();
+        const activeIdx = st === 'READY' ? 3 : st === 'PRINTING' ? 1 : 0;
+        return `
+          <div class="p-4 rounded-2xl bg-white border border-forest/10 space-y-2.5">
+            <div class="text-xs font-extrabold text-forest truncate">${b.judul}</div>
+            <div class="space-y-1.5">
+              ${steps.map((s, i) => `
+                <div class="flex items-center gap-2 text-[11px] ${i <= activeIdx ? 'text-forest font-bold' : 'text-slate-400'}">
+                  <span class="w-2 h-2 rounded-full ${i <= activeIdx ? 'bg-forest' : 'bg-slate-300'}"></span>
+                  <span>${s}</span>
+                </div>
+              `).join('')}
             </div>
-            <h3 class="font-extrabold text-lg text-navy">${n.judul}</h3>
-            <p class="text-sm text-slate-700 mt-2 leading-relaxed">${n.ringkasan || n.isi || ''}</p>
           </div>
-          <div class="mt-4 pt-3 border-t border-navy/10 text-[11px] text-slate-500 font-semibold">
-            Dar Auladuna Notes
+        `;
+      }).join('');
+    }
+
+    function renderNotes() {
+      const grid = document.getElementById('notesGrid');
+      grid.innerHTML = (state.notes.length ? state.notes : FALLBACK_NOTES).map(n => `
+        <article class="bg-cream rounded-3xl border border-forest/10 p-5 space-y-2 shadow-sm">
+          <div class="flex items-center justify-between text-[11px] font-bold text-forest/70">
+            <span>${n.tanggal || 'Catatan'}</span>
+            <span>${n.penulis || 'Dar Auladuna'}</span>
           </div>
+          <h3 class="font-extrabold text-base text-forest">${n.judul}</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${n.ringkasan || n.isi || ''}</p>
         </article>
       `).join('');
     }
@@ -506,68 +440,37 @@
         const list = await res.json();
         provSel.innerHTML = '<option value="">Pilih Provinsi...</option>' +
           list.map(p => `<option value="${p.name}" data-id="${p.id}">${p.name}</option>`).join('');
-      } catch (_) {
-        showToast('Gagal memuat daftar provinsi.', 'error');
-      }
+      } catch (_) {}
     }
 
     document.getElementById('provSelect').addEventListener('change', async (e) => {
       const id = e.target.selectedOptions[0]?.dataset.id || '';
       const citySel = document.getElementById('citySelect');
       const distSel = document.getElementById('districtSelect');
-
-      citySel.innerHTML = '<option value="">Memuat kota...</option>';
-      citySel.disabled = true;
-      distSel.innerHTML = '<option value="">Pilih Kecamatan...</option>';
-      distSel.disabled = true;
+      citySel.innerHTML = '<option value="">Memuat kota...</option>'; citySel.disabled = true;
+      distSel.innerHTML = '<option value="">Pilih Kecamatan...</option>'; distSel.disabled = true;
       resetCourierDropdown();
-
-      if (!id) {
-        citySel.innerHTML = '<option value="">Pilih Kota/Kabupaten...</option>';
-        return;
-      }
-
-      try {
-        const res = await fetch(`${WILAYAH_API}/regencies/${id}.json`);
-        const list = await res.json();
-        citySel.innerHTML = '<option value="">Pilih Kota/Kabupaten...</option>' +
-          list.map(c => `<option value="${c.name}" data-id="${c.id}">${c.name}</option>`).join('');
-        citySel.disabled = false;
-      } catch (_) {
-        citySel.innerHTML = '<option value="">Gagal memuat kota</option>';
-      }
+      if (!id) { citySel.innerHTML = '<option value="">Pilih Kota/Kabupaten...</option>'; return; }
+      const res = await fetch(`${WILAYAH_API}/regencies/${id}.json`);
+      const list = await res.json();
+      citySel.innerHTML = '<option value="">Pilih Kota/Kabupaten...</option>' + list.map(c => `<option value="${c.name}" data-id="${c.id}">${c.name}</option>`).join('');
+      citySel.disabled = false;
     });
 
     document.getElementById('citySelect').addEventListener('change', async (e) => {
       const id = e.target.selectedOptions[0]?.dataset.id || '';
       const distSel = document.getElementById('districtSelect');
-
-      distSel.innerHTML = '<option value="">Memuat kecamatan...</option>';
-      distSel.disabled = true;
+      distSel.innerHTML = '<option value="">Memuat kecamatan...</option>'; distSel.disabled = true;
       resetCourierDropdown();
-
-      if (!id) {
-        distSel.innerHTML = '<option value="">Pilih Kecamatan...</option>';
-        return;
-      }
-
-      try {
-        const res = await fetch(`${WILAYAH_API}/districts/${id}.json`);
-        const list = await res.json();
-        distSel.innerHTML = '<option value="">Pilih Kecamatan...</option>' +
-          list.map(d => `<option value="${d.name}" data-id="${d.id}">${d.name}</option>`).join('');
-        distSel.disabled = false;
-      } catch (_) {
-        distSel.innerHTML = '<option value="">Gagal memuat kecamatan</option>';
-      }
+      if (!id) { distSel.innerHTML = '<option value="">Pilih Kecamatan...</option>'; return; }
+      const res = await fetch(`${WILAYAH_API}/districts/${id}.json`);
+      const list = await res.json();
+      distSel.innerHTML = '<option value="">Pilih Kecamatan...</option>' + list.map(d => `<option value="${d.name}" data-id="${d.id}">${d.name}</option>`).join('');
+      distSel.disabled = false;
     });
 
     document.getElementById('districtSelect').addEventListener('change', () => {
-      const dist = document.getElementById('districtSelect').value;
-      if (!dist) {
-        resetCourierDropdown();
-        return;
-      }
+      if (!document.getElementById('districtSelect').value) return resetCourierDropdown();
       fetchShippingRates();
     });
 
@@ -585,17 +488,15 @@
       const city = document.getElementById('citySelect').value || '';
       const postal = document.getElementById('postalInput').value || '';
       const isLlg = isLubuklinggauDest(city, postal);
-
       state.rateSource = 'sheet';
       state.rates = state.couriers.map(c => {
         const freeLlg = String(c.gratis_ongkir_llg).toUpperCase() === 'TRUE' || String(c.gratis_ongkir_llg) === '1';
         const isFree = isLlg && freeLlg;
-        const tarif = Number(c.tarif_per_kg || 0);
         return {
           id_ekspedisi: String(c.id_ekspedisi),
           nama_kurir: c.nama_kurir,
           layanan: c.layanan,
-          ongkir_total: isFree ? 0 : tarif * kg,
+          ongkir_total: isFree ? 0 : Number(c.tarif_per_kg || 0) * kg,
           gratis_ongkir_llg: freeLlg ? 'TRUE' : 'FALSE'
         };
       });
@@ -607,19 +508,13 @@
       const city = document.getElementById('citySelect').value || '';
       const postal = document.getElementById('postalInput').value || '';
       const isLlg = isLubuklinggauDest(city, postal);
-
-      if (!state.rates.length) {
-        resetCourierDropdown('Tarif kurir tidak tersedia untuk wilayah ini');
-        return;
-      }
-
+      if (!state.rates.length) return resetCourierDropdown('Tarif kurir tidak tersedia');
       sel.disabled = false;
       sel.innerHTML = state.rates.map(r => {
         const freeLlg = String(r.gratis_ongkir_llg).toUpperCase() === 'TRUE' || r.gratis_ongkir_llg === '1';
         const isFreeLlg = isLlg && freeLlg;
         const ongkir = isFreeLlg ? 0 : Number(r.ongkir_total || 0);
-        const labelOngkir = isFreeLlg ? 'GRATIS LLG' : fmtRp(ongkir);
-        return `<option value="${r.id_ekspedisi}" data-ongkir="${ongkir}" data-free-llg="${isFreeLlg ? '1' : '0'}">${r.nama_kurir} - ${r.layanan} (${labelOngkir})</option>`;
+        return `<option value="${r.id_ekspedisi}" data-ongkir="${ongkir}" data-free-llg="${isFreeLlg ? '1' : '0'}">${r.nama_kurir} - ${r.layanan} (${isFreeLlg ? 'GRATIS LLG' : fmtRp(ongkir)})</option>`;
       }).join('');
       document.getElementById('rateSource').textContent = state.rateSource;
       recalcCartSummary();
@@ -631,25 +526,13 @@
       const dist = document.getElementById('districtSelect').value.trim();
       const postal = (document.getElementById('postalInput').value || '').replace(/\D/g, '').slice(0, 5);
       const totalGram = Math.max(250, state.cart.reduce((s, i) => s + (i.berat_gram || 250) * i.qty, 0));
-
-      if (!city || !dist) {
-        resetCourierDropdown();
-        return;
-      }
+      if (!city || !dist) return resetCourierDropdown();
 
       const sel = document.getElementById('courierSelect');
       sel.disabled = true;
       sel.innerHTML = '<option value="">Menghitung ongkir...</option>';
-
       try {
-        const qs = new URLSearchParams({
-          action: 'shipping_rates',
-          provinsi: prov,
-          kota: city,
-          kecamatan: dist,
-          kode_pos: postal,
-          berat_gram: String(totalGram)
-        });
+        const qs = new URLSearchParams({ action: 'shipping_rates', provinsi: prov, kota: city, kecamatan: dist, kode_pos: postal, berat_gram: String(totalGram) });
         const res = await fetch(`${API_URL}?${qs.toString()}`);
         const data = await res.json();
         if (data.ok && Array.isArray(data.rates) && data.rates.length) {
@@ -676,8 +559,8 @@
     function addToCart(idBuku) {
       const book = state.books.find(b => String(b.id_buku) === String(idBuku));
       if (!book) return;
-      const existing = state.cart.find(i => String(i.id_buku) === String(idBuku));
-      if (existing) existing.qty += 1;
+      const ex = state.cart.find(i => String(i.id_buku) === String(idBuku));
+      if (ex) ex.qty += 1;
       else state.cart.push({ id_buku: book.id_buku, judul: book.judul, harga: Number(book.harga), berat_gram: Number(book.berat_gram || 250), tipe: book.tipe, qty: 1 });
       saveCart();
       openCart();
@@ -685,82 +568,62 @@
 
     function openCart() {
       const wrap = document.getElementById('cartItems');
-      if (!state.cart.length) {
-        wrap.innerHTML = '<div class="text-sm text-slate-500">Keranjang masih kosong.</div>';
-      } else {
-        wrap.innerHTML = state.cart.map((item, idx) => `
-          <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-navy/10 text-sm">
-            <div>
-              <div class="font-bold text-navy">${item.judul}</div>
-              <div class="text-xs text-slate-500">${item.tipe} • ${fmtRp(item.harga)}</div>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="changeQty(${idx}, -1)" class="w-9 h-9 rounded-lg bg-softbg border border-navy/15 font-bold"><i class="bx bx-minus"></i></button>
-              <span class="font-bold min-w-[20px] text-center">${item.qty}</span>
-              <button type="button" onclick="changeQty(${idx}, 1)" class="w-9 h-9 rounded-lg bg-softbg border border-navy/15 font-bold"><i class="bx bx-plus"></i></button>
-            </div>
+      wrap.innerHTML = state.cart.length ? state.cart.map((item, idx) => `
+        <div class="flex items-center justify-between bg-white p-3 rounded-2xl border border-forest/10 text-sm">
+          <div><div class="font-bold text-forest">${item.judul}</div><div class="text-xs text-slate-500">${item.tipe} • ${fmtRp(item.harga)}</div></div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="changeQty(${idx},-1)" class="w-8 h-8 rounded-xl bg-sage font-bold">-</button>
+            <span class="font-bold w-5 text-center">${item.qty}</span>
+            <button type="button" onclick="changeQty(${idx},1)" class="w-8 h-8 rounded-xl bg-sage font-bold">+</button>
           </div>
-        `).join('');
-      }
+        </div>
+      `).join('') : '<div class="text-sm text-slate-500">Keranjang masih kosong.</div>';
       loadProvinces();
-      if (document.getElementById('districtSelect').value) {
-        fetchShippingRates();
-      } else {
-        resetCourierDropdown();
-      }
+      if (document.getElementById('districtSelect').value) fetchShippingRates();
+      else resetCourierDropdown();
       document.getElementById('cartModal').classList.remove('hidden');
     }
 
     function changeQty(idx, delta) {
       state.cart[idx].qty += delta;
       if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
-      saveCart();
-      openCart();
+      saveCart(); openCart();
     }
 
-    document.getElementById('btnMenuMobile').addEventListener('click', () => {
-      document.getElementById('mobileDrawer').classList.toggle('hidden');
-    });
-    document.querySelectorAll('.mobile-link').forEach(a => {
-      a.addEventListener('click', () => document.getElementById('mobileDrawer').classList.add('hidden'));
-    });
-
+    document.getElementById('searchBookInput').addEventListener('input', (e) => { state.query = e.target.value.trim(); renderBooks(); });
     document.getElementById('btnCartTop').addEventListener('click', openCart);
     document.getElementById('btnCartMobile').addEventListener('click', openCart);
     document.getElementById('closeCart').addEventListener('click', () => document.getElementById('cartModal').classList.add('hidden'));
     document.getElementById('closeSuccessModal').addEventListener('click', () => document.getElementById('orderSuccessModal').classList.add('hidden'));
     document.getElementById('btnRefreshTop').addEventListener('click', () => loadBootstrap(true));
+    document.getElementById('btnRefreshMobile').addEventListener('click', () => loadBootstrap(true));
     document.getElementById('courierSelect').addEventListener('change', recalcCartSummary);
 
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.filter = btn.dataset.filter;
-        document.querySelectorAll('.filter-btn').forEach(b => {
-          b.className = 'filter-btn px-4 py-2 min-h-[40px] rounded-full text-sm font-bold bg-cream text-navy border border-navy/15';
-        });
-        btn.className = 'filter-btn px-4 py-2 min-h-[40px] rounded-full text-sm font-bold bg-navy text-white';
+        document.querySelectorAll('.filter-btn').forEach(b => b.className = 'filter-btn px-4 py-2 min-h-[40px] rounded-2xl text-xs sm:text-sm font-bold bg-cream text-forest border border-forest/15');
+        btn.className = 'filter-btn px-4 py-2 min-h-[40px] rounded-2xl text-xs sm:text-sm font-bold bg-forest text-cream';
         renderBooks();
+      });
+    });
+
+    document.querySelectorAll('.mnav-item').forEach(a => {
+      a.addEventListener('click', () => {
+        document.querySelectorAll('.mnav-item').forEach(x => x.className = 'mnav-item py-2 rounded-2xl flex flex-col items-center gap-0.5 text-slate-600');
+        a.className = 'mnav-item py-2 rounded-2xl flex flex-col items-center gap-0.5 bg-forest text-cream';
       });
     });
 
     document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!state.cart.length) return showToast('Keranjang masih kosong.', 'error');
-
-      const btnSubmit = document.getElementById('btnSubmitOrder');
-      btnSubmit.disabled = true;
-      btnSubmit.innerHTML = '<i class="bx bx-loader-alt bx-spin text-lg"></i><span>Memproses pesanan...</span>';
-
+      const btn = document.getElementById('btnSubmitOrder');
+      btn.disabled = true; btn.textContent = 'Memproses...';
       const fd = new FormData(e.target);
       const opt = document.getElementById('courierSelect').selectedOptions[0];
-      const prov = String(fd.get('provinsi') || '').trim();
-      const city = String(fd.get('kota') || '').trim();
-      const dist = String(fd.get('kecamatan') || '').trim();
+      const kotaLengkap = [fd.get('kecamatan'), fd.get('kota'), fd.get('provinsi')].map(s => String(s || '').trim()).filter(Boolean).join(', ');
       const postal = String(fd.get('kode_pos') || '').replace(/\D/g, '').slice(0, 5);
-      const kotaLengkap = [dist, city, prov].filter(Boolean).join(', ');
-      const rawAlamat = String(fd.get('alamat') || '').trim();
-      const alamatFull = postal && !rawAlamat.includes(postal) ? `${rawAlamat} (${postal})` : rawAlamat;
-
       const payload = {
         action: 'create_order',
         nama_pembeli: fd.get('nama_pembeli'),
@@ -770,86 +633,61 @@
         id_ekspedisi: fd.get('id_ekspedisi'),
         ekspedisi_label: opt ? opt.textContent.trim() : '',
         ongkir_override: opt && opt.value ? Number(opt.dataset.ongkir || 0) : undefined,
-        alamat: alamatFull,
+        alamat: `${fd.get('alamat')} (${postal})`,
         items: state.cart.map(i => ({ id_buku: i.id_buku, qty: i.qty }))
       };
-
       try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
+        const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
         const data = await res.json();
-        if (!data.ok) {
-          showToast(data.message || 'Gagal membuat pesanan.', 'error');
-          return;
-        }
-
-        state.cart = [];
-        saveCart();
-        e.target.reset();
+        if (!data.ok) return showToast(data.message || 'Gagal membuat pesanan.', 'error');
+        state.cart = []; saveCart(); e.target.reset();
         document.getElementById('citySelect').disabled = true;
         document.getElementById('districtSelect').disabled = true;
         resetCourierDropdown();
         document.getElementById('cartModal').classList.add('hidden');
-
-        const o = data.order || {};
-        const b = data.bank_info || {};
+        const o = data.order || {}, b = data.bank_info || {};
         document.getElementById('orderSuccessBody').innerHTML = `
-          <div>Kode Pesanan: <strong class="font-mono text-navy">${o.kode_unik || '-'}</strong></div>
-          <div>Total Transfer (termasuk kode unik): <strong class="text-base text-navy">${fmtRp(o.total_bayar)}</strong></div>
-          <div class="p-3 rounded-xl bg-softbg border border-navy/10 text-xs space-y-1">
-            <div>Transfer ke: <strong>${b.bank || '-'}</strong></div>
-            <div>No. Rekening: <strong class="font-mono">${b.norek || '-'}</strong></div>
-            <div>Atas Nama: <strong>${b.atas_nama || '-'}</strong></div>
+          <div>Kode Pesanan: <strong class="font-mono text-forest">${o.kode_unik || '-'}</strong></div>
+          <div>Total Transfer: <strong class="text-forest">${fmtRp(o.total_bayar)}</strong></div>
+          <div class="p-3 rounded-xl bg-sage text-xs space-y-1">
+            <div>Bank: <strong>${b.bank || '-'}</strong></div>
+            <div>No. Rek: <strong class="font-mono">${b.norek || '-'}</strong></div>
+            <div>A.n: <strong>${b.atas_nama || '-'}</strong></div>
           </div>
-          <p class="text-xs text-slate-600">Detail pesanan &amp; nominal unik juga telah dikirim ke WhatsApp Anda.</p>
         `;
         document.getElementById('orderSuccessModal').classList.remove('hidden');
       } catch (_) {
-        showToast('Koneksi bermasalah saat mengirim pesanan.', 'error');
+        showToast('Koneksi bermasalah.', 'error');
       } finally {
-        btnSubmit.disabled = false;
-        btnSubmit.innerHTML = '<i class="bx bx-check-circle text-lg text-gold"></i><span>Buat Pesanan &amp; Dapatkan Kode Unik</span>';
+        btn.disabled = false; btn.textContent = 'Buat Pesanan & Dapatkan Kode Unik';
       }
     });
 
     document.getElementById('checkForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const code = document.getElementById('checkCodeInput').value.trim();
-      if (!code) return;
       const box = document.getElementById('statusResult');
       box.classList.remove('hidden');
-      box.innerHTML = '<div class="text-sm text-slate-500">Mencari pesanan...</div>';
-
-      try {
-        const res = await fetch(`${API_URL}?action=check_order&kode_unik=${encodeURIComponent(code)}`);
-        const data = await res.json();
-        if (!data.ok) {
-          box.innerHTML = `<div class="p-4 rounded-2xl bg-red-50 text-red-800 text-sm font-semibold">${data.message || 'Pesanan tidak ditemukan.'}</div>`;
-          return;
-        }
-        const o = data.order;
-        box.innerHTML = `
-          <div class="p-4 rounded-2xl bg-white border border-navy/10 text-sm space-y-1.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-mono font-black text-navy">${o.kode_unik}</span>
-              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-gold text-navy">${o.status}</span>
-            </div>
-            <div>Pemesan: <strong>${o.nama_pembeli}</strong> (${o.kota})</div>
-            <div>Ekspedisi: ${o.ekspedisi}</div>
-            <div>Total Bayar: <strong>${fmtRp(o.total_bayar)}</strong></div>
-            ${o.invoice_url ? `<a href="${o.invoice_url}" target="_blank" class="inline-flex items-center gap-1 text-xs font-bold underline text-navy pt-1"><i class="bx bx-file-blank"></i>Unduh PDF Invoice</a>` : ''}
-          </div>
-        `;
-      } catch (_) {
-        box.innerHTML = '<div class="p-4 rounded-2xl bg-red-50 text-red-800 text-sm">Gagal memeriksa status pesanan.</div>';
+      box.innerHTML = '<div class="text-sm text-slate-500">Mencari...</div>';
+      const res = await fetch(`${API_URL}?action=check_order&kode_unik=${encodeURIComponent(code)}`);
+      const data = await res.json();
+      if (!data.ok) {
+        box.innerHTML = `<div class="p-4 rounded-2xl bg-red-50 text-red-900 text-sm font-bold">${data.message || 'Tidak ditemukan.'}</div>`;
+        return;
       }
+      const o = data.order;
+      box.innerHTML = `
+        <div class="p-4 rounded-2xl bg-white border border-forest/10 text-sm space-y-1">
+          <div class="flex justify-between items-center"><span class="font-mono font-extrabold text-forest">${o.kode_unik}</span><span class="px-3 py-1 rounded-full text-xs font-extrabold bg-gold text-forestDark">${o.status}</span></div>
+          <div><strong>${o.nama_pembeli}</strong> • ${o.kota}</div>
+          <div>Total: <strong>${fmtRp(o.total_bayar)}</strong></div>
+          ${o.invoice_url ? `<a href="${o.invoice_url}" target="_blank" class="underline text-xs font-bold text-forest">Unduh PDF Invoice</a>` : ''}
+        </div>
+      `;
     });
 
     document.getElementById('footerYear').textContent = new Date().getFullYear();
-    updateCartBadge();
+    saveCart();
     loadBootstrap(false);
   </script>
 </body>
