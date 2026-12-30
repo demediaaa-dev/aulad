@@ -22,13 +22,17 @@
           <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           Katalog
         </a>
+        <button type="button" class="nav-link" style="border:none; background:transparent; cursor:pointer;" onclick="openTrackModal()">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          Lacak
+        </button>
         <a href="checkout.html" class="cart-icon-btn" aria-label="Keranjang">
           <svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
           <span class="cart-badge" data-cart-count>0</span>
         </a>
         <a href="profile.html" class="nav-link active">
           <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          Profil
+          <span>Profil</span>
         </a>
       </nav>
     </div>
@@ -38,9 +42,9 @@
     <div id="notLoggedBox" class="card" style="display:none; max-width:460px; margin:24px auto; text-align:center;">
       <h3 style="margin-bottom:8px;">Anda Belum Login</h3>
       <p style="font-size:var(--fs-sm); color:var(--text-muted); margin-bottom:16px;">
-        Silakan login terlebih dahulu untuk mengatur profil dan melihat riwayat pesanan.
+        Silakan login atau daftar PIN untuk mengatur profil dan melihat riwayat pesanan.
       </p>
-      <a href="index.html" class="btn btn-primary">Kembali ke Beranda</a>
+      <button type="button" class="btn btn-primary" onclick="openAuthModal()">Login / Daftar PIN</button>
     </div>
 
     <div id="profileContent" class="grid-2" style="display:none;">
@@ -85,7 +89,67 @@
     </div>
   </main>
 
-  <nav class="mobile-nav">
+  <!-- Popup Lacak Pesanan -->
+  <div id="trackModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="display:flex; align-items:center; gap:8px;">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          Lacak Pesanan
+        </h3>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closeTrackModal()">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p style="font-size: var(--fs-sm); color: var(--text-muted); margin-bottom: 14px;">
+        Masukkan Kode Pesanan dan nomor WhatsApp saat checkout.
+      </p>
+      <div class="form-group">
+        <label class="form-label">Kode Pesanan</label>
+        <input type="text" id="trackOrderId" class="form-control" placeholder="Contoh: DA-261230-412" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nomor WhatsApp</label>
+        <input type="tel" id="trackWa" class="form-control" placeholder="0812xxxxxxxx" />
+      </div>
+      <button type="button" class="btn btn-primary btn-block" onclick="handleTrackOrder()">Cek Status</button>
+      <div id="trackResult" style="margin-top: 14px;"></div>
+    </div>
+  </div>
+
+  <!-- Popup Login / Daftar PIN -->
+  <div id="authModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3>Akun Pembeli</h3>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closeAuthModal()">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Mode</label>
+        <select id="authMode" class="form-control" onchange="toggleRegName()">
+          <option value="login">Login (Sudah punya PIN)</option>
+          <option value="register">Daftar Baru (Buat PIN)</option>
+        </select>
+      </div>
+      <div class="form-group" id="regNameGroup" style="display:none;">
+        <label class="form-label">Nama Lengkap</label>
+        <input type="text" id="authName" class="form-control" placeholder="Nama Anda" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nomor WhatsApp</label>
+        <input type="tel" id="authWa" class="form-control" placeholder="0812xxxxxxxx" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">PIN (4–6 Digit Angka)</label>
+        <input type="password" id="authPin" maxlength="6" class="form-control" placeholder="••••••" />
+      </div>
+      <button type="button" class="btn btn-primary btn-block" onclick="submitAuth()">Lanjutkan</button>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Navigasi Mobile">
     <a href="index.html">
       <svg class="icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
       <span>Beranda</span>
@@ -99,6 +163,10 @@
       <span class="cart-mobile-label">Keranjang</span>
       <span class="cart-badge" style="top:-2px; right:6px;" data-cart-count>0</span>
     </a>
+    <button type="button" onclick="openTrackModal()">
+      <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span>Lacak</span>
+    </button>
     <a href="profile.html" class="active">
       <svg class="icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
       <span>Profil</span>
@@ -137,6 +205,56 @@
           ${App.statusBadge(o.status)}
         </div>
       `).join("");
+    }
+
+    function openTrackModal() { document.getElementById("trackModal").classList.add("open"); }
+    function closeTrackModal() { document.getElementById("trackModal").classList.remove("open"); }
+
+    async function handleTrackOrder() {
+      const orderId = document.getElementById("trackOrderId").value.trim();
+      const wa = document.getElementById("trackWa").value.trim();
+      const box = document.getElementById("trackResult");
+      if (!orderId || !wa) return alert("Isi Kode Pesanan dan Nomor WhatsApp.");
+      box.innerHTML = "Mencari pesanan...";
+      const res = await App.get({ action: "track_order", order_id: orderId, whatsapp: wa });
+      if (!res.success) {
+        box.innerHTML = `<div class="badge badge-wait">${res.message}</div>`;
+        return;
+      }
+      const o = res.order;
+      box.innerHTML = `
+        <div style="background:var(--bg-subtle); border:1px solid var(--border-light); border-radius:12px; padding:12px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <strong>${o.order_id}</strong>
+            ${App.statusBadge(o.status)}
+          </div>
+          <div style="font-size:var(--fs-sm);">Penerima: <strong>${o.customer_name}</strong></div>
+          <div style="font-size:var(--fs-sm);">Total: <strong>${App.formatRp(o.grand_total)}</strong> (${o.courier})</div>
+          ${o.resi ? `<div style="font-size:var(--fs-sm); margin-top:4px; color:var(--color-navy);">No. Resi: <strong>${o.resi}</strong></div>` : ""}
+        </div>
+      `;
+    }
+
+    function openAuthModal() { document.getElementById("authModal").classList.add("open"); }
+    function closeAuthModal() { document.getElementById("authModal").classList.remove("open"); }
+    function toggleRegName() {
+      const isReg = document.getElementById("authMode").value === "register";
+      document.getElementById("regNameGroup").style.display = isReg ? "block" : "none";
+    }
+
+    async function submitAuth() {
+      const mode = document.getElementById("authMode").value;
+      const res = await App.post({
+        action: "auth_user",
+        mode,
+        name: document.getElementById("authName").value,
+        whatsapp: document.getElementById("authWa").value,
+        pin: document.getElementById("authPin").value
+      });
+      if (!res.success) return alert(res.message);
+      App.setUser(res.user);
+      closeAuthModal();
+      window.location.reload();
     }
 
     function saveProfileLocal() {
