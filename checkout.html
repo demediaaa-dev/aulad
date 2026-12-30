@@ -61,7 +61,7 @@
             <div class="form-group">
               <label class="form-label">Provinsi *</label>
               <select id="provSelect" class="form-control" onchange="onProvinceChange()">
-                <option value="">Memuat provinsi...</option>
+                <option value="">Pilih provinsi</option>
               </select>
             </div>
             <div class="form-group">
@@ -250,11 +250,23 @@
 
   <script src="app.js"></script>
   <script>
+    const PROVINCES_ID = [
+      "Aceh", "Bali", "Banten", "Bengkulu", "DI Yogyakarta", "DKI Jakarta",
+      "Gorontalo", "Jambi", "Jawa Barat", "Jawa Tengah", "Jawa Timur",
+      "Kalimantan Barat", "Kalimantan Selatan", "Kalimantan Tengah", "Kalimantan Timur", "Kalimantan Utara",
+      "Kepulauan Bangka Belitung", "Kepulauan Riau", "Lampung", "Maluku", "Maluku Utara",
+      "Nusa Tenggara Barat", "Nusa Tenggara Timur", "Papua", "Papua Barat", "Papua Barat Daya",
+      "Papua Pegunungan", "Papua Selatan", "Papua Tengah", "Riau", "Sulawesi Barat",
+      "Sulawesi Selatan", "Sulawesi Tengah", "Sulawesi Tenggara", "Sulawesi Utara",
+      "Sumatera Barat", "Sumatera Selatan", "Sumatera Utara"
+    ];
+
     let shippingRates = [];
     let selectedShipping = null;
 
     function initCheckout() {
       syncAccountButtons();
+      loadProvinces();
       const user = App.getUser();
       if (user) {
         document.getElementById("custName").value = user.name || "";
@@ -263,18 +275,12 @@
         document.getElementById("custAddress").value = user.saved_address || "";
       }
       renderCartSummary();
-      loadProvinces();
     }
 
-    async function loadProvinces() {
+    function loadProvinces() {
       const sel = document.getElementById("provSelect");
-      const res = await App.get({ action: "get_provinces" });
-      if (!res.success || !res.results || !res.results.length) {
-        sel.innerHTML = `<option value="">Gagal memuat provinsi</option>`;
-        return;
-      }
-      sel.innerHTML = `<option value="">Pilih provinsi</option>` + res.results.map(p =>
-        `<option value="${p.id}" data-label="${p.label}">${p.label}</option>`
+      sel.innerHTML = `<option value="">Pilih provinsi</option>` + PROVINCES_ID.map(p =>
+        `<option value="${p}" data-label="${p}">${p}</option>`
       ).join("");
     }
 
@@ -296,11 +302,12 @@
 
       citySel.disabled = true;
       citySel.innerHTML = `<option value="">Memuat kota/kabupaten...</option>`;
-      const res = await App.get({ action: "get_cities", province_id: provSel.value });
+      const res = await App.get({ action: "search_cities", province_name: provSel.value });
       if (!res.success || !res.results || !res.results.length) {
-        citySel.innerHTML = `<option value="">Tidak ada data kota</option>`;
+        citySel.innerHTML = `<option value="">Tidak ditemukan (coba provinsi lain)</option>`;
         return;
       }
+
       citySel.innerHTML = `<option value="">Pilih kota/kabupaten</option>` + res.results.map(c =>
         `<option value="${c.id}" data-label="${c.label}">${c.label}</option>`
       ).join("");
@@ -323,11 +330,12 @@
 
       distSel.disabled = true;
       distSel.innerHTML = `<option value="">Memuat kecamatan...</option>`;
-      const res = await App.get({ action: "get_districts", city_id: citySel.value });
+      const res = await App.get({ action: "search_districts", city_name: cityLabel });
       if (!res.success || !res.results || !res.results.length) {
-        distSel.innerHTML = `<option value="">Tidak ada data kecamatan</option>`;
+        distSel.innerHTML = `<option value="">Tidak ada kecamatan</option>`;
         return;
       }
+
       distSel.innerHTML = `<option value="">Pilih kecamatan</option>` + res.results.map(d =>
         `<option value="${d.id}" data-label="${d.label}">${d.label}</option>`
       ).join("");
