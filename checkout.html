@@ -14,14 +14,26 @@
         <span>Dar Auladuna</span>
       </a>
       <nav class="nav-links">
+        <a href="index.html" class="nav-link">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+          Beranda
+        </a>
         <a href="catalog.html" class="nav-link">
-          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           Katalog
         </a>
+        <button type="button" class="nav-link" style="border:none; background:transparent; cursor:pointer;" onclick="openTrackModal()">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          Lacak
+        </button>
         <a href="checkout.html" class="cart-icon-btn" aria-label="Keranjang">
           <svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
           <span class="cart-badge" data-cart-count>0</span>
         </a>
+        <button type="button" id="btnAuthNav" class="btn btn-outline btn-sm" onclick="handleAccountNav()">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Login</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -30,7 +42,7 @@
     <div id="checkoutSection" class="grid-2">
       <div>
         <div class="card" style="margin-bottom: 18px;">
-          <h3 style="display:flex; align-items:center; gap:8px; color: var(--color-navy); margin-bottom: 14px;">
+          <h3 style="display:flex; align-items:center; gap:8px; margin-bottom: 14px;">
             <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             Data Penerima
           </h3>
@@ -56,15 +68,15 @@
             <label class="form-label">Alamat Lengkap *</label>
             <textarea id="custAddress" rows="3" class="form-control" placeholder="Nama jalan, nomor rumah, kelurahan, kecamatan..."></textarea>
           </div>
-          <button class="btn btn-outline btn-block" onclick="checkBiteshipRates()">
+          <button type="button" class="btn btn-outline btn-block" onclick="checkBiteshipRates()">
             <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16v12h-3"/><circle cx="7" cy="17" r="2"/><circle cx="15" cy="17" r="2"/></svg>
             Cek Ongkir Biteship
           </button>
         </div>
 
         <div class="card">
-          <h3 style="color: var(--color-navy); margin-bottom: 10px;">Layanan Ekspedisi</h3>
-          <div id="shippingRatesBox" style="font-size: 0.88rem; color: var(--text-muted);">
+          <h3 style="margin-bottom: 10px;">Layanan Ekspedisi</h3>
+          <div id="shippingRatesBox" style="font-size: var(--fs-sm); color: var(--text-muted);">
             Isi Kota & Kode Pos lalu klik Cek Ongkir Biteship.
           </div>
         </div>
@@ -72,13 +84,13 @@
 
       <div>
         <div class="card" style="margin-bottom: 18px;">
-          <h3 style="display:flex; align-items:center; gap:8px; color: var(--color-navy); margin-bottom: 12px;">
+          <h3 style="display:flex; align-items:center; gap:8px; margin-bottom: 12px;">
             <svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
             Ringkasan Pesanan
           </h3>
           <div id="cartItemsList"></div>
 
-          <div style="border-top: 1px dashed var(--border-light); margin-top: 14px; padding-top: 14px; font-size: 0.92rem;">
+          <div style="border-top: 1px dashed var(--border-light); margin-top: 14px; padding-top: 14px; font-size: var(--fs-sm);">
             <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
               <span>Subtotal Buku</span>
               <strong id="summarySubtotal">Rp 0</strong>
@@ -87,13 +99,13 @@
               <span>Ongkos Kirim</span>
               <strong id="summaryShipping">Rp 0</strong>
             </div>
-            <div style="display:flex; justify-content:space-between; font-size:1.12rem; color:var(--color-navy); margin-top:10px; padding-top:10px; border-top:1px solid var(--border-light);">
+            <div style="display:flex; justify-content:space-between; font-size:var(--fs-lg); color:var(--color-navy); margin-top:10px; padding-top:10px; border-top:1px solid var(--border-light);">
               <strong>Total Transfer</strong>
               <strong id="summaryGrandTotal">Rp 0</strong>
             </div>
           </div>
 
-          <button id="btnSubmitOrder" class="btn btn-primary btn-block" style="margin-top: 18px;" onclick="submitOrder()">
+          <button type="button" id="btnSubmitOrder" class="btn btn-primary btn-block" style="margin-top: 18px;" onclick="submitOrder()">
             Buat Pesanan
           </button>
         </div>
@@ -102,39 +114,99 @@
 
     <div id="invoiceSection" style="display:none; max-width: 560px; margin: 0 auto;">
       <div class="card card-navy" style="margin-bottom: 16px; text-align: center;">
-        <span class="badge" style="background:rgba(245,166,35,0.2); color:#F5A623; margin-bottom:8px;">
+        <span class="badge" style="background:rgba(251,240,214,0.18); color:#FBF0D6; margin-bottom:8px;">
           Pesanan Tercatat
         </span>
-        <div style="font-size: 0.88rem; opacity: 0.85;">Kode Pesanan</div>
-        <h2 id="invOrderId" style="font-size: 1.65rem; letter-spacing: 1px; margin: 4px 0 12px;">DA-000000-000</h2>
-        <div style="font-size: 0.88rem; opacity: 0.85;">Nominal Transfer</div>
-        <div id="invTotal" style="font-size: 1.9rem; font-weight: 800; color: #F5A623;">Rp 0</div>
+        <div style="font-size: var(--fs-sm); opacity: 0.85;">Kode Pesanan</div>
+        <h2 id="invOrderId" style="font-size: 1.5rem; letter-spacing: 1px; margin: 4px 0 12px; color:#fff;">DA-000000-000</h2>
+        <div style="font-size: var(--fs-sm); opacity: 0.85;">Nominal Transfer</div>
+        <div id="invTotal" style="font-size: 1.75rem; font-weight: 700; color: #FBF0D6;">Rp 0</div>
       </div>
 
       <div class="card">
-        <h3 style="color: var(--color-navy); margin-bottom: 10px;">Transfer Manual</h3>
+        <h3 style="margin-bottom: 10px;">Transfer Manual</h3>
         <div style="background: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: 12px; padding: 14px; margin-bottom: 16px;">
-          <div id="invBankName" style="font-size: 0.85rem; color: var(--text-muted);">Bank</div>
+          <div id="invBankName" style="font-size: var(--fs-xs); color: var(--text-muted);">Bank</div>
           <div style="display:flex; justify-content:space-between; align-items:center; margin: 4px 0;">
-            <strong id="invBankAcc" style="font-size: 1.25rem; color: var(--color-navy);">0000000000</strong>
-            <button class="btn btn-outline btn-sm" onclick="copyBankAcc()">
+            <strong id="invBankAcc" style="font-size: var(--fs-lg); color: var(--color-navy);">0000000000</strong>
+            <button type="button" class="btn btn-outline btn-sm" onclick="copyBankAcc()">
               <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               Salin
             </button>
           </div>
-          <div id="invBankHolder" style="font-size: 0.88rem;">a.n Dar Auladuna</div>
+          <div id="invBankHolder" style="font-size: var(--fs-sm);">a.n Dar Auladuna</div>
         </div>
 
-        <a id="btnConfirmWa" href="#" target="_blank" class="btn btn-amber btn-block" style="margin-bottom: 10px;">
+        <a id="btnConfirmWa" href="#" target="_blank" rel="noopener" class="btn btn-amber btn-block" style="margin-bottom: 10px;">
           <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           Konfirmasi via WhatsApp Admin
         </a>
-        <a href="index.html#lacak" class="btn btn-outline btn-block">Lacak Pesanan</a>
+        <button type="button" class="btn btn-outline btn-block" onclick="openTrackModal()">Lacak Pesanan</button>
       </div>
     </div>
   </main>
 
-  <nav class="mobile-nav">
+  <!-- Popup Lacak Pesanan -->
+  <div id="trackModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="display:flex; align-items:center; gap:8px;">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          Lacak Pesanan
+        </h3>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closeTrackModal()">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p style="font-size: var(--fs-sm); color: var(--text-muted); margin-bottom: 14px;">
+        Masukkan Kode Pesanan dan nomor WhatsApp saat checkout.
+      </p>
+      <div class="form-group">
+        <label class="form-label">Kode Pesanan</label>
+        <input type="text" id="trackOrderId" class="form-control" placeholder="Contoh: DA-261230-412" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nomor WhatsApp</label>
+        <input type="tel" id="trackWa" class="form-control" placeholder="0812xxxxxxxx" />
+      </div>
+      <button type="button" class="btn btn-primary btn-block" onclick="handleTrackOrder()">Cek Status</button>
+      <div id="trackResult" style="margin-top: 14px;"></div>
+    </div>
+  </div>
+
+  <!-- Popup Login / Daftar PIN -->
+  <div id="authModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3>Akun Pembeli</h3>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closeAuthModal()">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Mode</label>
+        <select id="authMode" class="form-control" onchange="toggleRegName()">
+          <option value="login">Login (Sudah punya PIN)</option>
+          <option value="register">Daftar Baru (Buat PIN)</option>
+        </select>
+      </div>
+      <div class="form-group" id="regNameGroup" style="display:none;">
+        <label class="form-label">Nama Lengkap</label>
+        <input type="text" id="authName" class="form-control" placeholder="Nama Anda" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nomor WhatsApp</label>
+        <input type="tel" id="authWa" class="form-control" placeholder="0812xxxxxxxx" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">PIN (4–6 Digit Angka)</label>
+        <input type="password" id="authPin" maxlength="6" class="form-control" placeholder="••••••" />
+      </div>
+      <button type="button" class="btn btn-primary btn-block" onclick="submitAuth()">Lanjutkan</button>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Navigasi Mobile">
     <a href="index.html">
       <svg class="icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
       <span>Beranda</span>
@@ -145,12 +217,17 @@
     </a>
     <a href="checkout.html" class="active" aria-label="Keranjang">
       <svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-      <span class="cart-badge" style="top:-2px; right:8px;" data-cart-count>0</span>
+      <span class="cart-mobile-label">Keranjang</span>
+      <span class="cart-badge" style="top:-2px; right:6px;" data-cart-count>0</span>
     </a>
-    <a href="index.html#lacak">
+    <button type="button" onclick="openTrackModal()">
       <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
       <span>Lacak</span>
-    </a>
+    </button>
+    <button type="button" id="btnAuthMobile" onclick="handleAccountNav()">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Login</span>
+    </button>
   </nav>
 
   <script src="app.js"></script>
@@ -159,10 +236,12 @@
     let selectedShipping = null;
 
     function initCheckout() {
+      syncAccountButtons();
       const user = App.getUser();
       if (user) {
         document.getElementById("custName").value = user.name || "";
         document.getElementById("custWa").value = user.whatsapp || "";
+        document.getElementById("custCity").value = user.saved_city || "";
         document.getElementById("custAddress").value = user.saved_address || "";
         document.getElementById("custPostal").value = user.saved_postal || "";
       }
@@ -173,7 +252,7 @@
       const cart = App.getCart();
       const box = document.getElementById("cartItemsList");
       if (!cart.length) {
-        box.innerHTML = `<p style="font-size:0.88rem; color:var(--text-muted);">Keranjang kosong. <a href="catalog.html" style="text-decoration:underline;">Pilih buku</a>.</p>`;
+        box.innerHTML = `<p style="font-size:var(--fs-sm); color:var(--text-muted);">Keranjang kosong. <a href="catalog.html" style="text-decoration:underline;">Pilih buku</a>.</p>`;
         updateTotals();
         return;
       }
@@ -181,13 +260,13 @@
       box.innerHTML = cart.map((item, i) => `
         <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border-light);">
           <div>
-            <div style="font-weight:700; font-size:0.9rem;">${item.title}</div>
-            <div style="font-size:0.8rem; color:var(--text-muted);">${App.formatRp(item.price)} × ${item.qty}</div>
+            <div style="font-weight:600; font-size:var(--fs-sm);">${item.title}</div>
+            <div style="font-size:var(--fs-xs); color:var(--text-muted);">${App.formatRp(item.price)} × ${item.qty}</div>
           </div>
           <div style="display:flex; align-items:center; gap:6px;">
-            <button class="btn btn-outline btn-sm" onclick="changeQty(${i}, -1)">-</button>
-            <span style="font-weight:700;">${item.qty}</span>
-            <button class="btn btn-outline btn-sm" onclick="changeQty(${i}, 1)">+</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="changeQty(${i}, -1)">-</button>
+            <span style="font-weight:600;">${item.qty}</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="changeQty(${i}, 1)">+</button>
           </div>
         </div>
       `).join("");
@@ -243,7 +322,7 @@
             <div>
               <input type="radio" name="courierRadio" onchange="selectCourierByIndex(${idx})" ${idx === 0 ? 'checked' : ''} />
               <strong>${r.courier_name} - ${r.service_name}</strong>
-              <div style="font-size:0.78rem; color:var(--text-muted); margin-left:18px;">Estimasi ${r.duration}</div>
+              <div style="font-size:var(--fs-xs); color:var(--text-muted); margin-left:18px;">Estimasi ${r.duration}</div>
             </div>
             <strong>${r.price === 0 ? 'GRATIS' : App.formatRp(r.price)}</strong>
           </label>
@@ -316,6 +395,74 @@
       const acc = document.getElementById("invBankAcc").textContent;
       navigator.clipboard.writeText(acc);
       alert("Nomor rekening " + acc + " disalin.");
+    }
+
+    function openTrackModal() { document.getElementById("trackModal").classList.add("open"); }
+    function closeTrackModal() { document.getElementById("trackModal").classList.remove("open"); }
+
+    async function handleTrackOrder() {
+      const orderId = document.getElementById("trackOrderId").value.trim();
+      const wa = document.getElementById("trackWa").value.trim();
+      const box = document.getElementById("trackResult");
+      if (!orderId || !wa) return alert("Isi Kode Pesanan dan Nomor WhatsApp.");
+      box.innerHTML = "Mencari pesanan...";
+      const res = await App.get({ action: "track_order", order_id: orderId, whatsapp: wa });
+      if (!res.success) {
+        box.innerHTML = `<div class="badge badge-wait">${res.message}</div>`;
+        return;
+      }
+      const o = res.order;
+      box.innerHTML = `
+        <div style="background:var(--bg-subtle); border:1px solid var(--border-light); border-radius:12px; padding:12px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <strong>${o.order_id}</strong>
+            ${App.statusBadge(o.status)}
+          </div>
+          <div style="font-size:var(--fs-sm);">Penerima: <strong>${o.customer_name}</strong></div>
+          <div style="font-size:var(--fs-sm);">Total: <strong>${App.formatRp(o.grand_total)}</strong> (${o.courier})</div>
+          ${o.resi ? `<div style="font-size:var(--fs-sm); margin-top:4px; color:var(--color-navy);">No. Resi: <strong>${o.resi}</strong></div>` : ""}
+        </div>
+      `;
+    }
+
+    function handleAccountNav() {
+      const user = App.getUser();
+      if (user && user.user_id) {
+        window.location.href = "profile.html";
+      } else {
+        openAuthModal();
+      }
+    }
+
+    function syncAccountButtons() {
+      const user = App.getUser();
+      const label = user && user.name ? "Profil" : "Login";
+      const navSpan = document.querySelector("#btnAuthNav span");
+      const mobSpan = document.querySelector("#btnAuthMobile span");
+      if (navSpan) navSpan.textContent = label;
+      if (mobSpan) mobSpan.textContent = label;
+    }
+
+    function openAuthModal() { document.getElementById("authModal").classList.add("open"); }
+    function closeAuthModal() { document.getElementById("authModal").classList.remove("open"); }
+    function toggleRegName() {
+      const isReg = document.getElementById("authMode").value === "register";
+      document.getElementById("regNameGroup").style.display = isReg ? "block" : "none";
+    }
+
+    async function submitAuth() {
+      const mode = document.getElementById("authMode").value;
+      const res = await App.post({
+        action: "auth_user",
+        mode,
+        name: document.getElementById("authName").value,
+        whatsapp: document.getElementById("authWa").value,
+        pin: document.getElementById("authPin").value
+      });
+      if (!res.success) return alert(res.message);
+      App.setUser(res.user);
+      closeAuthModal();
+      window.location.href = "profile.html";
     }
 
     initCheckout();
