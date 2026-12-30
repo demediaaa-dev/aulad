@@ -22,74 +22,74 @@
           <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           Katalog
         </a>
-        <a href="#lacak" class="nav-link">
+        <button type="button" class="nav-link" style="border:none; background:transparent; cursor:pointer;" onclick="openTrackModal()">
           <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           Lacak
-        </a>
+        </button>
         <a href="checkout.html" class="cart-icon-btn" aria-label="Keranjang">
           <svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
           <span class="cart-badge" data-cart-count>0</span>
         </a>
-        <button id="btnAuthNav" class="btn btn-outline btn-sm" onclick="openAuthModal()">
+        <button type="button" id="btnAuthNav" class="btn btn-outline btn-sm" onclick="handleAccountNav()">
           <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          <span>Masuk</span>
+          <span>Login</span>
         </button>
       </nav>
     </div>
   </header>
 
-  <main class="container" style="padding-top: 24px;">
-    <section class="card card-navy" style="padding: 32px 26px; margin-bottom: 24px;">
-      <span class="badge" style="background: rgba(245,166,35,0.2); color: #F5A623; margin-bottom: 12px;">
+  <main class="container" style="padding-top: 22px;">
+    <section class="card card-navy" style="padding: 28px 24px; margin-bottom: 22px;">
+      <span class="badge" style="background: rgba(251,240,214,0.18); color: #FBF0D6; margin-bottom: 12px;">
         <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         Penerbit & Toko Buku Keluarga
       </span>
-      <h1 style="font-size: 1.85rem; line-height: 1.25; margin-bottom: 10px;">
+      <h1 style="margin-bottom: 10px;">
         Temani Anak Tumbuh Dengan Ilmu & Akhlak Mulia
       </h1>
-      <p style="opacity: 0.88; max-width: 600px; margin-bottom: 20px; font-size: 0.96rem;">
+      <p style="opacity: 0.9; max-width: 600px; margin-bottom: 18px; font-size: var(--fs-sm);">
         Koleksi buku cerita anak, sirah nabawiyah, dan panduan parenting pilihan. Pesan mudah tanpa wajib daftar akun, hitung ongkir otomatis, dan pantau pengiriman secara transparan.
       </p>
-      <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
         <a href="catalog.html" class="btn btn-amber">
           <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
           Jelajahi Katalog
         </a>
-        <a href="#lacak" class="btn btn-outline" style="background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.25);">
+        <button type="button" class="btn btn-outline" style="background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.25);" onclick="openTrackModal()">
           <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16v12h-3"/><circle cx="7" cy="17" r="2"/><circle cx="15" cy="17" r="2"/></svg>
           Cek Pesanan
-        </a>
+        </button>
       </div>
     </section>
 
-    <section class="grid-3" style="margin-bottom: 28px;">
+    <section class="grid-3" style="margin-bottom: 24px;">
       <div class="card">
-        <div style="display:flex; align-items:center; gap:8px; font-weight: 800; color: var(--color-navy); margin-bottom: 4px;">
+        <div style="display:flex; align-items:center; gap:8px; font-weight: 600; color: var(--color-navy); margin-bottom: 4px;">
           <svg class="icon" viewBox="0 0 24 24"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16v12h-3"/><circle cx="7" cy="17" r="2"/><circle cx="15" cy="17" r="2"/></svg>
           Ongkir Real-Time
         </div>
-        <p style="font-size: 0.86rem; color: var(--text-muted);">Tarif ekspedisi akurat langsung ke kode pos Anda via Biteship.</p>
+        <p style="font-size: var(--fs-sm); color: var(--text-muted);">Tarif ekspedisi akurat langsung ke kode pos Anda via Biteship.</p>
       </div>
       <div class="card">
-        <div style="display:flex; align-items:center; gap:8px; font-weight: 800; color: var(--color-navy); margin-bottom: 4px;">
+        <div style="display:flex; align-items:center; gap:8px; font-weight: 600; color: var(--color-navy); margin-bottom: 4px;">
           <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           Promo Area Lokal
         </div>
-        <p id="promoCityText" style="font-size: 0.86rem; color: var(--text-muted);">Gratis ongkir khusus area Lubuklinggau & sekitarnya.</p>
+        <p id="promoCityText" style="font-size: var(--fs-sm); color: var(--text-muted);">Gratis ongkir khusus area Lubuklinggau & sekitarnya.</p>
       </div>
       <div class="card">
-        <div style="display:flex; align-items:center; gap:8px; font-weight: 800; color: var(--color-navy); margin-bottom: 4px;">
+        <div style="display:flex; align-items:center; gap:8px; font-weight: 600; color: var(--color-navy); margin-bottom: 4px;">
           <svg class="icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           Notifikasi WhatsApp
         </div>
-        <p style="font-size: 0.86rem; color: var(--text-muted);">Info tagihan, konfirmasi bayar, hingga resi otomatis ke WA.</p>
+        <p style="font-size: var(--fs-sm); color: var(--text-muted);">Info tagihan, konfirmasi bayar, hingga resi otomatis ke WA.</p>
       </div>
     </section>
 
-    <section style="margin-bottom: 32px;">
+    <section style="margin-bottom: 24px;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-        <h2 style="font-size: 1.25rem; color: var(--color-navy);">Koleksi Pilihan</h2>
-        <a href="catalog.html" style="display:inline-flex; align-items:center; gap:4px; font-weight: 700; color: var(--color-navy); font-size: 0.9rem;">
+        <h2>Koleksi Pilihan</h2>
+        <a href="catalog.html" style="display:inline-flex; align-items:center; gap:4px; font-weight: 600; color: var(--color-navy); font-size: var(--fs-sm);">
           Semua Buku
           <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
         </a>
@@ -98,58 +98,49 @@
         <div class="card">Memuat katalog buku...</div>
       </div>
     </section>
+  </main>
 
-    <section id="lacak" class="grid-2" style="margin-bottom: 28px;">
-      <div class="card">
-        <h3 style="display:flex; align-items:center; gap:8px; color: var(--color-navy); margin-bottom: 6px;">
+  <!-- Popup Lacak Pesanan -->
+  <div id="trackModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="display:flex; align-items:center; gap:8px;">
           <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           Lacak Pesanan
         </h3>
-        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
-          Masukkan Kode Pesanan dan nomor WhatsApp saat checkout.
-        </p>
-        <div class="form-group">
-          <label class="form-label">Kode Pesanan</label>
-          <input type="text" id="trackOrderId" class="form-control" placeholder="Contoh: DA-261230-412" />
-        </div>
-        <div class="form-group">
-          <label class="form-label">Nomor WhatsApp</label>
-          <input type="tel" id="trackWa" class="form-control" placeholder="0812xxxxxxxx" />
-        </div>
-        <button class="btn btn-primary btn-block" onclick="handleTrackOrder()">Cek Status</button>
-        <div id="trackResult" style="margin-top: 14px;"></div>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closeTrackModal()">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
       </div>
-
-      <div class="card">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-          <h3 style="display:flex; align-items:center; gap:8px; color: var(--color-navy);">
-            <svg class="icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            Akun Saya
-          </h3>
-          <button id="btnLogout" class="btn btn-outline btn-sm" style="display:none;" onclick="logoutUser()">Keluar</button>
-        </div>
-        <div id="memberOrdersBox">
-          <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 14px;">
-            Masuk dengan WhatsApp & PIN untuk melihat riwayat pesanan (opsional).
-          </p>
-          <button class="btn btn-amber" onclick="openAuthModal()">Masuk / Daftar PIN</button>
-        </div>
+      <p style="font-size: var(--fs-sm); color: var(--text-muted); margin-bottom: 14px;">
+        Masukkan Kode Pesanan dan nomor WhatsApp saat checkout.
+      </p>
+      <div class="form-group">
+        <label class="form-label">Kode Pesanan</label>
+        <input type="text" id="trackOrderId" class="form-control" placeholder="Contoh: DA-261230-412" />
       </div>
-    </section>
-  </main>
+      <div class="form-group">
+        <label class="form-label">Nomor WhatsApp</label>
+        <input type="tel" id="trackWa" class="form-control" placeholder="0812xxxxxxxx" />
+      </div>
+      <button type="button" class="btn btn-primary btn-block" onclick="handleTrackOrder()">Cek Status</button>
+      <div id="trackResult" style="margin-top: 14px;"></div>
+    </div>
+  </div>
 
+  <!-- Popup Login / Daftar PIN -->
   <div id="authModal" class="modal-backdrop">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <h3 style="color:var(--color-navy);">Akun Pembeli</h3>
-        <button class="btn btn-sm btn-outline" onclick="closeAuthModal()">
+        <h3>Akun Pembeli</h3>
+        <button type="button" class="btn btn-sm btn-outline" onclick="closeAuthModal()">
           <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
       <div class="form-group">
         <label class="form-label">Mode</label>
         <select id="authMode" class="form-control" onchange="toggleRegName()">
-          <option value="login">Masuk (Sudah punya PIN)</option>
+          <option value="login">Login (Sudah punya PIN)</option>
           <option value="register">Daftar Baru (Buat PIN)</option>
         </select>
       </div>
@@ -165,7 +156,7 @@
         <label class="form-label">PIN (4–6 Digit Angka)</label>
         <input type="password" id="authPin" maxlength="6" class="form-control" placeholder="••••••" />
       </div>
-      <button class="btn btn-primary btn-block" onclick="submitAuth()">Lanjutkan</button>
+      <button type="button" class="btn btn-primary btn-block" onclick="submitAuth()">Lanjutkan</button>
     </div>
   </div>
 
@@ -183,10 +174,14 @@
       <span class="cart-mobile-label">Keranjang</span>
       <span class="cart-badge" style="top:-2px; right:6px;" data-cart-count>0</span>
     </a>
-    <a href="#lacak">
+    <button type="button" onclick="openTrackModal()">
       <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
       <span>Lacak</span>
-    </a>
+    </button>
+    <button type="button" id="btnAuthMobile" onclick="handleAccountNav()">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Login</span>
+    </button>
   </nav>
 
   <script src="app.js"></script>
@@ -194,7 +189,7 @@
     let allProducts = [];
 
     async function initHome() {
-      renderUserState();
+      syncAccountButtons();
       const res = await App.get({ action: "init" });
       if (!res.success) return;
       allProducts = res.products || [];
@@ -213,9 +208,9 @@
               </span>
             </div>
             <div class="product-title">${p.title}</div>
-            <div style="font-size:0.78rem; color:var(--text-muted);">${p.category} • ${p.age_range}</div>
+            <div style="font-size:var(--fs-xs); color:var(--text-muted);">${p.category} • ${p.age_range}</div>
             <div class="product-price">${App.formatRp(p.price)}</div>
-            <button class="btn btn-primary btn-sm btn-block" style="margin-top:10px;" onclick='quickAdd("${p.id}")'>
+            <button type="button" class="btn btn-primary btn-sm btn-block" style="margin-top:10px;" onclick='quickAdd("${p.id}")'>
               <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
               Tambah
             </button>
@@ -230,6 +225,9 @@
       App.addToCart(prod, 1);
       alert(`"${prod.title}" ditambahkan ke keranjang.`);
     }
+
+    function openTrackModal() { document.getElementById("trackModal").classList.add("open"); }
+    function closeTrackModal() { document.getElementById("trackModal").classList.remove("open"); }
 
     async function handleTrackOrder() {
       const orderId = document.getElementById("trackOrderId").value.trim();
@@ -249,11 +247,29 @@
             <strong>${o.order_id}</strong>
             ${App.statusBadge(o.status)}
           </div>
-          <div style="font-size:0.85rem;">Penerima: <strong>${o.customer_name}</strong></div>
-          <div style="font-size:0.85rem;">Total: <strong>${App.formatRp(o.grand_total)}</strong> (${o.courier})</div>
-          ${o.resi ? `<div style="font-size:0.85rem; margin-top:4px; color:var(--color-navy);">No. Resi: <strong>${o.resi}</strong></div>` : ""}
+          <div style="font-size:var(--fs-sm);">Penerima: <strong>${o.customer_name}</strong></div>
+          <div style="font-size:var(--fs-sm);">Total: <strong>${App.formatRp(o.grand_total)}</strong> (${o.courier})</div>
+          ${o.resi ? `<div style="font-size:var(--fs-sm); margin-top:4px; color:var(--color-navy);">No. Resi: <strong>${o.resi}</strong></div>` : ""}
         </div>
       `;
+    }
+
+    function handleAccountNav() {
+      const user = App.getUser();
+      if (user && user.user_id) {
+        window.location.href = "profile.html";
+      } else {
+        openAuthModal();
+      }
+    }
+
+    function syncAccountButtons() {
+      const user = App.getUser();
+      const label = user && user.name ? "Profil" : "Login";
+      const navSpan = document.querySelector("#btnAuthNav span");
+      const mobSpan = document.querySelector("#btnAuthMobile span");
+      if (navSpan) navSpan.textContent = label;
+      if (mobSpan) mobSpan.textContent = label;
     }
 
     function openAuthModal() { document.getElementById("authModal").classList.add("open"); }
@@ -275,43 +291,7 @@
       if (!res.success) return alert(res.message);
       App.setUser(res.user);
       closeAuthModal();
-      renderUserState();
-    }
-
-    function logoutUser() {
-      App.setUser(null);
-      renderUserState();
-    }
-
-    async function renderUserState() {
-      const user = App.getUser();
-      const navBtn = document.getElementById("btnAuthNav");
-      const logoutBtn = document.getElementById("btnLogout");
-      const box = document.getElementById("memberOrdersBox");
-
-      if (!user) {
-        navBtn.querySelector("span").textContent = "Masuk";
-        logoutBtn.style.display = "none";
-        return;
-      }
-      navBtn.querySelector("span").textContent = user.name.split(" ")[0];
-      logoutBtn.style.display = "inline-flex";
-      box.innerHTML = `<p style="font-size:0.85rem;">Halo, <strong>${user.name}</strong>. Memuat riwayat pesanan...</p>`;
-
-      const res = await App.get({ action: "user_orders", user_id: user.user_id });
-      if (!res.success || !res.orders.length) {
-        box.innerHTML = `<p style="font-size:0.86rem; color:var(--text-muted);">Belum ada pesanan tercatat pada akun ini.</p>`;
-        return;
-      }
-      box.innerHTML = res.orders.map(o => `
-        <div style="border-bottom:1px solid var(--border-light); padding:10px 0; display:flex; justify-content:space-between; align-items:center;">
-          <div>
-            <div style="font-weight:700; font-size:0.9rem;">${o.order_id} • ${App.formatRp(o.grand_total)}</div>
-            <div style="font-size:0.78rem; color:var(--text-muted);">${o.resi ? 'Resi: ' + o.resi : o.courier}</div>
-          </div>
-          ${App.statusBadge(o.status)}
-        </div>
-      `).join("");
+      window.location.href = "profile.html";
     }
 
     initHome();
