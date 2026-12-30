@@ -1,14 +1,6 @@
-# Environment & secrets lokal
-.env
-.env.*
-!.env.example
-
-# IDE & OS
-.vscode/
-.idea/
 .DS_Store
 Thumbs.db
-
-# Dependensi (jika nanti ada tooling lokal)
+*.log
+.env
+.env.*
 node_modules/
-vendor/
