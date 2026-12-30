@@ -54,13 +54,24 @@
             <label class="form-label">Nomor WhatsApp Aktif *</label>
             <input type="tel" id="custWa" class="form-control" placeholder="0812xxxxxxxx" />
           </div>
+
+          <div class="form-group">
+            <label class="form-label">Cari Wilayah Tujuan (Kecamatan / Kota) *</label>
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="destSearchInput" class="form-control" placeholder="Ketik nama kecamatan/kota, misal: Lubuklinggau" />
+              <button type="button" class="btn btn-outline btn-sm" onclick="searchDestinations()">Cari</button>
+            </div>
+            <input type="hidden" id="destId" />
+            <div id="destResultsBox" style="margin-top:8px;"></div>
+          </div>
+
           <div class="grid-2">
             <div class="form-group">
               <label class="form-label">Kota / Kabupaten *</label>
               <input type="text" id="custCity" class="form-control" placeholder="Lubuklinggau / Jakarta" />
             </div>
             <div class="form-group">
-              <label class="form-label">Kode Pos Tujuan *</label>
+              <label class="form-label">Kode Pos (Opsional)</label>
               <input type="text" id="custPostal" class="form-control" placeholder="31611" />
             </div>
           </div>
@@ -68,16 +79,16 @@
             <label class="form-label">Alamat Lengkap *</label>
             <textarea id="custAddress" rows="3" class="form-control" placeholder="Nama jalan, nomor rumah, kelurahan, kecamatan..."></textarea>
           </div>
-          <button type="button" class="btn btn-outline btn-block" onclick="checkBiteshipRates()">
+          <button type="button" class="btn btn-outline btn-block" onclick="checkShippingRates()">
             <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16v12h-3"/><circle cx="7" cy="17" r="2"/><circle cx="15" cy="17" r="2"/></svg>
-            Cek Ongkir Biteship
+            Cek Estimasi Ongkir (APIPedia)
           </button>
         </div>
 
         <div class="card">
           <h3 style="margin-bottom: 10px;">Layanan Ekspedisi</h3>
           <div id="shippingRatesBox" style="font-size: var(--fs-sm); color: var(--text-muted);">
-            Isi Kota & Kode Pos lalu klik Cek Ongkir Biteship.
+            Cari & pilih wilayah tujuan, lalu klik Cek Estimasi Ongkir.
           </div>
         </div>
       </div>
@@ -234,6 +245,7 @@
   <script>
     let shippingRates = [];
     let selectedShipping = null;
+    let destinationList = [];
 
     function initCheckout() {
       syncAccountButtons();
@@ -244,6 +256,7 @@
         document.getElementById("custCity").value = user.saved_city || "";
         document.getElementById("custAddress").value = user.saved_address || "";
         document.getElementById("custPostal").value = user.saved_postal || "";
+        if (user.saved_city) document.getElementById("destSearchInput").value = user.saved_city;
       }
       renderCartSummary();
     }
@@ -291,19 +304,53 @@
       document.getElementById("summaryGrandTotal").textContent = App.formatRp(sub + ship);
     }
 
-    async function checkBiteshipRates() {
+    async function searchDestinations() {
+      const q = document.getElementById("destSearchInput").value.trim();
+      const box = document.getElementById("destResultsBox");
+      if (q.length < 2) return alert("Ketik minimal 2 karakter nama kota atau kecamatan.");
+
+      box.innerHTML = `<span style="font-size:var(--fs-xs); color:var(--text-muted);">Mencari wilayah...</span>`;
+      const res = await App.get({ action: "search_destination", q });
+      if (!res.success || !res.results || !res.results.length) {
+        box.innerHTML = `<span style="font-size:var(--fs-xs); color:var(--danger-text);">${res.message || "Wilayah tidak ditemukan."}</span>`;
+        return;
+      }
+
+      destinationList = res.results;
+      box.innerHTML = res.results.slice(0, 6).map((d, idx) => `
+        <button type="button" class="btn btn-outline btn-sm btn-block" style="justify-content:flex-start; margin-bottom:6px; white-space:normal; text-align:left;" onclick="selectDestination(${idx})">
+          ${d.label}
+        </button>
+      `).join("");
+    }
+
+    function selectDestination(idx) {
+      const d = destinationList[idx];
+      if (!d) return;
+      document.getElementById("destId").value = d.id;
+      document.getElementById("destSearchInput").value = d.label;
+      if (!document.getElementById("custCity").value.trim()) {
+        document.getElementById("custCity").value = d.label;
+      }
+      document.getElementById("destResultsBox").innerHTML =
+        `<span class="badge badge-ready">Wilayah dipilih: ${d.label}</span>`;
+    }
+
+    async function checkShippingRates() {
       const cart = App.getCart();
-      const city = document.getElementById("custCity").value.trim();
+      const city = document.getElementById("custCity").value.trim() || document.getElementById("destSearchInput").value.trim();
+      const destId = document.getElementById("destId").value.trim();
       const postal = document.getElementById("custPostal").value.trim();
       const box = document.getElementById("shippingRatesBox");
 
       if (!cart.length) return alert("Keranjang belanja masih kosong.");
-      if (!postal) return alert("Masukkan kode pos tujuan.");
+      if (!city && !destId) return alert("Cari dan pilih wilayah tujuan terlebih dahulu.");
 
-      box.innerHTML = "Menghitung tarif ekspedisi Biteship...";
+      box.innerHTML = "Menghitung estimasi ongkir APIPedia...";
       const res = await App.post({
         action: "get_shipping_rates",
         city,
+        destination_id: destId,
         postal_code: postal,
         items: cart
       });
@@ -314,14 +361,16 @@
       }
 
       shippingRates = res.rates || [];
-      box.innerHTML = (res.is_free_shipping
-        ? `<div class="badge badge-ready" style="margin-bottom:10px;">Promo Gratis Ongkir Aktif</div>`
-        : "") +
+      const badges = [];
+      if (res.is_free_shipping) badges.push(`<span class="badge badge-ready">Promo Gratis Ongkir Aktif</span>`);
+      if (res.is_estimate_fallback) badges.push(`<span class="badge badge-wait">Estimasi Cadangan</span>`);
+
+      box.innerHTML = (badges.length ? `<div style="margin-bottom:10px; display:flex; gap:6px; flex-wrap:wrap;">${badges.join("")}</div>` : "") +
         shippingRates.map((r, idx) => `
           <label style="display:flex; justify-content:space-between; align-items:center; padding:10px; border:1px solid var(--border-light); border-radius:10px; margin-bottom:8px; cursor:pointer;">
             <div>
               <input type="radio" name="courierRadio" onchange="selectCourierByIndex(${idx})" ${idx === 0 ? 'checked' : ''} />
-              <strong>${r.courier_name} - ${r.service_name}</strong>
+              <strong>${r.courier_name}</strong> <span style="font-size:var(--fs-xs); color:var(--text-muted);">(${r.service_name})</span>
               <div style="font-size:var(--fs-xs); color:var(--text-muted); margin-left:18px;">Estimasi ${r.duration}</div>
             </div>
             <strong>${r.price === 0 ? 'GRATIS' : App.formatRp(r.price)}</strong>
@@ -340,12 +389,12 @@
       const cart = App.getCart();
       const name = document.getElementById("custName").value.trim();
       const wa = document.getElementById("custWa").value.trim();
-      const city = document.getElementById("custCity").value.trim();
+      const city = document.getElementById("custCity").value.trim() || document.getElementById("destSearchInput").value.trim();
       const postal = document.getElementById("custPostal").value.trim();
       const address = document.getElementById("custAddress").value.trim();
 
       if (!cart.length) return alert("Keranjang masih kosong.");
-      if (!name || !wa || !address || !postal) return alert("Lengkapi semua data pengiriman.");
+      if (!name || !wa || !address || !city) return alert("Lengkapi nama, WhatsApp, wilayah/kota, dan alamat.");
       if (!selectedShipping) return alert("Silakan cek dan pilih ongkos kirim terlebih dahulu.");
 
       const btn = document.getElementById("btnSubmitOrder");
