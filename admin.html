@@ -3,548 +3,580 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin — Dar Auladuna</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
-          colors: {
-            forest: '#134E4A',
-            forestDark: '#0D3835',
-            sage: '#E6F0EE',
-            cream: '#FAF9F6',
-            gold: '#EAB308'
-          }
-        }
-      }
-    }
-  </script>
+  <title>Admin Panel — Dar Auladuna</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="bg-sage/60 text-forestDark antialiased">
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.png" alt="Logo Dar Auladuna" onerror="this.style.display='none'">
+        <span>Admin Dar Auladuna</span>
+      </a>
+      <button class="btn btn-outline btn-sm" onclick="logoutAdmin()">Keluar Admin</button>
+    </div>
+  </header>
 
-  <div id="toastBox" class="fixed top-4 right-4 z-[70] hidden max-w-sm w-[calc(100%-2rem)] rounded-2xl px-4 py-3 text-sm font-bold shadow-lg border flex items-center gap-2.5"></div>
-
-  <!-- Login -->
-  <div id="loginView" class="min-h-screen flex items-center justify-center p-4">
-    <form id="loginForm" class="bg-cream w-full max-w-sm rounded-3xl p-7 border border-forest/15 shadow-sm space-y-4">
-      <div class="text-center space-y-1">
-        <img src="/logo.png" alt="Dar Auladuna" class="h-12 w-12 mx-auto rounded-2xl bg-forest p-2 object-contain" onerror="this.style.display='none'" />
-        <h1 class="text-xl font-extrabold text-forest pt-1">Admin Dar Auladuna</h1>
-        <p class="text-xs text-slate-600">Rekap pesanan, keuangan, buku &amp; timeline PO</p>
+  <main id="adminLoginGate" class="container" style="max-width: 400px; padding-top: 60px;">
+    <div class="card">
+      <h3 style="color: var(--color-navy); margin-bottom: 8px;">Login Admin</h3>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
+        Masukkan PIN Admin (dari Script Properties <code>ADMIN_PIN</code> atau tab <code>Users</code>).
+      </p>
+      <div class="form-group">
+        <input type="password" id="adminPinInput" class="form-control" placeholder="PIN Admin" />
       </div>
-      <input name="username" type="text" required placeholder="Username" class="w-full px-4 py-3 text-sm rounded-2xl border border-forest/15 bg-white" />
-      <input name="password" type="password" required placeholder="Password" class="w-full px-4 py-3 text-sm rounded-2xl border border-forest/15 bg-white" />
-      <button type="submit" class="w-full py-3 min-h-[44px] rounded-2xl bg-forest text-cream font-extrabold text-sm hover:bg-forestDark">Masuk</button>
-    </form>
-  </div>
+      <button class="btn btn-primary btn-block" onclick="loginAdmin()">Masuk Dashboard</button>
+    </div>
+  </main>
 
-  <!-- Dashboard -->
-  <div id="dashView" class="hidden min-h-screen">
-    <!-- Sidebar Desktop -->
-    <aside class="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 bg-forest text-cream p-5 justify-between">
-      <div class="space-y-6">
-        <div class="flex items-center gap-3 border-b border-white/15 pb-4">
-          <img src="/logo.png" alt="Dar Auladuna" class="h-10 w-10 rounded-xl bg-cream p-1.5 object-contain" onerror="this.style.display='none'" />
-          <div>
-            <div class="font-extrabold text-sm">Dar Auladuna</div>
-            <div class="text-[11px] text-gold font-semibold">Workspace Admin</div>
-          </div>
-        </div>
-        <nav class="space-y-1 text-sm font-bold">
-          <button type="button" data-tab="overview" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl bg-cream text-forest"><i class="bx bx-pie-chart-alt-2 text-lg"></i><span>Ringkasan &amp; PO</span></button>
-          <button type="button" data-tab="orders" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-white/10"><i class="bx bx-receipt text-lg"></i><span>Pesanan</span></button>
-          <button type="button" data-tab="books" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-white/10"><i class="bx bx-book-open text-lg"></i><span>Buku &amp; Rekap</span></button>
-          <button type="button" data-tab="notes" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-white/10"><i class="bx bx-edit text-lg"></i><span>Nasehat</span></button>
-          <button type="button" data-tab="couriers" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-white/10"><i class="bx bx-package text-lg"></i><span>Ekspedisi &amp; Setting</span></button>
-        </nav>
+  <main id="adminDashboard" class="container" style="display:none; padding-top: 22px;">
+    <section class="grid-4" style="margin-bottom: 20px;">
+      <div class="card card-navy">
+        <div style="font-size: 0.8rem; opacity: 0.8;">Total Saldo Kas</div>
+        <div id="statBalance" style="font-size: 1.35rem; font-weight: 800; color: #F5A623; margin-top: 4px;">Rp 0</div>
       </div>
-      <div class="space-y-2 border-t border-white/10 pt-4">
-        <div id="adminCacheInfo" class="text-[11px] text-cream/70 font-mono truncate">Cache: -</div>
-        <button id="btnLogoutDesktop" type="button" class="w-full py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-xs font-bold">Keluar</button>
+      <div class="card">
+        <div style="font-size: 0.8rem; color: var(--text-muted);">Omzet Penjualan Buku</div>
+        <div id="statBookSales" style="font-size: 1.25rem; font-weight: 800; color: var(--color-navy); margin-top: 4px;">Rp 0</div>
       </div>
-    </aside>
+      <div class="card">
+        <div style="font-size: 0.8rem; color: var(--text-muted);">Akumulasi Ongkir</div>
+        <div id="statShipping" style="font-size: 1.25rem; font-weight: 800; color: var(--color-navy); margin-top: 4px;">Rp 0</div>
+      </div>
+      <div class="card">
+        <div style="font-size: 0.8rem; color: var(--text-muted);">Perlu Diproses</div>
+        <div id="statPending" style="font-size: 1.25rem; font-weight: 800; color: #92400E; margin-top: 4px;">0 Pesanan</div>
+      </div>
+    </section>
 
-    <!-- Main -->
-    <div class="flex-1 md:pl-64 pb-24 md:pb-10">
-      <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur border-b border-forest/10">
-        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-          <h2 id="pageTitle" class="font-extrabold text-base sm:text-lg text-forest">Ringkasan &amp; PO</h2>
-          <div class="flex items-center gap-2">
-            <button id="btnOpenAddOrder" type="button" class="px-3.5 py-2 min-h-[40px] rounded-2xl bg-forest text-cream text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5">
-              <i class="bx bx-plus text-gold text-base"></i><span>Tambah Pesanan</span>
-            </button>
-            <button id="btnAdminRefresh" type="button" class="px-3 py-2 min-h-[40px] rounded-2xl border border-forest/15 bg-white text-forest text-xs font-bold">Refresh</button>
-            <button id="btnLogoutMobile" type="button" class="md:hidden px-3 py-2 min-h-[40px] rounded-2xl bg-sage text-forest text-xs font-bold">Keluar</button>
-          </div>
-        </div>
-      </header>
-
-      <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
-        <!-- Dashboard Keuangan -->
-        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <div class="bg-cream p-4 rounded-3xl border border-forest/10">
-            <div class="text-xs text-slate-600 font-semibold">Kas Masuk (Lunas)</div>
-            <div id="kpiRevenue" class="text-lg sm:text-2xl font-extrabold text-forest mt-1">Rp 0</div>
-          </div>
-          <div class="bg-cream p-4 rounded-3xl border border-forest/10">
-            <div class="text-xs text-slate-600 font-semibold">Piutang / Menunggu</div>
-            <div id="kpiPendingRp" class="text-lg sm:text-2xl font-extrabold text-amber-700 mt-1">Rp 0</div>
-          </div>
-          <div class="bg-cream p-4 rounded-3xl border border-forest/10">
-            <div class="text-xs text-slate-600 font-semibold">Total Pesanan</div>
-            <div id="kpiOrders" class="text-lg sm:text-2xl font-extrabold text-forest mt-1">0</div>
-          </div>
-          <div class="bg-cream p-4 rounded-3xl border border-forest/10">
-            <div class="text-xs text-slate-600 font-semibold">Estimasi Ongkir</div>
-            <div id="kpiShipping" class="text-lg sm:text-2xl font-extrabold text-forest mt-1">Rp 0</div>
-          </div>
-        </section>
-
-        <!-- TAB: RINGKASAN, REKAP JUDUL BUKU & TIMELINE PO -->
-        <section id="tab-overview" class="tab-panel space-y-6">
-          <div class="grid lg:grid-cols-12 gap-5">
-            <!-- Rekapan Berdasarkan Judul Buku -->
-            <div class="lg:col-span-7 bg-cream rounded-3xl p-5 border border-forest/10 space-y-3">
-              <h3 class="text-base font-extrabold text-forest">Rekapan Berdasarkan Judul Buku</h3>
-              <div class="overflow-x-auto">
-                <table class="w-full text-xs sm:text-sm text-left">
-                  <thead class="border-b border-forest/10 text-slate-500">
-                    <tr>
-                      <th class="py-2 pr-2">Judul Buku</th>
-                      <th class="py-2 px-2">Tipe</th>
-                      <th class="py-2 px-2 text-right">Terjual</th>
-                      <th class="py-2 pl-2 text-right">Omzet</th>
-                    </tr>
-                  </thead>
-                  <tbody id="bookRecapBody" class="divide-y divide-forest/5"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- Timeline Pre-Order -->
-            <div class="lg:col-span-5 bg-cream rounded-3xl p-5 border border-forest/10 space-y-3">
-              <h3 class="text-base font-extrabold text-forest">Timeline Pre-Order</h3>
-              <div id="adminPoTimeline" class="space-y-3"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB: PESANAN -->
-        <section id="tab-orders" class="tab-panel hidden bg-cream rounded-3xl p-5 border border-forest/10 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-base font-extrabold text-forest">Daftar Pesanan</h3>
-            <select id="filterOrderStatus" class="px-3.5 py-2 text-sm rounded-2xl border border-forest/15 bg-white font-semibold">
-              <option value="ALL">Semua Status</option>
-              <option value="Menunggu Pembayaran">Menunggu Pembayaran</option>
-              <option value="Terbayar">Terbayar</option>
-              <option value="Proses Kirim">Proses Kirim</option>
-              <option value="Selesai">Selesai</option>
-            </select>
-          </div>
-          <div id="ordersList" class="space-y-3"></div>
-        </section>
-
-        <!-- TAB: BUKU -->
-        <section id="tab-books" class="tab-panel hidden space-y-5">
-          <div class="bg-cream rounded-3xl p-5 border border-forest/10 space-y-3">
-            <div class="flex justify-between items-center">
-              <h3 class="text-base font-extrabold text-forest">Tambah / Edit Buku</h3>
-              <button id="btnResetBookForm" type="button" class="text-xs font-bold underline">Reset</button>
-            </div>
-            <form id="bookForm" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              <input name="id_buku" required placeholder="ID Buku (BK-01)" class="px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white" />
-              <input name="judul" required placeholder="Judul Buku" class="px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white" />
-              <input name="kategori" placeholder="Kategori" class="px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white" />
-              <select name="tipe" class="px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white font-semibold">
-                <option value="Ready">Ready</option>
-                <option value="Pre-Order">Pre-Order</option>
-              </select>
-              <input name="harga" type="number" required placeholder="Harga (Rp)" class="px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white" />
-              <input name="stok" type="number" value="10" placeholder="Stok" class="px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white" />
-              <input name="berat_gram" type="number" value="300" placeholder="Berat (gram)" class="px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white" />
-              <input name="cover_url" placeholder="URL Cover" class="px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white" />
-              <textarea name="deskripsi" rows="2" placeholder="Deskripsi" class="sm:col-span-2 lg:col-span-3 px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white"></textarea>
-              <button type="submit" class="min-h-[44px] rounded-2xl bg-forest text-cream font-extrabold text-sm">Simpan Buku</button>
-            </form>
-          </div>
-          <div id="booksList" class="space-y-3"></div>
-        </section>
-
-        <!-- TAB: NASEHAT -->
-        <section id="tab-notes" class="tab-panel hidden space-y-5">
-          <div class="bg-cream rounded-3xl p-5 border border-forest/10 space-y-3">
-            <h3 class="text-base font-extrabold text-forest">Tulis / Edit Nasehat</h3>
-            <form id="noteForm" class="space-y-3">
-              <div class="grid sm:grid-cols-3 gap-3">
-                <input name="id_nasehat" placeholder="ID (opsional)" class="px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white" />
-                <input name="judul" required placeholder="Judul Nasehat" class="sm:col-span-2 px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white" />
-              </div>
-              <div class="grid sm:grid-cols-2 gap-3">
-                <input name="penulis" placeholder="Penulis" class="px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white" />
-                <input name="tanggal" type="date" class="px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white" />
-              </div>
-              <textarea name="isi" rows="3" required placeholder="Isi nasehat..." class="w-full px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white"></textarea>
-              <button type="submit" class="px-6 py-3 rounded-2xl bg-forest text-cream font-extrabold text-sm">Simpan Nasehat</button>
-            </form>
-          </div>
-          <div id="notesList" class="space-y-3"></div>
-        </section>
-
-        <!-- TAB: EKSPEDISI & SETTING -->
-        <section id="tab-couriers" class="tab-panel hidden space-y-5">
-          <div class="bg-cream rounded-3xl p-5 border border-forest/10 space-y-3">
-            <h3 class="text-base font-extrabold text-forest">Ekspedisi &amp; Gratis Ongkir Lubuklinggau</h3>
-            <form id="courierForm" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
-              <input name="id_ekspedisi" required placeholder="ID (KUR-1)" class="px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white" />
-              <input name="nama_kurir" required placeholder="Kurir" class="px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white" />
-              <input name="layanan" required placeholder="Layanan" class="px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white" />
-              <input name="tarif_per_kg" type="number" required placeholder="Tarif/kg" class="px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white" />
-              <label class="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl border border-forest/15 bg-white text-xs font-bold">
-                <input name="gratis_ongkir_llg" type="checkbox" class="w-4 h-4 accent-forest" /><span>Gratis LLG</span>
-              </label>
-              <button type="submit" class="sm:col-span-2 lg:col-span-5 py-3 rounded-2xl bg-forest text-cream font-extrabold text-sm">Simpan Ekspedisi</button>
-            </form>
-            <div id="couriersList" class="space-y-2"></div>
-          </div>
-
-          <div class="bg-cream rounded-3xl p-5 border border-forest/10 space-y-3">
-            <h3 class="text-base font-extrabold text-forest">Pengaturan Rekening &amp; Template WA</h3>
-            <form id="settingsForm" class="space-y-3">
-              <div class="grid sm:grid-cols-3 gap-3">
-                <input name="bank_nama" placeholder="Nama Bank" class="px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white" />
-                <input name="bank_norek" placeholder="No. Rekening" class="px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white" />
-                <input name="bank_atas_nama" placeholder="Atas Nama" class="px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white" />
-              </div>
-              <input name="wa_admin" placeholder="WA Admin" class="w-full px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white" />
-              <textarea name="tpl_order_created" rows="2" placeholder="Template WA Order Baru" class="w-full px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white"></textarea>
-              <textarea name="tpl_po_ready_paid" rows="2" placeholder="Template WA PO Ready (Lunas)" class="w-full px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white"></textarea>
-              <textarea name="tpl_po_ready_unpaid" rows="2" placeholder="Template WA PO Ready (Belum Bayar)" class="w-full px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white"></textarea>
-              <button type="submit" class="px-6 py-3 rounded-2xl bg-gold text-forestDark font-extrabold text-sm">Simpan Pengaturan</button>
-            </form>
-          </div>
-        </section>
-      </main>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+      <button class="btn btn-primary btn-sm" onclick="switchTab('tabOrders')">Proses & Hapus Pesanan</button>
+      <button class="btn btn-outline btn-sm" onclick="switchTab('tabManualOrder')">+ Catat Pesanan Manual</button>
+      <button class="btn btn-outline btn-sm" onclick="switchTab('tabProducts')">Kelola Katalog Buku</button>
+      <button class="btn btn-outline btn-sm" onclick="switchTab('tabFinance')">Catatan Keuangan</button>
+      <button class="btn btn-outline btn-sm" onclick="switchTab('tabSettings')">Pengaturan Web</button>
     </div>
 
-    <!-- Bottom Nav Mobile -->
-    <nav class="md:hidden fixed bottom-3 inset-x-3 z-30 bg-cream/95 backdrop-blur border border-forest/15 rounded-3xl shadow-lg px-1.5 py-1 grid grid-cols-5 text-[10px] font-bold">
-      <button type="button" data-tab="overview" class="tab-btn py-2 rounded-2xl flex flex-col items-center gap-0.5 bg-forest text-cream"><i class="bx bx-pie-chart-alt-2 text-lg"></i><span>Rekap</span></button>
-      <button type="button" data-tab="orders" class="tab-btn py-2 rounded-2xl flex flex-col items-center gap-0.5 text-slate-600"><i class="bx bx-receipt text-lg"></i><span>Order</span></button>
-      <button type="button" data-tab="books" class="tab-btn py-2 rounded-2xl flex flex-col items-center gap-0.5 text-slate-600"><i class="bx bx-book-open text-lg"></i><span>Buku</span></button>
-      <button type="button" data-tab="notes" class="tab-btn py-2 rounded-2xl flex flex-col items-center gap-0.5 text-slate-600"><i class="bx bx-edit text-lg"></i><span>Nasehat</span></button>
-      <button type="button" data-tab="couriers" class="tab-btn py-2 rounded-2xl flex flex-col items-center gap-0.5 text-slate-600"><i class="bx bx-cog text-lg"></i><span>Setting</span></button>
-    </nav>
-  </div>
-
-  <!-- Modal Tambah Pesanan Manual -->
-  <div id="addOrderModal" class="fixed inset-0 z-50 hidden bg-black/50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-cream w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-6 border border-forest/15 space-y-3 max-h-[92vh] overflow-y-auto">
-      <div class="flex justify-between items-center border-b border-forest/10 pb-2.5">
-        <h3 class="font-extrabold text-forest text-base">Tambah Pesanan Manual</h3>
-        <button id="closeAddOrder" type="button" class="text-xs font-bold px-3 py-1 rounded-xl bg-sage">Tutup</button>
+    <!-- TAB 1: PESANAN -->
+    <section id="tabOrders" class="card admin-tab">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="color:var(--color-navy);">Daftar Pesanan Masuk</h3>
+        <button class="btn btn-outline btn-sm" onclick="loadAdminData()">Refresh Data</button>
       </div>
-      <form id="manualOrderForm" class="space-y-3">
-        <input name="nama_pembeli" required placeholder="Nama Pembeli" class="w-full px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white" />
-        <input name="no_wa" required placeholder="No. WA" class="w-full px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white" />
-        <div class="grid grid-cols-2 gap-3">
-          <select id="manualBookSelect" name="id_buku" required class="px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white"></select>
-          <input name="qty" type="number" min="1" value="1" required placeholder="Qty" class="px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white" />
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kode & Tanggal</th>
+              <th>Pembeli</th>
+              <th>Total & Kurir</th>
+              <th>Status</th>
+              <th>No. Resi</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: PESANAN MANUAL -->
+    <section id="tabManualOrder" class="card admin-tab" style="display:none; max-width: 600px;">
+      <h3 style="color:var(--color-navy); margin-bottom:12px;">Catat Pesanan Manual</h3>
+      <div class="form-group">
+        <label class="form-label">Pilih Buku</label>
+        <select id="manProduct" class="form-control"></select>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">Jumlah (Qty)</label>
+          <input type="number" id="manQty" value="1" min="1" class="form-control" />
         </div>
-        <div class="grid grid-cols-2 gap-3">
-          <input name="kota" required placeholder="Kota / Kecamatan" class="px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white" />
-          <input name="ongkir" type="number" min="0" value="0" placeholder="Ongkir (Rp)" class="px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white" />
+        <div class="form-group">
+          <label class="form-label">Ongkos Kirim (Rp)</label>
+          <input type="number" id="manShip" value="0" min="0" class="form-control" />
         </div>
-        <input name="alamat" required placeholder="Alamat lengkap" class="w-full px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white" />
-        <select name="status" class="w-full px-3.5 py-2.5 text-sm rounded-2xl border border-forest/15 bg-white font-semibold">
-          <option value="Menunggu Pembayaran">Menunggu Pembayaran</option>
-          <option value="Terbayar">Terbayar</option>
-          <option value="Proses Kirim">Proses Kirim</option>
-          <option value="Selesai">Selesai</option>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">Nama Pembeli</label>
+          <input type="text" id="manName" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nomor WhatsApp</label>
+          <input type="tel" id="manWa" class="form-control" placeholder="0812..." />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Alamat</label>
+        <input type="text" id="manAddress" class="form-control" />
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">Ekspedisi</label>
+          <input type="text" id="manCourier" class="form-control" placeholder="J&T / Ambil di Toko" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status Awal</label>
+          <select id="manStatus" class="form-control">
+            <option value="Diproses">Sudah Bayar (Diproses)</option>
+            <option value="Menunggu Pembayaran">Menunggu Pembayaran</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="submitManualOrder()">Simpan Pesanan Manual</button>
+    </section>
+
+    <!-- TAB 3: KELOLA KATALOG BUKU -->
+    <section id="tabProducts" class="card admin-tab" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="color:var(--color-navy);">Katalog Buku</h3>
+        <button class="btn btn-amber btn-sm" onclick="openProductModal()">+ Tambah Buku</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>SKU / Judul</th>
+              <th>Kategori & Usia</th>
+              <th>Harga & Berat</th>
+              <th>Stok & Tipe</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="productsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: CATATAN KEUANGAN -->
+    <section id="tabFinance" class="card admin-tab" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+        <h3 style="color:var(--color-navy);">Buku Kas & Catatan Keuangan</h3>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="expNote" class="form-control" placeholder="Keterangan pengeluaran..." style="width:200px;" />
+          <input type="number" id="expAmount" class="form-control" placeholder="Nominal Rp" style="width:140px;" />
+          <button class="btn btn-amber btn-sm" onclick="addExpense()">+ Catat Keluar</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID Transaksi</th>
+              <th>Order</th>
+              <th>Kategori</th>
+              <th>Buku</th>
+              <th>Ongkir</th>
+              <th>Total</th>
+              <th>Catatan</th>
+            </tr>
+          </thead>
+          <tbody id="financeTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 5: PENGATURAN WEB -->
+    <section id="tabSettings" class="card admin-tab" style="display:none; max-width: 680px;">
+      <h3 style="color:var(--color-navy); margin-bottom:14px;">Pengaturan Toko, Rekening & Promo</h3>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">Nama Bank Transfer</label>
+          <input type="text" id="setBankName" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nomor Rekening</label>
+          <input type="text" id="setBankAcc" class="form-control" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">Atas Nama Rekening</label>
+          <input type="text" id="setBankHolder" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nomor WA Admin (628...)</label>
+          <input type="text" id="setAdminWa" class="form-control" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">Kode Pos Asal (Biteship)</label>
+          <input type="text" id="setOriginPostal" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Kota Gratis Ongkir (Koma)</label>
+          <input type="text" id="setFreeCities" class="form-control" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Status Promo Gratis Ongkir</label>
+        <select id="setFreeActive" class="form-control">
+          <option value="true">Aktif</option>
+          <option value="false">Nonaktif</option>
         </select>
-        <button type="submit" class="w-full py-3 rounded-2xl bg-forest text-cream font-extrabold text-sm">Simpan Pesanan</button>
-      </form>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Template WA Fonnte (Pesanan Baru)</label>
+        <textarea id="setTplCreated" rows="3" class="form-control"></textarea>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="saveWebSettings()">Simpan Pengaturan Web</button>
+    </section>
+  </main>
+
+  <!-- Modal Tambah / Edit Buku -->
+  <div id="productModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 id="productModalTitle" style="color:var(--color-navy);">Tambah Buku</h3>
+        <button class="btn btn-sm btn-outline" onclick="closeProductModal()">✕</button>
+      </div>
+      <input type="hidden" id="prodId" />
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">SKU</label>
+          <input type="text" id="prodSku" class="form-control" placeholder="DA-BK-03" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tipe</label>
+          <select id="prodType" class="form-control">
+            <option value="ready">Ready Stock</option>
+            <option value="po">Pre-Order</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Judul Buku *</label>
+        <input type="text" id="prodTitle" class="form-control" />
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">Kategori</label>
+          <input type="text" id="prodCategory" class="form-control" placeholder="Sirah & Akhlak" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Rentang Usia</label>
+          <input type="text" id="prodAge" class="form-control" placeholder="4-7 Tahun" />
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="form-group">
+          <label class="form-label">Harga (Rp)</label>
+          <input type="number" id="prodPrice" class="form-control" value="85000" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Berat (gram)</label>
+          <input type="number" id="prodWeight" class="form-control" value="350" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Stok</label>
+          <input type="number" id="prodStock" class="form-control" value="10" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">URL Cover Buku</label>
+        <input type="url" id="prodCover" class="form-control" placeholder="https://..." />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Deskripsi</label>
+        <textarea id="prodDesc" rows="2" class="form-control"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Status Tampil</label>
+        <select id="prodActive" class="form-control">
+          <option value="true">Aktif (Tampil di Katalog)</option>
+          <option value="false">Nonaktif (Disembunyikan)</option>
+        </select>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="saveProduct()">Simpan Buku</button>
     </div>
   </div>
 
+  <script src="app.js"></script>
   <script>
-    const API_URL = '/api/gateway.php';
-    const CACHE_KEY = 'da_admin_cache_v3';
-    const TITLES = { overview: 'Ringkasan & PO', orders: 'Pesanan', books: 'Buku & Rekap', notes: 'Nasehat', couriers: 'Ekspedisi & Setting' };
-    let token = sessionStorage.getItem('da_admin_token') || '';
-    let dashData = { books: [], orders: [], notes: [], couriers: [], settings: {} };
+    let adminPin = sessionStorage.getItem("da_admin_pin") || "";
+    let dashboardCache = null;
 
-    const fmtRp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+    if (adminPin) loadAdminData();
 
-    function showToast(msg, type = 'success') {
-      const el = document.getElementById('toastBox');
-      el.innerHTML = `<i class="bx ${type === 'success' ? 'bx-check-circle' : 'bx-error-circle'} text-xl"></i><span>${msg}</span>`;
-      el.className = `fixed top-4 right-4 z-[70] max-w-sm w-[calc(100%-2rem)] rounded-2xl px-4 py-3 text-sm font-bold shadow-lg border flex items-center gap-2.5 ${
-        type === 'success' ? 'bg-emerald-50 text-emerald-950 border-emerald-300' : 'bg-red-50 text-red-950 border-red-300'
-      }`;
-      el.classList.remove('hidden');
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.add('hidden'), 3500);
+    async function loginAdmin() {
+      adminPin = document.getElementById("adminPinInput").value.trim();
+      if (!adminPin) return alert("Masukkan PIN Admin.");
+      await loadAdminData();
     }
 
-    async function apiPost(body) {
-      const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, token }) });
-      return res.json();
+    function logoutAdmin() {
+      sessionStorage.removeItem("da_admin_pin");
+      location.reload();
     }
 
-    function switchTab(tab) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById('tab-' + tab).classList.remove('hidden');
-      document.getElementById('pageTitle').textContent = TITLES[tab] || 'Admin';
-      document.querySelectorAll('aside .tab-btn').forEach(b => b.className = `tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl ${b.dataset.tab === tab ? 'bg-cream text-forest' : 'hover:bg-white/10'}`);
-      document.querySelectorAll('nav.md\\:hidden .tab-btn').forEach(b => b.className = `tab-btn py-2 rounded-2xl flex flex-col items-center gap-0.5 ${b.dataset.tab === tab ? 'bg-forest text-cream' : 'text-slate-600'}`);
-    }
-    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
-
-    function applyDashData(data, cachedAt) {
-      dashData = data;
-      const orders = data.orders || [];
-      const paidRp = orders.filter(o => ['Terbayar', 'Proses Kirim', 'Selesai'].includes(o.status)).reduce((s, o) => s + Number(o.total_bayar || 0), 0);
-      const pendingRp = orders.filter(o => o.status === 'Menunggu Pembayaran').reduce((s, o) => s + Number(o.total_bayar || 0), 0);
-      const shipRp = orders.reduce((s, o) => s + Number(o.ongkir || 0), 0);
-
-      document.getElementById('kpiRevenue').textContent = fmtRp(paidRp);
-      document.getElementById('kpiPendingRp').textContent = fmtRp(pendingRp);
-      document.getElementById('kpiOrders').textContent = orders.length;
-      document.getElementById('kpiShipping').textContent = fmtRp(shipRp);
-      document.getElementById('adminCacheInfo').textContent = 'Cache: ' + new Date(cachedAt || Date.now()).toLocaleTimeString('id-ID');
-
-      fillSettingsForm(data.settings || {});
-      renderBookRecap();
-      renderAdminPoTimeline();
-      renderOrders();
-      renderBooksAdmin();
-      renderNotesAdmin();
-      renderCouriersAdmin();
-      fillManualBookSelect();
-    }
-
-    function renderBookRecap() {
-      const map = new Map();
-      (dashData.books || []).forEach(b => map.set(String(b.id_buku), { judul: b.judul, tipe: b.tipe, qty: 0, omzet: 0 }));
-      (dashData.orders || []).forEach(o => {
-        const items = Array.isArray(o.items) ? o.items : [];
-        items.forEach(it => {
-          const key = String(it.id_buku || it.judul || '');
-          const cur = map.get(key) || { judul: it.judul || key, tipe: o.tipe_order || '-', qty: 0, omzet: 0 };
-          const q = Number(it.qty || 1);
-          cur.qty += q;
-          cur.omzet += q * Number(it.harga || 0);
-          map.set(key, cur);
-        });
-      });
-      const rows = [...map.values()];
-      document.getElementById('bookRecapBody').innerHTML = rows.length ? rows.map(r => `
-        <tr>
-          <td class="py-2.5 pr-2 font-bold text-forest">${r.judul}</td>
-          <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded-full text-[11px] bg-sage font-bold">${r.tipe}</span></td>
-          <td class="py-2.5 px-2 text-right font-mono">${r.qty}</td>
-          <td class="py-2.5 pl-2 text-right font-bold">${fmtRp(r.omzet)}</td>
-        </tr>
-      `).join('') : '<tr><td colspan="4" class="py-4 text-center text-slate-500">Belum ada data rekap.</td></tr>';
-    }
-
-    function renderAdminPoTimeline() {
-      const wrap = document.getElementById('adminPoTimeline');
-      const poBooks = (dashData.books || []).filter(b => String(b.tipe).toLowerCase() === 'pre-order');
-      if (!poBooks.length) return (wrap.innerHTML = '<div class="text-xs text-slate-500">Belum ada buku Pre-Order.</div>');
-      wrap.innerHTML = poBooks.map(b => `
-        <div class="p-3.5 rounded-2xl bg-white border border-forest/10 flex items-center justify-between gap-2">
-          <div>
-            <div class="text-sm font-extrabold text-forest">${b.judul}</div>
-            <div class="text-[11px] text-slate-500">Status: <strong>${b.status_po || 'WAITING'}</strong></div>
-          </div>
-          <button type="button" onclick="blastPO('${b.id_buku}','${String(b.judul).replace(/'/g, '')}')" class="px-3 py-2 rounded-xl bg-gold text-forestDark text-xs font-extrabold">Blast PO</button>
-        </div>
-      `).join('');
-    }
-
-    function renderOrders() {
-      const filter = document.getElementById('filterOrderStatus').value;
-      const list = (dashData.orders || []).filter(o => filter === 'ALL' || o.status === filter);
-      const statuses = ['Menunggu Pembayaran', 'Terbayar', 'Proses Kirim', 'Selesai'];
-      document.getElementById('ordersList').innerHTML = list.length ? list.map(o => `
-        <div class="p-4 rounded-2xl bg-white border border-forest/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="text-sm space-y-0.5">
-            <div class="font-mono font-extrabold text-forest">${o.kode_unik} <span class="ml-2 px-2 py-0.5 rounded-full text-[11px] font-sans bg-sage">${o.tipe_order || '-'}</span></div>
-            <div class="font-bold">${o.nama_pembeli} • ${o.no_wa}</div>
-            <div class="text-xs text-slate-600">${o.kota} • Total: <strong>${fmtRp(o.total_bayar)}</strong></div>
-            ${o.invoice_url ? `<a href="${o.invoice_url}" target="_blank" class="text-xs underline font-bold text-forest">PDF Invoice</a>` : ''}
-          </div>
-          <div class="flex items-center gap-2">
-            <select onchange="changeOrderStatus('${o.kode_unik}', this.value)" class="px-3 py-2 rounded-xl border border-forest/15 bg-sage/60 text-xs font-bold">
-              ${statuses.map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
-            </select>
-            <button type="button" onclick="deleteOrder('${o.kode_unik}')" class="px-3 py-2 rounded-xl bg-red-600 text-white text-xs font-bold">Hapus</button>
-          </div>
-        </div>
-      `).join('') : '<div class="text-sm text-slate-500">Belum ada pesanan.</div>';
-    }
-
-    async function changeOrderStatus(kodeUnik, status) {
-      const sendWa = confirm(`Ubah ${kodeUnik} ke "${status}" & kirim WA Fonnte?`);
-      const res = await apiPost({ action: 'update_order_status', kode_unik: kodeUnik, status, send_wa: sendWa });
-      if (!res.ok) return showToast(res.message || 'Gagal.', 'error');
-      showToast('Status diperbarui.'); await loadDashboard(true);
-    }
-
-    async function deleteOrder(kodeUnik) {
-      if (!confirm(`Hapus permanen pesanan ${kodeUnik}?`)) return;
-      const res = await apiPost({ action: 'delete_order', kode_unik: kodeUnik });
-      if (!res.ok) return showToast(res.message || 'Gagal menghapus pesanan.', 'error');
-      showToast(`Pesanan ${kodeUnik} dihapus.`); await loadDashboard(true);
-    }
-
-    function fillManualBookSelect() {
-      const sel = document.getElementById('manualBookSelect');
-      sel.innerHTML = (dashData.books || []).map(b => `<option value="${b.id_buku}">${b.judul} (${fmtRp(b.harga)})</option>`).join('');
-    }
-
-    document.getElementById('btnOpenAddOrder').addEventListener('click', () => { fillManualBookSelect(); document.getElementById('addOrderModal').classList.remove('hidden'); });
-    document.getElementById('closeAddOrder').addEventListener('click', () => document.getElementById('addOrderModal').classList.add('hidden'));
-
-    document.getElementById('manualOrderForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const book = (dashData.books || []).find(b => String(b.id_buku) === String(fd.get('id_buku')));
-      const qty = Math.max(1, Number(fd.get('qty') || 1));
-      const ongkir = Math.max(0, Number(fd.get('ongkir') || 0));
-      const res = await apiPost({
-        action: 'create_order',
-        nama_pembeli: fd.get('nama_pembeli'),
-        no_wa: fd.get('no_wa'),
-        kota: fd.get('kota'),
-        alamat: fd.get('alamat'),
-        status_awal: fd.get('status'),
-        ongkir_override: ongkir,
-        ekspedisi_label: 'Manual Admin',
-        items: [{ id_buku: fd.get('id_buku'), judul: book?.judul || '', harga: Number(book?.harga || 0), qty }]
-      });
-      if (!res.ok) return showToast(res.message || 'Gagal menambah pesanan.', 'error');
-      e.target.reset();
-      document.getElementById('addOrderModal').classList.add('hidden');
-      showToast('Pesanan manual tersimpan.');
-      await loadDashboard(true);
-    });
-
-    function renderBooksAdmin() {
-      document.getElementById('booksList').innerHTML = (dashData.books || []).map(b => `
-        <div class="p-4 rounded-2xl bg-cream border border-forest/10 flex flex-wrap items-center justify-between gap-2 text-sm">
-          <div><strong>${b.judul}</strong> <span class="text-xs font-mono text-slate-500">(${b.id_buku})</span> • ${b.tipe} • ${fmtRp(b.harga)}</div>
-          <div class="flex gap-2">
-            <button type="button" onclick="editBook('${b.id_buku}')" class="px-3 py-1.5 rounded-xl bg-white border border-forest/15 text-xs font-bold">Edit</button>
-            <button type="button" onclick="deleteBook('${b.id_buku}')" class="px-3 py-1.5 rounded-xl bg-red-600 text-white text-xs font-bold">Hapus</button>
-          </div>
-        </div>
-      `).join('');
-    }
-    function editBook(id) {
-      const b = (dashData.books || []).find(x => String(x.id_buku) === String(id));
-      if (!b) return;
-      const f = document.getElementById('bookForm');
-      ['id_buku','judul','kategori','tipe','harga','stok','berat_gram','cover_url','deskripsi'].forEach(k => { if (f.elements[k]) f.elements[k].value = b[k] || ''; });
-      f.scrollIntoView({ behavior: 'smooth' });
-    }
-    async function deleteBook(id) { if (!confirm('Hapus buku?')) return; await apiPost({ action: 'delete_book', id_buku: id }); await loadDashboard(true); }
-    async function blastPO(id, judul) { if (!confirm(`Blast PO "${judul}"?`)) return; const r = await apiPost({ action: 'po_ready_blast', id_buku: id }); showToast(r.ok ? `Blast terkirim: ${r.sent_paid || 0} lunas, ${r.sent_unpaid || 0} belum bayar` : r.message, r.ok ? 'success' : 'error'); }
-
-    function renderNotesAdmin() {
-      document.getElementById('notesList').innerHTML = (dashData.notes || []).map(n => `
-        <div class="p-4 rounded-2xl bg-cream border border-forest/10 flex items-center justify-between gap-2 text-sm">
-          <div><strong>${n.judul}</strong> <span class="text-xs text-slate-500">${n.tanggal || ''}</span></div>
-          <button type="button" onclick="deleteNote('${n.id_nasehat}')" class="px-3 py-1.5 rounded-xl bg-red-600 text-white text-xs font-bold">Hapus</button>
-        </div>
-      `).join('');
-    }
-    async function deleteNote(id) { if (!confirm('Hapus nasehat?')) return; await apiPost({ action: 'delete_note', id_nasehat: id }); await loadDashboard(true); }
-
-    function renderCouriersAdmin() {
-      document.getElementById('couriersList').innerHTML = (dashData.couriers || []).map(c => `
-        <div class="p-3 rounded-xl bg-white border border-forest/10 flex justify-between text-xs font-bold">
-          <span>${c.nama_kurir} - ${c.layanan} (${fmtRp(c.tarif_per_kg)}/kg)</span>
-          <span>${String(c.gratis_ongkir_llg).toUpperCase() === 'TRUE' ? 'Gratis LLG' : 'Normal'}</span>
-        </div>
-      `).join('');
-    }
-
-    function fillSettingsForm(s) {
-      const f = document.getElementById('settingsForm');
-      ['bank_nama','bank_norek','bank_atas_nama','wa_admin','tpl_order_created','tpl_po_ready_paid','tpl_po_ready_unpaid'].forEach(k => { if (f.elements[k]) f.elements[k].value = s[k] || ''; });
-    }
-
-    document.getElementById('btnResetBookForm').addEventListener('click', () => document.getElementById('bookForm').reset());
-    document.getElementById('bookForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const book = Object.fromEntries(new FormData(e.target).entries());
-      book.status_po = book.tipe === 'Pre-Order' ? 'WAITING' : 'READY';
-      await apiPost({ action: 'save_book', book }); e.target.reset(); showToast('Buku tersimpan.'); await loadDashboard(true);
-    });
-    document.getElementById('noteForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const note = Object.fromEntries(new FormData(e.target).entries());
-      await apiPost({ action: 'save_note', note }); e.target.reset(); showToast('Nasehat tersimpan.'); await loadDashboard(true);
-    });
-    document.getElementById('courierForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      await apiPost({ action: 'save_courier', courier: { id_ekspedisi: fd.get('id_ekspedisi'), nama_kurir: fd.get('nama_kurir'), layanan: fd.get('layanan'), tarif_per_kg: Number(fd.get('tarif_per_kg') || 0), gratis_ongkir_llg: fd.get('gratis_ongkir_llg') ? 'TRUE' : 'FALSE' } });
-      e.target.reset(); showToast('Ekspedisi tersimpan.'); await loadDashboard(true);
-    });
-    document.getElementById('settingsForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      await apiPost({ action: 'save_settings', settings: Object.fromEntries(new FormData(e.target).entries()) });
-      showToast('Pengaturan tersimpan.'); await loadDashboard(true);
-    });
-
-    document.getElementById('filterOrderStatus').addEventListener('change', renderOrders);
-    document.getElementById('btnAdminRefresh').addEventListener('click', () => loadDashboard(true));
-
-    async function loadDashboard(force = false) {
-      if (!force) {
-        const raw = localStorage.getItem(CACHE_KEY);
-        if (raw) { try { const p = JSON.parse(raw); applyDashData(p.data, p.cachedAt); return; } catch (_) {} }
+    async function loadAdminData() {
+      const res = await App.get({ action: "admin_dashboard", admin_pin: adminPin });
+      if (!res.success) {
+        alert(res.message || "PIN Admin salah.");
+        sessionStorage.removeItem("da_admin_pin");
+        return;
       }
-      const res = await fetch(`${API_URL}?action=admin_dashboard&token=${encodeURIComponent(token)}`);
-      const data = await res.json();
-      if (!data.ok) return logout();
-      const cachedAt = new Date().toISOString();
-      localStorage.setItem(CACHE_KEY, JSON.stringify({ data, cachedAt }));
-      applyDashData(data, cachedAt);
+      sessionStorage.setItem("da_admin_pin", adminPin);
+      dashboardCache = res;
+
+      document.getElementById("adminLoginGate").style.display = "none";
+      document.getElementById("adminDashboard").style.display = "block";
+
+      renderStats();
+      renderOrdersTable();
+      renderManualProducts();
+      renderProductsTable();
+      renderFinanceTable();
+      fillSettingsForm();
     }
 
-    function logout() {
-      sessionStorage.removeItem('da_admin_token'); localStorage.removeItem(CACHE_KEY); token = '';
-      document.getElementById('dashView').classList.add('hidden');
-      document.getElementById('loginView').classList.remove('hidden');
+    function switchTab(tabId) {
+      document.querySelectorAll(".admin-tab").forEach(el => el.style.display = "none");
+      document.getElementById(tabId).style.display = "block";
     }
-    document.getElementById('btnLogoutDesktop').addEventListener('click', logout);
-    document.getElementById('btnLogoutMobile').addEventListener('click', logout);
 
-    document.getElementById('loginForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const res = await apiPost({ action: 'admin_login', username: fd.get('username'), password: fd.get('password') });
-      if (!res.ok) return showToast(res.message || 'Login gagal.', 'error');
-      token = res.token; sessionStorage.setItem('da_admin_token', token);
-      document.getElementById('loginView').classList.add('hidden');
-      const dv = document.getElementById('dashView'); dv.classList.remove('hidden'); dv.classList.add('md:flex');
-      loadDashboard(true);
-    });
+    function renderStats() {
+      const fin = dashboardCache.finance || [];
+      const orders = dashboardCache.orders || [];
+      let totalIn = 0, totalOut = 0, bookSales = 0, shipTotal = 0;
 
-    if (token) {
-      document.getElementById('loginView').classList.add('hidden');
-      const dv = document.getElementById('dashView'); dv.classList.remove('hidden'); dv.classList.add('md:flex');
-      loadDashboard(false);
+      fin.forEach(f => {
+        if (f.type === "IN") {
+          totalIn += Number(f.total_amount || 0);
+          bookSales += Number(f.book_amount || 0);
+          shipTotal += Number(f.shipping_amount || 0);
+        } else {
+          totalOut += Number(f.total_amount || 0);
+        }
+      });
+
+      const pendingCount = orders.filter(o => o.status === "Menunggu Pembayaran" || o.status === "Diproses").length;
+      document.getElementById("statBalance").textContent = App.formatRp(totalIn - totalOut);
+      document.getElementById("statBookSales").textContent = App.formatRp(bookSales);
+      document.getElementById("statShipping").textContent = App.formatRp(shipTotal);
+      document.getElementById("statPending").textContent = `${pendingCount} Pesanan`;
+    }
+
+    function renderOrdersTable() {
+      const tbody = document.getElementById("ordersTableBody");
+      const orders = dashboardCache.orders || [];
+      if (!orders.length) {
+        tbody.innerHTML = `<tr><td colspan="6">Belum ada pesanan masuk.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = orders.map(o => `
+        <tr>
+          <td><strong>${o.order_id}</strong><br><span style="font-size:0.76rem; color:var(--text-muted);">${(o.created_at || '').slice(0, 10)}</span></td>
+          <td><strong>${o.customer_name}</strong><br><span style="font-size:0.78rem;">${o.whatsapp}</span></td>
+          <td><strong>${App.formatRp(o.grand_total)}</strong><br><span style="font-size:0.76rem; color:var(--text-muted);">${o.courier}</span></td>
+          <td>
+            <select class="form-control" style="padding:6px; font-size:0.8rem;" onchange="updateOrder('${o.order_id}', this.value)">
+              <option value="Menunggu Pembayaran" ${o.status === 'Menunggu Pembayaran' ? 'selected' : ''}>Menunggu Pembayaran</option>
+              <option value="Diproses" ${o.status === 'Diproses' ? 'selected' : ''}>Diproses (Lunas)</option>
+              <option value="Dikirim" ${o.status === 'Dikirim' ? 'selected' : ''}>Dikirim</option>
+              <option value="Selesai" ${o.status === 'Selesai' ? 'selected' : ''}>Selesai</option>
+            </select>
+          </td>
+          <td>
+            <input type="text" id="resi-${o.order_id}" value="${o.resi || ''}" placeholder="Input resi" style="width:110px; padding:6px; border:1px solid var(--border-light); border-radius:6px; font-size:0.8rem;" />
+            <button class="btn btn-outline btn-sm" onclick="saveResi('${o.order_id}')">Kirim</button>
+          </td>
+          <td><button class="btn btn-danger btn-sm" onclick="removeOrder('${o.order_id}')">Hapus</button></td>
+        </tr>
+      `).join("");
+    }
+
+    async function updateOrder(orderId, newStatus) {
+      const res = await App.post({ action: "admin_update_order", admin_pin: adminPin, order_id: orderId, status: newStatus });
+      if (!res.success) return alert(res.message);
+      await loadAdminData();
+    }
+
+    async function saveResi(orderId) {
+      const resi = document.getElementById(`resi-${orderId}`).value.trim();
+      if (!resi) return alert("Isi nomor resi terlebih dahulu.");
+      const res = await App.post({ action: "admin_update_order", admin_pin: adminPin, order_id: orderId, status: "Dikirim", resi });
+      if (!res.success) return alert(res.message);
+      alert("Resi tersimpan & notifikasi WA terkirim.");
+      await loadAdminData();
+    }
+
+    async function removeOrder(orderId) {
+      if (!confirm(`Hapus pesanan ${orderId}? Stok akan dikembalikan otomatis.`)) return;
+      const res = await App.post({ action: "admin_delete_order", admin_pin: adminPin, order_id: orderId, restore_stock: true });
+      if (!res.success) return alert(res.message);
+      await loadAdminData();
+    }
+
+    function renderManualProducts() {
+      const sel = document.getElementById("manProduct");
+      sel.innerHTML = (dashboardCache.products || []).map(p =>
+        `<option value="${p.id}">${p.title} — ${App.formatRp(p.price)} (Stok: ${p.stock})</option>`
+      ).join("");
+    }
+
+    async function submitManualOrder() {
+      const prod = dashboardCache.products.find(p => p.id === document.getElementById("manProduct").value);
+      const qty = Number(document.getElementById("manQty").value || 1);
+      if (!prod) return;
+      const res = await App.post({
+        action: "admin_create_order",
+        admin_pin: adminPin,
+        customer_name: document.getElementById("manName").value,
+        whatsapp: document.getElementById("manWa").value,
+        address: document.getElementById("manAddress").value,
+        shipping_cost: Number(document.getElementById("manShip").value || 0),
+        courier: document.getElementById("manCourier").value || "Manual",
+        status: document.getElementById("manStatus").value,
+        items: [{ id: prod.id, title: prod.title, price: prod.price, weight_g: prod.weight_g, qty }]
+      });
+      if (!res.success) return alert(res.message);
+      alert(`Pesanan manual ${res.order.order_id} tersimpan.`);
+      switchTab("tabOrders");
+      await loadAdminData();
+    }
+
+    function renderProductsTable() {
+      const tbody = document.getElementById("productsTableBody");
+      const products = dashboardCache.products || [];
+      if (!products.length) {
+        tbody.innerHTML = `<tr><td colspan="6">Belum ada buku di katalog.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = products.map(p => {
+        const active = p.is_active === true || String(p.is_active).toUpperCase() === "TRUE";
+        return `
+          <tr>
+            <td><strong>${p.title}</strong><br><span style="font-size:0.76rem; color:var(--text-muted);">${p.sku} (${p.id})</span></td>
+            <td>${p.category}<br><span style="font-size:0.76rem; color:var(--text-muted);">${p.age_range}</span></td>
+            <td><strong>${App.formatRp(p.price)}</strong><br><span style="font-size:0.76rem; color:var(--text-muted);">${p.weight_g}g</span></td>
+            <td>Stok: <strong>${p.stock}</strong><br><span class="badge ${p.type === 'po' ? 'badge-po' : 'badge-ready'}">${p.type === 'po' ? 'PO' : 'Ready'}</span></td>
+            <td><span class="badge ${active ? 'badge-ready' : 'badge-wait'}">${active ? 'Aktif' : 'Nonaktif'}</span></td>
+            <td style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" onclick='openProductModal(${JSON.stringify(p).replace(/'/g, "&#39;")})'>Edit</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openProductModal(p = null) {
+      document.getElementById("productModalTitle").textContent = p ? "Edit Buku" : "Tambah Buku";
+      document.getElementById("prodId").value = p ? p.id : "";
+      document.getElementById("prodSku").value = p ? p.sku : "";
+      document.getElementById("prodType").value = p ? p.type : "ready";
+      document.getElementById("prodTitle").value = p ? p.title : "";
+      document.getElementById("prodCategory").value = p ? p.category : "";
+      document.getElementById("prodAge").value = p ? p.age_range : "";
+      document.getElementById("prodPrice").value = p ? p.price : 85000;
+      document.getElementById("prodWeight").value = p ? p.weight_g : 350;
+      document.getElementById("prodStock").value = p ? p.stock : 10;
+      document.getElementById("prodCover").value = p ? p.cover_url : "";
+      document.getElementById("prodDesc").value = p ? p.description : "";
+      const active = p ? (p.is_active === true || String(p.is_active).toUpperCase() === "TRUE") : true;
+      document.getElementById("prodActive").value = String(active);
+      document.getElementById("productModal").classList.add("open");
+    }
+
+    function closeProductModal() {
+      document.getElementById("productModal").classList.remove("open");
+    }
+
+    async function saveProduct() {
+      const title = document.getElementById("prodTitle").value.trim();
+      if (!title) return alert("Judul buku wajib diisi.");
+      const res = await App.post({
+        action: "admin_save_product",
+        admin_pin: adminPin,
+        product: {
+          id: document.getElementById("prodId").value.trim(),
+          sku: document.getElementById("prodSku").value.trim(),
+          type: document.getElementById("prodType").value,
+          title,
+          category: document.getElementById("prodCategory").value.trim(),
+          age_range: document.getElementById("prodAge").value.trim(),
+          price: Number(document.getElementById("prodPrice").value || 0),
+          weight_g: Number(document.getElementById("prodWeight").value || 300),
+          stock: Number(document.getElementById("prodStock").value || 0),
+          cover_url: document.getElementById("prodCover").value.trim(),
+          description: document.getElementById("prodDesc").value.trim(),
+          is_active: document.getElementById("prodActive").value === "true"
+        }
+      });
+      if (!res.success) return alert(res.message);
+      closeProductModal();
+      await loadAdminData();
+    }
+
+    async function deleteProduct(id) {
+      if (!confirm("Hapus buku ini dari katalog?")) return;
+      const res = await App.post({ action: "admin_delete_product", admin_pin: adminPin, id });
+      if (!res.success) return alert(res.message);
+      await loadAdminData();
+    }
+
+    function renderFinanceTable() {
+      const tbody = document.getElementById("financeTableBody");
+      const fin = dashboardCache.finance || [];
+      tbody.innerHTML = fin.map(f => `
+        <tr>
+          <td><strong>${f.trx_id}</strong></td>
+          <td>${f.order_id}</td>
+          <td><span class="badge ${f.type === 'IN' ? 'badge-ready' : 'badge-wait'}">${f.type}</span> ${f.category}</td>
+          <td>${App.formatRp(f.book_amount)}</td>
+          <td>${App.formatRp(f.shipping_amount)}</td>
+          <td><strong>${App.formatRp(f.total_amount)}</strong></td>
+          <td>${f.notes}</td>
+        </tr>
+      `).join("");
+    }
+
+    async function addExpense() {
+      const notes = document.getElementById("expNote").value.trim();
+      const amount = Number(document.getElementById("expAmount").value || 0);
+      if (!notes || amount <= 0) return alert("Isi keterangan dan nominal pengeluaran.");
+      const res = await App.post({ action: "admin_add_expense", admin_pin: adminPin, type: "OUT", category: "Operasional", amount, notes });
+      if (!res.success) return alert(res.message);
+      document.getElementById("expNote").value = "";
+      document.getElementById("expAmount").value = "";
+      await loadAdminData();
+    }
+
+    function fillSettingsForm() {
+      const s = dashboardCache.settings || {};
+      document.getElementById("setBankName").value = s.bank_name || "";
+      document.getElementById("setBankAcc").value = s.bank_account || "";
+      document.getElementById("setBankHolder").value = s.bank_holder || "";
+      document.getElementById("setAdminWa").value = s.admin_whatsapp || "";
+      document.getElementById("setOriginPostal").value = s.origin_postal_code || "";
+      document.getElementById("setFreeCities").value = s.free_shipping_cities || "";
+      document.getElementById("setFreeActive").value = String(s.free_shipping_active || "true");
+      document.getElementById("setTplCreated").value = s.tpl_order_created || "";
+    }
+
+    async function saveWebSettings() {
+      const res = await App.post({
+        action: "admin_save_settings",
+        admin_pin: adminPin,
+        settings: {
+          bank_name: document.getElementById("setBankName").value,
+          bank_account: document.getElementById("setBankAcc").value,
+          bank_holder: document.getElementById("setBankHolder").value,
+          admin_whatsapp: document.getElementById("setAdminWa").value,
+          origin_postal_code: document.getElementById("setOriginPostal").value,
+          free_shipping_cities: document.getElementById("setFreeCities").value,
+          free_shipping_active: document.getElementById("setFreeActive").value,
+          tpl_order_created: document.getElementById("setTplCreated").value
+        }
+      });
+      if (!res.success) return alert(res.message);
+      alert("Pengaturan web berhasil diperbarui.");
+      await loadAdminData();
     }
   </script>
 </body>
