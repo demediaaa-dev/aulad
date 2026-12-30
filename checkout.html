@@ -46,23 +46,15 @@
             <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             Data Penerima
           </h3>
+
           <div class="form-group">
             <label class="form-label">Nama Lengkap Penerima *</label>
             <input type="text" id="custName" class="form-control" placeholder="Contoh: Ahmad Fauzi" />
           </div>
+
           <div class="form-group">
             <label class="form-label">Nomor WhatsApp Aktif *</label>
             <input type="tel" id="custWa" class="form-control" placeholder="0812xxxxxxxx" />
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Cari Wilayah Tujuan (Kecamatan / Kota) *</label>
-            <div style="display:flex; gap:8px;">
-              <input type="text" id="destSearchInput" class="form-control" placeholder="Ketik nama kecamatan/kota, misal: Lubuklinggau" />
-              <button type="button" class="btn btn-outline btn-sm" onclick="searchDestinations()">Cari</button>
-            </div>
-            <input type="hidden" id="destId" />
-            <div id="destResultsBox" style="margin-top:8px;"></div>
           </div>
 
           <div class="grid-3">
@@ -85,12 +77,15 @@
               </select>
             </div>
           </div>
+
           <input type="hidden" id="destId" />
           <input type="hidden" id="custCity" />
+
           <div class="form-group">
             <label class="form-label">Alamat Lengkap *</label>
-            <textarea id="custAddress" rows="3" class="form-control" placeholder="Nama jalan, nomor rumah, kelurahan, kecamatan..."></textarea>
+            <textarea id="custAddress" rows="3" class="form-control" placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan..."></textarea>
           </div>
+
           <button type="button" class="btn btn-outline btn-block" onclick="checkShippingRates()">
             <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16v12h-3"/><circle cx="7" cy="17" r="2"/><circle cx="15" cy="17" r="2"/></svg>
             Cek Estimasi Ongkir (APIPedia)
@@ -100,7 +95,7 @@
         <div class="card">
           <h3 style="margin-bottom: 10px;">Layanan Ekspedisi</h3>
           <div id="shippingRatesBox" style="font-size: var(--fs-sm); color: var(--text-muted);">
-            Cari & pilih wilayah tujuan, lalu klik Cek Estimasi Ongkir.
+            Pilih Provinsi, Kabupaten/Kota, dan Kecamatan, lalu klik Cek Estimasi Ongkir.
           </div>
         </div>
       </div>
@@ -257,7 +252,6 @@
   <script>
     let shippingRates = [];
     let selectedShipping = null;
-    let destinationList = [];
 
     function initCheckout() {
       syncAccountButtons();
@@ -267,10 +261,82 @@
         document.getElementById("custWa").value = user.whatsapp || "";
         document.getElementById("custCity").value = user.saved_city || "";
         document.getElementById("custAddress").value = user.saved_address || "";
-        document.getElementById("custPostal").value = user.saved_postal || "";
-        if (user.saved_city) document.getElementById("destSearchInput").value = user.saved_city;
       }
       renderCartSummary();
+      loadProvinces();
+    }
+
+    async function loadProvinces() {
+      const sel = document.getElementById("provSelect");
+      const res = await App.get({ action: "get_provinces" });
+      if (!res.success || !res.results || !res.results.length) {
+        sel.innerHTML = `<option value="">Gagal memuat provinsi</option>`;
+        return;
+      }
+      sel.innerHTML = `<option value="">Pilih provinsi</option>` + res.results.map(p =>
+        `<option value="${p.id}" data-label="${p.label}">${p.label}</option>`
+      ).join("");
+    }
+
+    async function onProvinceChange() {
+      const provSel = document.getElementById("provSelect");
+      const citySel = document.getElementById("citySelect");
+      const distSel = document.getElementById("districtSelect");
+      document.getElementById("destId").value = "";
+      document.getElementById("custCity").value = "";
+
+      distSel.innerHTML = `<option value="">Pilih kecamatan</option>`;
+      distSel.disabled = true;
+
+      if (!provSel.value) {
+        citySel.innerHTML = `<option value="">Pilih kota/kabupaten</option>`;
+        citySel.disabled = true;
+        return;
+      }
+
+      citySel.disabled = true;
+      citySel.innerHTML = `<option value="">Memuat kota/kabupaten...</option>`;
+      const res = await App.get({ action: "get_cities", province_id: provSel.value });
+      if (!res.success || !res.results || !res.results.length) {
+        citySel.innerHTML = `<option value="">Tidak ada data kota</option>`;
+        return;
+      }
+      citySel.innerHTML = `<option value="">Pilih kota/kabupaten</option>` + res.results.map(c =>
+        `<option value="${c.id}" data-label="${c.label}">${c.label}</option>`
+      ).join("");
+      citySel.disabled = false;
+    }
+
+    async function onCityChange() {
+      const citySel = document.getElementById("citySelect");
+      const distSel = document.getElementById("districtSelect");
+      document.getElementById("destId").value = "";
+
+      const cityLabel = citySel.options[citySel.selectedIndex]?.dataset?.label || "";
+      document.getElementById("custCity").value = cityLabel;
+
+      if (!citySel.value) {
+        distSel.innerHTML = `<option value="">Pilih kecamatan</option>`;
+        distSel.disabled = true;
+        return;
+      }
+
+      distSel.disabled = true;
+      distSel.innerHTML = `<option value="">Memuat kecamatan...</option>`;
+      const res = await App.get({ action: "get_districts", city_id: citySel.value });
+      if (!res.success || !res.results || !res.results.length) {
+        distSel.innerHTML = `<option value="">Tidak ada data kecamatan</option>`;
+        return;
+      }
+      distSel.innerHTML = `<option value="">Pilih kecamatan</option>` + res.results.map(d =>
+        `<option value="${d.id}" data-label="${d.label}">${d.label}</option>`
+      ).join("");
+      distSel.disabled = false;
+    }
+
+    function onDistrictChange() {
+      const distSel = document.getElementById("districtSelect");
+      document.getElementById("destId").value = distSel.value || "";
     }
 
     function renderCartSummary() {
@@ -316,54 +382,24 @@
       document.getElementById("summaryGrandTotal").textContent = App.formatRp(sub + ship);
     }
 
-    async function searchDestinations() {
-      const q = document.getElementById("destSearchInput").value.trim();
-      const box = document.getElementById("destResultsBox");
-      if (q.length < 2) return alert("Ketik minimal 2 karakter nama kota atau kecamatan.");
-
-      box.innerHTML = `<span style="font-size:var(--fs-xs); color:var(--text-muted);">Mencari wilayah...</span>`;
-      const res = await App.get({ action: "search_destination", q });
-      if (!res.success || !res.results || !res.results.length) {
-        box.innerHTML = `<span style="font-size:var(--fs-xs); color:var(--danger-text);">${res.message || "Wilayah tidak ditemukan."}</span>`;
-        return;
-      }
-
-      destinationList = res.results;
-      box.innerHTML = res.results.slice(0, 6).map((d, idx) => `
-        <button type="button" class="btn btn-outline btn-sm btn-block" style="justify-content:flex-start; margin-bottom:6px; white-space:normal; text-align:left;" onclick="selectDestination(${idx})">
-          ${d.label}
-        </button>
-      `).join("");
-    }
-
-    function selectDestination(idx) {
-      const d = destinationList[idx];
-      if (!d) return;
-      document.getElementById("destId").value = d.id;
-      document.getElementById("destSearchInput").value = d.label;
-      if (!document.getElementById("custCity").value.trim()) {
-        document.getElementById("custCity").value = d.label;
-      }
-      document.getElementById("destResultsBox").innerHTML =
-        `<span class="badge badge-ready">Wilayah dipilih: ${d.label}</span>`;
-    }
-
     async function checkShippingRates() {
       const cart = App.getCart();
-      const city = document.getElementById("custCity").value.trim() || document.getElementById("destSearchInput").value.trim();
+      const provLabel = document.getElementById("provSelect").selectedOptions[0]?.dataset?.label || "";
+      const cityLabel = document.getElementById("citySelect").selectedOptions[0]?.dataset?.label || document.getElementById("custCity").value.trim();
+      const distLabel = document.getElementById("districtSelect").selectedOptions[0]?.dataset?.label || "";
       const destId = document.getElementById("destId").value.trim();
-      const postal = document.getElementById("custPostal").value.trim();
       const box = document.getElementById("shippingRatesBox");
 
       if (!cart.length) return alert("Keranjang belanja masih kosong.");
-      if (!city && !destId) return alert("Cari dan pilih wilayah tujuan terlebih dahulu.");
+      if (!destId) return alert("Pilih Provinsi, Kabupaten/Kota, dan Kecamatan terlebih dahulu.");
 
       box.innerHTML = "Menghitung estimasi ongkir APIPedia...";
       const res = await App.post({
         action: "get_shipping_rates",
-        city,
+        city: cityLabel,
+        province: provLabel,
+        district: distLabel,
         destination_id: destId,
-        postal_code: postal,
         items: cart
       });
 
@@ -401,27 +437,30 @@
       const cart = App.getCart();
       const name = document.getElementById("custName").value.trim();
       const wa = document.getElementById("custWa").value.trim();
-      const city = document.getElementById("custCity").value.trim() || document.getElementById("destSearchInput").value.trim();
-      const postal = document.getElementById("custPostal").value.trim();
+      const provLabel = document.getElementById("provSelect").selectedOptions[0]?.dataset?.label || "";
+      const cityLabel = document.getElementById("citySelect").selectedOptions[0]?.dataset?.label || document.getElementById("custCity").value.trim();
+      const distLabel = document.getElementById("districtSelect").selectedOptions[0]?.dataset?.label || "";
+      const destId = document.getElementById("destId").value.trim();
       const address = document.getElementById("custAddress").value.trim();
 
       if (!cart.length) return alert("Keranjang masih kosong.");
-      if (!name || !wa || !address || !city) return alert("Lengkapi nama, WhatsApp, wilayah/kota, dan alamat.");
+      if (!name || !wa || !address || !destId) return alert("Lengkapi nama, WhatsApp, wilayah (provinsi/kota/kecamatan), dan alamat.");
       if (!selectedShipping) return alert("Silakan cek dan pilih ongkos kirim terlebih dahulu.");
 
       const btn = document.getElementById("btnSubmitOrder");
       btn.disabled = true;
       btn.textContent = "Memproses...";
 
+      const fullAddress = [address, distLabel, cityLabel, provLabel].filter(Boolean).join(", ");
       const user = App.getUser();
       const res = await App.post({
         action: "create_order",
         user_id: user ? user.user_id : "",
         customer_name: name,
         whatsapp: wa,
-        city,
-        postal_code: postal,
-        address,
+        city: cityLabel,
+        postal_code: destId,
+        address: fullAddress,
         items: cart,
         shipping_cost: selectedShipping.price,
         courier: `${selectedShipping.courier_name} (${selectedShipping.service_name})`
