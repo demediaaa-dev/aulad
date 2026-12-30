@@ -13,7 +13,10 @@
         <img src="logo.png" alt="Logo Dar Auladuna" onerror="this.style.display='none'">
         <span>Admin Dar Auladuna</span>
       </a>
-      <button class="btn btn-outline btn-sm" onclick="logoutAdmin()">Keluar Admin</button>
+      <button class="btn btn-outline btn-sm" onclick="logoutAdmin()">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Keluar
+      </button>
     </div>
   </header>
 
@@ -21,224 +24,245 @@
     <div class="card">
       <h3 style="color: var(--color-navy); margin-bottom: 8px;">Login Admin</h3>
       <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
-        Masukkan PIN Admin (dari Script Properties <code>ADMIN_PIN</code> atau tab <code>Users</code>).
+        Masukkan PIN Admin untuk mengakses dashboard.
       </p>
       <div class="form-group">
         <input type="password" id="adminPinInput" class="form-control" placeholder="PIN Admin" />
       </div>
-      <button class="btn btn-primary btn-block" onclick="loginAdmin()">Masuk Dashboard</button>
+      <button class="btn btn-primary btn-block" onclick="loginAdmin()">Masuk</button>
     </div>
   </main>
 
   <main id="adminDashboard" class="container" style="display:none; padding-top: 22px;">
-    <section class="grid-4" style="margin-bottom: 20px;">
-      <div class="card card-navy">
-        <div style="font-size: 0.8rem; opacity: 0.8;">Total Saldo Kas</div>
-        <div id="statBalance" style="font-size: 1.35rem; font-weight: 800; color: #F5A623; margin-top: 4px;">Rp 0</div>
-      </div>
-      <div class="card">
-        <div style="font-size: 0.8rem; color: var(--text-muted);">Omzet Penjualan Buku</div>
-        <div id="statBookSales" style="font-size: 1.25rem; font-weight: 800; color: var(--color-navy); margin-top: 4px;">Rp 0</div>
-      </div>
-      <div class="card">
-        <div style="font-size: 0.8rem; color: var(--text-muted);">Akumulasi Ongkir</div>
-        <div id="statShipping" style="font-size: 1.25rem; font-weight: 800; color: var(--color-navy); margin-top: 4px;">Rp 0</div>
-      </div>
-      <div class="card">
-        <div style="font-size: 0.8rem; color: var(--text-muted);">Perlu Diproses</div>
-        <div id="statPending" style="font-size: 1.25rem; font-weight: 800; color: #92400E; margin-top: 4px;">0 Pesanan</div>
-      </div>
-    </section>
+    <div class="admin-shell">
+      <aside class="admin-sidebar" aria-label="Navigasi Admin">
+        <button class="admin-nav-btn active" data-tab="tabOrders" onclick="switchTab('tabOrders', this)">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+          <span>Pesanan</span>
+        </button>
+        <button class="admin-nav-btn" data-tab="tabManualOrder" onclick="switchTab('tabManualOrder', this)">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+          <span>Catat</span>
+        </button>
+        <button class="admin-nav-btn" data-tab="tabProducts" onclick="switchTab('tabProducts', this)">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Katalog</span>
+        </button>
+        <button class="admin-nav-btn" data-tab="tabFinance" onclick="switchTab('tabFinance', this)">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <span>Keuangan</span>
+        </button>
+        <button class="admin-nav-btn" data-tab="tabSettings" onclick="switchTab('tabSettings', this)">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Pengaturan</span>
+        </button>
+      </aside>
 
-    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
-      <button class="btn btn-primary btn-sm" onclick="switchTab('tabOrders')">Proses & Hapus Pesanan</button>
-      <button class="btn btn-outline btn-sm" onclick="switchTab('tabManualOrder')">+ Catat Pesanan Manual</button>
-      <button class="btn btn-outline btn-sm" onclick="switchTab('tabProducts')">Kelola Katalog Buku</button>
-      <button class="btn btn-outline btn-sm" onclick="switchTab('tabFinance')">Catatan Keuangan</button>
-      <button class="btn btn-outline btn-sm" onclick="switchTab('tabSettings')">Pengaturan Web</button>
+      <div>
+        <section class="grid-4" style="margin-bottom: 20px;">
+          <div class="card card-navy">
+            <div style="font-size: 0.8rem; opacity: 0.8;">Saldo Kas</div>
+            <div id="statBalance" style="font-size: 1.35rem; font-weight: 800; color: #F5A623; margin-top: 4px;">Rp 0</div>
+          </div>
+          <div class="card">
+            <div style="font-size: 0.8rem; color: var(--text-muted);">Omzet Buku</div>
+            <div id="statBookSales" style="font-size: 1.25rem; font-weight: 800; color: var(--color-navy); margin-top: 4px;">Rp 0</div>
+          </div>
+          <div class="card">
+            <div style="font-size: 0.8rem; color: var(--text-muted);">Ongkir</div>
+            <div id="statShipping" style="font-size: 1.25rem; font-weight: 800; color: var(--color-navy); margin-top: 4px;">Rp 0</div>
+          </div>
+          <div class="card">
+            <div style="font-size: 0.8rem; color: var(--text-muted);">Aktif</div>
+            <div id="statPending" style="font-size: 1.25rem; font-weight: 800; color: #92400E; margin-top: 4px;">0 Pesanan</div>
+          </div>
+        </section>
+
+        <section id="tabOrders" class="card admin-tab">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <h3 style="color:var(--color-navy);">Daftar Pesanan</h3>
+            <button class="btn btn-outline btn-sm" onclick="loadAdminData()">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+              Refresh
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Pembeli</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Resi</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="tabManualOrder" class="card admin-tab" style="display:none; max-width: 620px;">
+          <h3 style="color:var(--color-navy); margin-bottom:12px;">Catat Pesanan Manual</h3>
+          <div class="form-group">
+            <label class="form-label">Pilih Buku</label>
+            <select id="manProduct" class="form-control"></select>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Jumlah</label>
+              <input type="number" id="manQty" value="1" min="1" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Ongkos Kirim</label>
+              <input type="number" id="manShip" value="0" min="0" class="form-control" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Nama Pembeli</label>
+              <input type="text" id="manName" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nomor WhatsApp</label>
+              <input type="tel" id="manWa" class="form-control" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Alamat</label>
+            <input type="text" id="manAddress" class="form-control" />
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Ekspedisi</label>
+              <input type="text" id="manCourier" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Status Awal</label>
+              <select id="manStatus" class="form-control">
+                <option value="Diproses">Diproses (Lunas)</option>
+                <option value="Menunggu Pembayaran">Menunggu Pembayaran</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" onclick="submitManualOrder()">Simpan Pesanan</button>
+        </section>
+
+        <section id="tabProducts" class="card admin-tab" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <h3 style="color:var(--color-navy);">Katalog Buku</h3>
+            <button class="btn btn-amber btn-sm" onclick="openProductModal()">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+              Tambah Buku
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Judul</th>
+                  <th>Kategori</th>
+                  <th>Harga</th>
+                  <th>Stok</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="productsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="tabFinance" class="card admin-tab" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+            <h3 style="color:var(--color-navy);">Catatan Keuangan</h3>
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="expNote" class="form-control" placeholder="Keterangan..." style="width:190px;" />
+              <input type="number" id="expAmount" class="form-control" placeholder="Nominal" style="width:130px;" />
+              <button class="btn btn-amber btn-sm" onclick="addExpense()">Keluar</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Order</th>
+                  <th>Kategori</th>
+                  <th>Buku</th>
+                  <th>Ongkir</th>
+                  <th>Total</th>
+                  <th>Catatan</th>
+                </tr>
+              </thead>
+              <tbody id="financeTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="tabSettings" class="card admin-tab" style="display:none; max-width: 680px;">
+          <h3 style="color:var(--color-navy); margin-bottom:14px;">Pengaturan Web</h3>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Bank</label>
+              <input type="text" id="setBankName" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nomor Rekening</label>
+              <input type="text" id="setBankAcc" class="form-control" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Atas Nama</label>
+              <input type="text" id="setBankHolder" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">WA Admin (628...)</label>
+              <input type="text" id="setAdminWa" class="form-control" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Kode Pos Asal</label>
+              <input type="text" id="setOriginPostal" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Kota Gratis Ongkir</label>
+              <input type="text" id="setFreeCities" class="form-control" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Promo Gratis Ongkir</label>
+            <select id="setFreeActive" class="form-control">
+              <option value="true">Aktif</option>
+              <option value="false">Nonaktif</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Template WA Fonnte</label>
+            <textarea id="setTplCreated" rows="3" class="form-control"></textarea>
+          </div>
+          <button class="btn btn-primary btn-block" onclick="saveWebSettings()">Simpan Pengaturan</button>
+        </section>
+      </div>
     </div>
-
-    <!-- TAB 1: PESANAN -->
-    <section id="tabOrders" class="card admin-tab">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <h3 style="color:var(--color-navy);">Daftar Pesanan Masuk</h3>
-        <button class="btn btn-outline btn-sm" onclick="loadAdminData()">Refresh Data</button>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Kode & Tanggal</th>
-              <th>Pembeli</th>
-              <th>Total & Kurir</th>
-              <th>Status</th>
-              <th>No. Resi</th>
-              <th>Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="ordersTableBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- TAB 2: PESANAN MANUAL -->
-    <section id="tabManualOrder" class="card admin-tab" style="display:none; max-width: 600px;">
-      <h3 style="color:var(--color-navy); margin-bottom:12px;">Catat Pesanan Manual</h3>
-      <div class="form-group">
-        <label class="form-label">Pilih Buku</label>
-        <select id="manProduct" class="form-control"></select>
-      </div>
-      <div class="grid-2">
-        <div class="form-group">
-          <label class="form-label">Jumlah (Qty)</label>
-          <input type="number" id="manQty" value="1" min="1" class="form-control" />
-        </div>
-        <div class="form-group">
-          <label class="form-label">Ongkos Kirim (Rp)</label>
-          <input type="number" id="manShip" value="0" min="0" class="form-control" />
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="form-group">
-          <label class="form-label">Nama Pembeli</label>
-          <input type="text" id="manName" class="form-control" />
-        </div>
-        <div class="form-group">
-          <label class="form-label">Nomor WhatsApp</label>
-          <input type="tel" id="manWa" class="form-control" placeholder="0812..." />
-        </div>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Alamat</label>
-        <input type="text" id="manAddress" class="form-control" />
-      </div>
-      <div class="grid-2">
-        <div class="form-group">
-          <label class="form-label">Ekspedisi</label>
-          <input type="text" id="manCourier" class="form-control" placeholder="J&T / Ambil di Toko" />
-        </div>
-        <div class="form-group">
-          <label class="form-label">Status Awal</label>
-          <select id="manStatus" class="form-control">
-            <option value="Diproses">Sudah Bayar (Diproses)</option>
-            <option value="Menunggu Pembayaran">Menunggu Pembayaran</option>
-          </select>
-        </div>
-      </div>
-      <button class="btn btn-primary btn-block" onclick="submitManualOrder()">Simpan Pesanan Manual</button>
-    </section>
-
-    <!-- TAB 3: KELOLA KATALOG BUKU -->
-    <section id="tabProducts" class="card admin-tab" style="display:none;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <h3 style="color:var(--color-navy);">Katalog Buku</h3>
-        <button class="btn btn-amber btn-sm" onclick="openProductModal()">+ Tambah Buku</button>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>SKU / Judul</th>
-              <th>Kategori & Usia</th>
-              <th>Harga & Berat</th>
-              <th>Stok & Tipe</th>
-              <th>Status</th>
-              <th>Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="productsTableBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- TAB 4: CATATAN KEUANGAN -->
-    <section id="tabFinance" class="card admin-tab" style="display:none;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
-        <h3 style="color:var(--color-navy);">Buku Kas & Catatan Keuangan</h3>
-        <div style="display:flex; gap:8px;">
-          <input type="text" id="expNote" class="form-control" placeholder="Keterangan pengeluaran..." style="width:200px;" />
-          <input type="number" id="expAmount" class="form-control" placeholder="Nominal Rp" style="width:140px;" />
-          <button class="btn btn-amber btn-sm" onclick="addExpense()">+ Catat Keluar</button>
-        </div>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>ID Transaksi</th>
-              <th>Order</th>
-              <th>Kategori</th>
-              <th>Buku</th>
-              <th>Ongkir</th>
-              <th>Total</th>
-              <th>Catatan</th>
-            </tr>
-          </thead>
-          <tbody id="financeTableBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- TAB 5: PENGATURAN WEB -->
-    <section id="tabSettings" class="card admin-tab" style="display:none; max-width: 680px;">
-      <h3 style="color:var(--color-navy); margin-bottom:14px;">Pengaturan Toko, Rekening & Promo</h3>
-      <div class="grid-2">
-        <div class="form-group">
-          <label class="form-label">Nama Bank Transfer</label>
-          <input type="text" id="setBankName" class="form-control" />
-        </div>
-        <div class="form-group">
-          <label class="form-label">Nomor Rekening</label>
-          <input type="text" id="setBankAcc" class="form-control" />
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="form-group">
-          <label class="form-label">Atas Nama Rekening</label>
-          <input type="text" id="setBankHolder" class="form-control" />
-        </div>
-        <div class="form-group">
-          <label class="form-label">Nomor WA Admin (628...)</label>
-          <input type="text" id="setAdminWa" class="form-control" />
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="form-group">
-          <label class="form-label">Kode Pos Asal (Biteship)</label>
-          <input type="text" id="setOriginPostal" class="form-control" />
-        </div>
-        <div class="form-group">
-          <label class="form-label">Kota Gratis Ongkir (Koma)</label>
-          <input type="text" id="setFreeCities" class="form-control" />
-        </div>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Status Promo Gratis Ongkir</label>
-        <select id="setFreeActive" class="form-control">
-          <option value="true">Aktif</option>
-          <option value="false">Nonaktif</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Template WA Fonnte (Pesanan Baru)</label>
-        <textarea id="setTplCreated" rows="3" class="form-control"></textarea>
-      </div>
-      <button class="btn btn-primary btn-block" onclick="saveWebSettings()">Simpan Pengaturan Web</button>
-    </section>
   </main>
 
-  <!-- Modal Tambah / Edit Buku -->
   <div id="productModal" class="modal-backdrop">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
         <h3 id="productModalTitle" style="color:var(--color-navy);">Tambah Buku</h3>
-        <button class="btn btn-sm btn-outline" onclick="closeProductModal()">✕</button>
+        <button class="btn btn-sm btn-outline" onclick="closeProductModal()">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
       </div>
       <input type="hidden" id="prodId" />
       <div class="grid-2">
         <div class="form-group">
           <label class="form-label">SKU</label>
-          <input type="text" id="prodSku" class="form-control" placeholder="DA-BK-03" />
+          <input type="text" id="prodSku" class="form-control" />
         </div>
         <div class="form-group">
           <label class="form-label">Tipe</label>
@@ -255,20 +279,20 @@
       <div class="grid-2">
         <div class="form-group">
           <label class="form-label">Kategori</label>
-          <input type="text" id="prodCategory" class="form-control" placeholder="Sirah & Akhlak" />
+          <input type="text" id="prodCategory" class="form-control" />
         </div>
         <div class="form-group">
           <label class="form-label">Rentang Usia</label>
-          <input type="text" id="prodAge" class="form-control" placeholder="4-7 Tahun" />
+          <input type="text" id="prodAge" class="form-control" />
         </div>
       </div>
       <div class="grid-3">
         <div class="form-group">
-          <label class="form-label">Harga (Rp)</label>
+          <label class="form-label">Harga</label>
           <input type="number" id="prodPrice" class="form-control" value="85000" />
         </div>
         <div class="form-group">
-          <label class="form-label">Berat (gram)</label>
+          <label class="form-label">Berat (g)</label>
           <input type="number" id="prodWeight" class="form-control" value="350" />
         </div>
         <div class="form-group">
@@ -277,18 +301,18 @@
         </div>
       </div>
       <div class="form-group">
-        <label class="form-label">URL Cover Buku</label>
-        <input type="url" id="prodCover" class="form-control" placeholder="https://..." />
+        <label class="form-label">URL Cover</label>
+        <input type="url" id="prodCover" class="form-control" />
       </div>
       <div class="form-group">
         <label class="form-label">Deskripsi</label>
         <textarea id="prodDesc" rows="2" class="form-control"></textarea>
       </div>
       <div class="form-group">
-        <label class="form-label">Status Tampil</label>
+        <label class="form-label">Status</label>
         <select id="prodActive" class="form-control">
-          <option value="true">Aktif (Tampil di Katalog)</option>
-          <option value="false">Nonaktif (Disembunyikan)</option>
+          <option value="true">Aktif</option>
+          <option value="false">Nonaktif</option>
         </select>
       </div>
       <button class="btn btn-primary btn-block" onclick="saveProduct()">Simpan Buku</button>
@@ -334,9 +358,11 @@
       fillSettingsForm();
     }
 
-    function switchTab(tabId) {
+    function switchTab(tabId, btnEl) {
       document.querySelectorAll(".admin-tab").forEach(el => el.style.display = "none");
       document.getElementById(tabId).style.display = "block";
+      document.querySelectorAll(".admin-nav-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
     }
 
     function renderStats() {
@@ -365,7 +391,7 @@
       const tbody = document.getElementById("ordersTableBody");
       const orders = dashboardCache.orders || [];
       if (!orders.length) {
-        tbody.innerHTML = `<tr><td colspan="6">Belum ada pesanan masuk.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6">Belum ada pesanan.</td></tr>`;
         return;
       }
       tbody.innerHTML = orders.map(o => `
@@ -376,13 +402,13 @@
           <td>
             <select class="form-control" style="padding:6px; font-size:0.8rem;" onchange="updateOrder('${o.order_id}', this.value)">
               <option value="Menunggu Pembayaran" ${o.status === 'Menunggu Pembayaran' ? 'selected' : ''}>Menunggu Pembayaran</option>
-              <option value="Diproses" ${o.status === 'Diproses' ? 'selected' : ''}>Diproses (Lunas)</option>
+              <option value="Diproses" ${o.status === 'Diproses' ? 'selected' : ''}>Diproses</option>
               <option value="Dikirim" ${o.status === 'Dikirim' ? 'selected' : ''}>Dikirim</option>
               <option value="Selesai" ${o.status === 'Selesai' ? 'selected' : ''}>Selesai</option>
             </select>
           </td>
           <td>
-            <input type="text" id="resi-${o.order_id}" value="${o.resi || ''}" placeholder="Input resi" style="width:110px; padding:6px; border:1px solid var(--border-light); border-radius:6px; font-size:0.8rem;" />
+            <input type="text" id="resi-${o.order_id}" value="${o.resi || ''}" placeholder="Resi" style="width:105px; padding:6px; border:1px solid var(--border-light); border-radius:6px; font-size:0.8rem;" />
             <button class="btn btn-outline btn-sm" onclick="saveResi('${o.order_id}')">Kirim</button>
           </td>
           <td><button class="btn btn-danger btn-sm" onclick="removeOrder('${o.order_id}')">Hapus</button></td>
@@ -398,15 +424,15 @@
 
     async function saveResi(orderId) {
       const resi = document.getElementById(`resi-${orderId}`).value.trim();
-      if (!resi) return alert("Isi nomor resi terlebih dahulu.");
+      if (!resi) return alert("Isi nomor resi.");
       const res = await App.post({ action: "admin_update_order", admin_pin: adminPin, order_id: orderId, status: "Dikirim", resi });
       if (!res.success) return alert(res.message);
-      alert("Resi tersimpan & notifikasi WA terkirim.");
+      alert("Resi tersimpan.");
       await loadAdminData();
     }
 
     async function removeOrder(orderId) {
-      if (!confirm(`Hapus pesanan ${orderId}? Stok akan dikembalikan otomatis.`)) return;
+      if (!confirm(`Hapus pesanan ${orderId}?`)) return;
       const res = await App.post({ action: "admin_delete_order", admin_pin: adminPin, order_id: orderId, restore_stock: true });
       if (!res.success) return alert(res.message);
       await loadAdminData();
@@ -415,7 +441,7 @@
     function renderManualProducts() {
       const sel = document.getElementById("manProduct");
       sel.innerHTML = (dashboardCache.products || []).map(p =>
-        `<option value="${p.id}">${p.title} — ${App.formatRp(p.price)} (Stok: ${p.stock})</option>`
+        `<option value="${p.id}">${p.title} — ${App.formatRp(p.price)} (${p.stock})</option>`
       ).join("");
     }
 
@@ -435,8 +461,8 @@
         items: [{ id: prod.id, title: prod.title, price: prod.price, weight_g: prod.weight_g, qty }]
       });
       if (!res.success) return alert(res.message);
-      alert(`Pesanan manual ${res.order.order_id} tersimpan.`);
-      switchTab("tabOrders");
+      alert(`Pesanan ${res.order.order_id} tersimpan.`);
+      switchTab("tabOrders", document.querySelector('[data-tab="tabOrders"]'));
       await loadAdminData();
     }
 
@@ -444,19 +470,19 @@
       const tbody = document.getElementById("productsTableBody");
       const products = dashboardCache.products || [];
       if (!products.length) {
-        tbody.innerHTML = `<tr><td colspan="6">Belum ada buku di katalog.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6">Belum ada buku.</td></tr>`;
         return;
       }
       tbody.innerHTML = products.map(p => {
         const active = p.is_active === true || String(p.is_active).toUpperCase() === "TRUE";
         return `
           <tr>
-            <td><strong>${p.title}</strong><br><span style="font-size:0.76rem; color:var(--text-muted);">${p.sku} (${p.id})</span></td>
-            <td>${p.category}<br><span style="font-size:0.76rem; color:var(--text-muted);">${p.age_range}</span></td>
-            <td><strong>${App.formatRp(p.price)}</strong><br><span style="font-size:0.76rem; color:var(--text-muted);">${p.weight_g}g</span></td>
-            <td>Stok: <strong>${p.stock}</strong><br><span class="badge ${p.type === 'po' ? 'badge-po' : 'badge-ready'}">${p.type === 'po' ? 'PO' : 'Ready'}</span></td>
+            <td><strong>${p.title}</strong><br><span style="font-size:0.76rem; color:var(--text-muted);">${p.sku}</span></td>
+            <td>${p.category}</td>
+            <td><strong>${App.formatRp(p.price)}</strong></td>
+            <td>${p.stock}</td>
             <td><span class="badge ${active ? 'badge-ready' : 'badge-wait'}">${active ? 'Aktif' : 'Nonaktif'}</span></td>
-            <td style="display:flex; gap:6px; flex-wrap:wrap;">
+            <td style="display:flex; gap:6px;">
               <button class="btn btn-outline btn-sm" onclick='openProductModal(${JSON.stringify(p).replace(/'/g, "&#39;")})'>Edit</button>
               <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">Hapus</button>
             </td>
@@ -483,9 +509,7 @@
       document.getElementById("productModal").classList.add("open");
     }
 
-    function closeProductModal() {
-      document.getElementById("productModal").classList.remove("open");
-    }
+    function closeProductModal() { document.getElementById("productModal").classList.remove("open"); }
 
     async function saveProduct() {
       const title = document.getElementById("prodTitle").value.trim();
@@ -514,7 +538,7 @@
     }
 
     async function deleteProduct(id) {
-      if (!confirm("Hapus buku ini dari katalog?")) return;
+      if (!confirm("Hapus buku ini?")) return;
       const res = await App.post({ action: "admin_delete_product", admin_pin: adminPin, id });
       if (!res.success) return alert(res.message);
       await loadAdminData();
@@ -539,7 +563,7 @@
     async function addExpense() {
       const notes = document.getElementById("expNote").value.trim();
       const amount = Number(document.getElementById("expAmount").value || 0);
-      if (!notes || amount <= 0) return alert("Isi keterangan dan nominal pengeluaran.");
+      if (!notes || amount <= 0) return alert("Isi keterangan dan nominal.");
       const res = await App.post({ action: "admin_add_expense", admin_pin: adminPin, type: "OUT", category: "Operasional", amount, notes });
       if (!res.success) return alert(res.message);
       document.getElementById("expNote").value = "";
@@ -575,7 +599,7 @@
         }
       });
       if (!res.success) return alert(res.message);
-      alert("Pengaturan web berhasil diperbarui.");
+      alert("Pengaturan tersimpan.");
       await loadAdminData();
     }
   </script>
