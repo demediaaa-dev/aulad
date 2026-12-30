@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout & Pembayaran — Dar Auladuna</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.png" alt="Logo Dar Auladuna" onerror="this.style.display='none'">
+        <span>Dar Auladuna</span>
+      </a>
+      <nav class="nav-links">
+        <a href="catalog.html" class="nav-link">← Kembali ke Katalog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 22px;">
+    <div id="checkoutSection" class="grid-2">
+      <div>
+        <div class="card" style="margin-bottom: 18px;">
+          <h3 style="color: var(--color-navy); margin-bottom: 14px;">1. Data Penerima (Tanpa Wajib Login)</h3>
+          <div class="form-group">
+            <label class="form-label">Nama Lengkap Penerima *</label>
+            <input type="text" id="custName" class="form-control" placeholder="Contoh: Ahmad Fauzi" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nomor WhatsApp Aktif *</label>
+            <input type="tel" id="custWa" class="form-control" placeholder="0812xxxxxxxx (untuk notifikasi & resi)" />
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Kota / Kabupaten *</label>
+              <input type="text" id="custCity" class="form-control" placeholder="Contoh: Lubuklinggau / Jakarta" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Kode Pos Tujuan *</label>
+              <input type="text" id="custPostal" class="form-control" placeholder="Contoh: 31611" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Alamat Lengkap *</label>
+            <textarea id="custAddress" rows="3" class="form-control" placeholder="Nama jalan, nomor rumah, kelurahan, kecamatan..."></textarea>
+          </div>
+          <button class="btn btn-outline btn-block" onclick="checkBiteshipRates()">
+            Cek Ongkos Kirim Biteship
+          </button>
+        </div>
+
+        <div class="card">
+          <h3 style="color: var(--color-navy); margin-bottom: 10px;">2. Pilih Layanan Ekspedisi</h3>
+          <div id="shippingRatesBox" style="font-size: 0.88rem; color: var(--text-muted);">
+            Isi Kota & Kode Pos lalu klik tombol "Cek Ongkos Kirim Biteship".
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom: 18px;">
+          <h3 style="color: var(--color-navy); margin-bottom: 12px;">Ringkasan Pesanan</h3>
+          <div id="cartItemsList"></div>
+
+          <div style="border-top: 1px dashed var(--border-light); margin-top: 14px; padding-top: 14px; font-size: 0.92rem;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+              <span>Subtotal Buku</span>
+              <strong id="summarySubtotal">Rp 0</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+              <span>Ongkos Kirim</span>
+              <strong id="summaryShipping">Rp 0</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:1.12rem; color:var(--color-navy); margin-top:10px; padding-top:10px; border-top:1px solid var(--border-light);">
+              <strong>Total Transfer</strong>
+              <strong id="summaryGrandTotal">Rp 0</strong>
+            </div>
+          </div>
+
+          <button id="btnSubmitOrder" class="btn btn-primary btn-block" style="margin-top: 18px;" onclick="submitOrder()">
+            Buat Pesanan & Lihat Rekening
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="invoiceSection" style="display:none; max-width: 560px; margin: 0 auto;">
+      <div class="card card-navy" style="margin-bottom: 16px; text-align: center;">
+        <span class="badge" style="background:rgba(245,166,35,0.2); color:#F5A623; margin-bottom:8px;">
+          Pesanan Berhasil Dibuat
+        </span>
+        <div style="font-size: 0.88rem; opacity: 0.85;">Kode Pesanan Anda</div>
+        <h2 id="invOrderId" style="font-size: 1.65rem; letter-spacing: 1px; margin: 4px 0 12px;">DA-000000-000</h2>
+        <div style="font-size: 0.88rem; opacity: 0.85;">Nominal Transfer (Tanpa Kode Unik)</div>
+        <div id="invTotal" style="font-size: 1.9rem; font-weight: 800; color: #F5A623;">Rp 0</div>
+      </div>
+
+      <div class="card">
+        <h3 style="color: var(--color-navy); margin-bottom: 10px;">Transfer Manual ke Rekening</h3>
+        <div style="background: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: 12px; padding: 14px; margin-bottom: 16px;">
+          <div id="invBankName" style="font-size: 0.85rem; color: var(--text-muted);">Bank</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin: 4px 0;">
+            <strong id="invBankAcc" style="font-size: 1.25rem; color: var(--color-navy);">0000000000</strong>
+            <button class="btn btn-outline btn-sm" onclick="copyBankAcc()">Salin No. Rek</button>
+          </div>
+          <div id="invBankHolder" style="font-size: 0.88rem;">a.n Dar Auladuna</div>
+        </div>
+
+        <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 16px;">
+          Setelah melakukan transfer sesuai nominal di atas, silakan klik tombol di bawah ini untuk mengirim bukti transfer langsung ke WhatsApp Admin.
+        </p>
+
+        <a id="btnConfirmWa" href="#" target="_blank" class="btn btn-amber btn-block" style="margin-bottom: 10px;">
+          Konfirmasi Transfer via WhatsApp Admin
+        </a>
+        <a href="index.html#lacak" class="btn btn-outline btn-block">Lacak Status Pesanan</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    let shippingRates = [];
+    let selectedShipping = null;
+
+    function initCheckout() {
+      const user = App.getUser();
+      if (user) {
+        document.getElementById("custName").value = user.name || "";
+        document.getElementById("custWa").value = user.whatsapp || "";
+        document.getElementById("custAddress").value = user.saved_address || "";
+        document.getElementById("custPostal").value = user.saved_postal || "";
+      }
+      renderCartSummary();
+    }
+
+    function renderCartSummary() {
+      const cart = App.getCart();
+      const box = document.getElementById("cartItemsList");
+      if (!cart.length) {
+        box.innerHTML = `<p style="font-size:0.88rem; color:var(--text-muted);">Keranjang masih kosong. <a href="catalog.html" style="text-decoration:underline;">Pilih buku dulu</a>.</p>`;
+        updateTotals();
+        return;
+      }
+
+      box.innerHTML = cart.map((item, i) => `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border-light);">
+          <div>
+            <div style="font-weight:700; font-size:0.9rem;">${item.title}</div>
+            <div style="font-size:0.8rem; color:var(--text-muted);">${App.formatRp(item.price)} × ${item.qty}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button class="btn btn-outline btn-sm" onclick="changeQty(${i}, -1)">-</button>
+            <span style="font-weight:700;">${item.qty}</span>
+            <button class="btn btn-outline btn-sm" onclick="changeQty(${i}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+
+      updateTotals();
+    }
+
+    function changeQty(idx, delta) {
+      const cart = App.getCart();
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      App.saveCart(cart);
+      renderCartSummary();
+    }
+
+    function updateTotals() {
+      const cart = App.getCart();
+      const sub = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+      const ship = selectedShipping ? Number(selectedShipping.price) : 0;
+      document.getElementById("summarySubtotal").textContent = App.formatRp(sub);
+      document.getElementById("summaryShipping").textContent = App.formatRp(ship);
+      document.getElementById("summaryGrandTotal").textContent = App.formatRp(sub + ship);
+    }
+
+    async function checkBiteshipRates() {
+      const cart = App.getCart();
+      const city = document.getElementById("custCity").value.trim();
+      const postal = document.getElementById("custPostal").value.trim();
+      const box = document.getElementById("shippingRatesBox");
+
+      if (!cart.length) return alert("Keranjang belanja masih kosong.");
+      if (!postal) return alert("Masukkan kode pos tujuan.");
+
+      box.innerHTML = "Menghitung tarif ekspedisi Biteship...";
+      const res = await App.post({
+        action: "get_shipping_rates",
+        city,
+        postal_code: postal,
+        items: cart
+      });
+
+      if (!res.success) {
+        box.innerHTML = `<span style="color:var(--danger-text);">${res.message}</span>`;
+        return;
+      }
+
+      shippingRates = res.rates || [];
+      box.innerHTML = (res.is_free_shipping
+        ? `<div class="badge badge-ready" style="margin-bottom:10px;">Selamat! Area Anda mendapat Promo Gratis Ongkir</div>`
+        : "") +
+        shippingRates.map((r, idx) => `
+          <label style="display:flex; justify-content:space-between; align-items:center; padding:10px; border:1px solid var(--border-light); border-radius:10px; margin-bottom:8px; cursor:pointer;">
+            <div>
+              <input type="radio" name="courierRadio" onchange="selectCourierByIndex(${idx})" ${idx === 0 ? 'checked' : ''} />
+              <strong>${r.courier_name} - ${r.service_name}</strong>
+              <div style="font-size:0.78rem; color:var(--text-muted); margin-left:18px;">Estimasi ${r.duration}</div>
+            </div>
+            <strong>${r.price === 0 ? 'GRATIS' : App.formatRp(r.price)}</strong>
+          </label>
+        `).join("");
+
+      if (shippingRates.length) selectCourierByIndex(0);
+    }
+
+    function selectCourierByIndex(idx) {
+      selectedShipping = shippingRates[idx] || null;
+      updateTotals();
+    }
+
+    async function submitOrder() {
+      const cart = App.getCart();
+      const name = document.getElementById("custName").value.trim();
+      const wa = document.getElementById("custWa").value.trim();
+      const city = document.getElementById("custCity").value.trim();
+      const postal = document.getElementById("custPostal").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+
+      if (!cart.length) return alert("Keranjang masih kosong.");
+      if (!name || !wa || !address || !postal) return alert("Lengkapi semua data pengiriman.");
+      if (!selectedShipping) return alert("Silakan cek dan pilih ongkos kirim terlebih dahulu.");
+
+      const btn = document.getElementById("btnSubmitOrder");
+      btn.disabled = true;
+      btn.textContent = "Memproses Pesanan...";
+
+      const user = App.getUser();
+      const res = await App.post({
+        action: "create_order",
+        user_id: user ? user.user_id : "",
+        customer_name: name,
+        whatsapp: wa,
+        city,
+        postal_code: postal,
+        address,
+        items: cart,
+        shipping_cost: selectedShipping.price,
+        courier: `${selectedShipping.courier_name} (${selectedShipping.service_name})`
+      });
+
+      btn.disabled = false;
+      btn.textContent = "Buat Pesanan & Lihat Rekening";
+
+      if (!res.success) return alert(res.message);
+
+      App.saveCart([]);
+      const o = res.order;
+      document.getElementById("checkoutSection").style.display = "none";
+      document.getElementById("invoiceSection").style.display = "block";
+
+      document.getElementById("invOrderId").textContent = o.order_id;
+      document.getElementById("invTotal").textContent = App.formatRp(o.grand_total);
+      document.getElementById("invBankName").textContent = o.bank_info.bank_name;
+      document.getElementById("invBankAcc").textContent = o.bank_info.bank_account;
+      document.getElementById("invBankHolder").textContent = "a.n " + o.bank_info.bank_holder;
+
+      const waText = encodeURIComponent(
+        `Assalamualaikum Admin Dar Auladuna, saya ingin konfirmasi pembayaran pesanan:\n` +
+        `• Kode Pesanan: *${o.order_id}*\n` +
+        `• Nama: ${o.customer_name}\n` +
+        `• Total Transfer: *${App.formatRp(o.grand_total)}*\n\n` +
+        `Berikut saya lampirkan bukti transfernya.`
+      );
+      document.getElementById("btnConfirmWa").href = `https://wa.me/${o.bank_info.admin_whatsapp}?text=${waText}`;
+    }
+
+    function copyBankAcc() {
+      const acc = document.getElementById("invBankAcc").textContent;
+      navigator.clipboard.writeText(acc);
+      alert("Nomor rekening " + acc + " berhasil disalin!");
+    }
+
+    initCheckout();
+  </script>
+</body>
+</html>
