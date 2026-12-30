@@ -246,26 +246,45 @@
   <script src="app.js"></script>
   <script>
     // Dataset inti Provinsi -> Kabupaten/Kota (bisa ditambah sesuai kebutuhan)
-    const REGION_MAP = {
-      "Sumatera Selatan": [
-        "Kota Lubuklinggau", "Kabupaten Musi Rawas", "Kabupaten Musi Rawas Utara",
-        "Kota Palembang", "Kabupaten Banyuasin", "Kabupaten Muara Enim", "Kota Prabumulih"
-      ],
-      "DKI Jakarta": [
-        "Jakarta Pusat", "Jakarta Utara", "Jakarta Barat", "Jakarta Selatan", "Jakarta Timur"
-      ],
-      "Jawa Barat": [
-        "Kota Bandung", "Kabupaten Bandung", "Kota Bekasi", "Kota Bogor", "Kota Depok"
-      ],
-      "Jawa Tengah": [
-        "Kota Semarang", "Kota Surakarta", "Kabupaten Banyumas", "Kabupaten Magelang"
-      ],
-      "Jawa Timur": [
-        "Kota Surabaya", "Kota Malang", "Kabupaten Sidoarjo", "Kabupaten Gresik"
-      ],
-      "Papua Tengah": [
-        "Kabupaten Nabire", "Kabupaten Mimika", "Kabupaten Paniai", "Kabupaten Puncak"
-      ]
+const REGION_MAP = {
+      "Aceh": ["Banda Aceh", "Aceh Besar", "Lhokseumawe", "Langsa", "Aceh Utara"],
+      "Bali": ["Denpasar", "Badung", "Gianyar", "Tabanan", "Buleleng"],
+      "Banten": ["Serang", "Kota Serang", "Tangerang", "Kota Tangerang", "Tangerang Selatan", "Cilegon"],
+      "Bengkulu": ["Bengkulu", "Bengkulu Utara", "Rejang Lebong", "Mukomuko"],
+      "DI Yogyakarta": ["Yogyakarta", "Sleman", "Bantul", "Kulon Progo", "Gunungkidul"],
+      "DKI Jakarta": ["Jakarta Pusat", "Jakarta Utara", "Jakarta Barat", "Jakarta Selatan", "Jakarta Timur"],
+      "Gorontalo": ["Gorontalo", "Kota Gorontalo", "Bone Bolango", "Boalemo"],
+      "Jambi": ["Jambi", "Muaro Jambi", "Batanghari", "Bungo", "Kerinci"],
+      "Jawa Barat": ["Bandung", "Kota Bandung", "Bekasi", "Kota Bekasi", "Bogor", "Kota Bogor", "Depok", "Cirebon"],
+      "Jawa Tengah": ["Semarang", "Kota Semarang", "Surakarta", "Banyumas", "Magelang", "Pekalongan", "Tegal"],
+      "Jawa Timur": ["Surabaya", "Malang", "Kota Malang", "Sidoarjo", "Gresik", "Kediri", "Jember"],
+      "Kalimantan Barat": ["Pontianak", "Kubu Raya", "Singkawang", "Ketapang", "Sintang"],
+      "Kalimantan Selatan": ["Banjarmasin", "Banjarbaru", "Banjar", "Tanah Laut", "Kotabaru"],
+      "Kalimantan Tengah": ["Palangka Raya", "Kotawaringin Barat", "Kotawaringin Timur", "Kapuas"],
+      "Kalimantan Timur": ["Samarinda", "Balikpapan", "Bontang", "Kutai Kartanegara", "Berau"],
+      "Kalimantan Utara": ["Tarakan", "Bulungan", "Nunukan", "Malinau"],
+      "Kepulauan Bangka Belitung": ["Pangkalpinang", "Bangka", "Belitung", "Belitung Timur"],
+      "Kepulauan Riau": ["Batam", "Tanjungpinang", "Bintan", "Karimun"],
+      "Lampung": ["Bandar Lampung", "Metro", "Lampung Selatan", "Lampung Tengah", "Tanggamus"],
+      "Maluku": ["Ambon", "Maluku Tengah", "Tual", "Buruh", "Kepulauan Tanimbar"],
+      "Maluku Utara": ["Ternate", "Tidore Kepulauan", "Halmahera Barat", "Halmahera Utara"],
+      "Nusa Tenggara Barat": ["Mataram", "Lombok Barat", "Lombok Tengah", "Lombok Timur", "Bima"],
+      "Nusa Tenggara Timur": ["Kupang", "Kota Kupang", "Manggarai Barat", "Sikka", "Ende"],
+      "Papua": ["Jayapura", "Kota Jayapura", "Keerom", "Biak Numfor", "Kepulauan Yapen"],
+      "Papua Barat": ["Manokwari", "Teluk Bintuni", "Fakfak", "Kaimana"],
+      "Papua Barat Daya": ["Sorong", "Kota Sorong", "Raja Ampat", "Sorong Selatan"],
+      "Papua Pegunungan": ["Jayawijaya", "Lanny Jaya", "Tolikara", "Yahukimo"],
+      "Papua Selatan": ["Merauke", "Boven Digoel", "Mappi", "Asmat"],
+      "Papua Tengah": ["Nabire", "Mimika", "Paniai", "Puncak"],
+      "Riau": ["Pekanbaru", "Dumai", "Kampar", "Bengkalis", "Siak"],
+      "Sulawesi Barat": ["Mamuju", "Polewali Mandar", "Majene", "Pasangkayu"],
+      "Sulawesi Selatan": ["Makassar", "Parepare", "Palopo", "Gowa", "Bone", "Maros"],
+      "Sulawesi Tengah": ["Palu", "Donggala", "Morowali", "Banggai", "Poso"],
+      "Sulawesi Tenggara": ["Kendari", "Baubau", "Konawe", "Kolaka"],
+      "Sulawesi Utara": ["Manado", "Bitung", "Tomohon", "Kotamobagu", "Minahasa"],
+      "Sumatera Barat": ["Padang", "Bukittinggi", "Payakumbuh", "Padang Panjang", "Agam", "Solok"],
+      "Sumatera Selatan": ["Lubuklinggau", "Musi Rawas", "Musi Rawas Utara", "Palembang", "Banyuasin", "Muara Enim", "Prabumulih"],
+      "Sumatera Utara": ["Medan", "Binjai", "Deli Serdang", "Pematangsiantar", "Siantar", "Asahan"]
     };
 
     let shippingRates = [];
