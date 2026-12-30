@@ -1,4 +1,4 @@
-const GAS_WEB_APP_URL = "https://script.google.com/macros/s/GANTI_DENGAN_ID_DEPLOY_ANDA/exec";
+const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzV0PDxn5et2qP7N6aXWmQprmra40mjdHxX5VL8EcyyiZtLoEWFj5HeshV6H5ddcYvu/exec";
 
 const App = {
   formatRp(num) {
